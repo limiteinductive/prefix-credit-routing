@@ -1,0 +1,29 @@
+{
+ "source": "HuggingFaceH4/MATH-500 test split, Qwen3 tokenizer, packing of the retrofit evaluation",
+ "seq_len": 2048,
+ "rows_per_batch": 4,
+ "docs_per_row": [
+  8,
+  8,
+  8,
+  6,
+  11,
+  9,
+  8,
+  11,
+  8,
+  13,
+  9,
+  7,
+  7,
+  4,
+  6,
+  5
+ ],
+ "docs_per_batch_mean": [
+  7.5,
+  9.75,
+  9.25,
+  5.5
+ ]
+}

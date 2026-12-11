@@ -1,0 +1,78 @@
+% Figure 1 -- The MoE Routing Trifecta (pure TikZ, drawn at natural size).
+% Corners = desiderata; edges = routers that keep two and give up the third;
+% interior = Prefix-Credit Routing. Method labels sit outside their edge,
+% "sacrifices ..." notes sit inside it.
+\begin{tikzpicture}[scale=0.88,
+  font=\sffamily,
+  corner/.style={font=\sffamily\small, inner sep=0pt},
+  prior/.style={circle, inner sep=0pt, minimum size=5.4pt, draw=ink!80, line width=0.8pt, fill=white},
+  method/.style={font=\sffamily\footnotesize, inner sep=0pt},
+  lblL/.style={method, align=right, anchor=east},
+  lblR/.style={method, align=left, anchor=west},
+  edgenote/.style={font=\sffamily\scriptsize\itshape, text=muted, sloped, inner sep=0pt},
+]
+  \def\hd#1{{\normalsize\bfseries\color{ink}#1}}       % corner header
+  \def\gl#1{{\scriptsize\color{muted}#1}}              % corner gloss
+  \def\nm#1{{\footnotesize\bfseries\color{ink}#1}}     % method name
+  \def\wy#1{{\scriptsize\color{muted}#1}}              % why it is stuck
+
+  % Equilateral triangle, side 8 cm, centroid at the origin.
+  \coordinate (Q) at (0, 4.619);    % quality
+  \coordinate (C) at (-4, -2.309);  % causality
+  \coordinate (E) at (4, -2.309);   % hard EP bounds
+
+  \fill[softfill] (Q) -- (C) -- (E) -- cycle;
+  \draw[ink!55, line width=1pt, line join=round] (Q) -- (C) -- (E) -- cycle;
+  \foreach \v in {Q, C, E} \fill[ink] (\v) circle (2.2pt);
+
+  % ---- Corners: bold property + muted gloss, placed radially outward ----
+  \node[corner, align=center, anchor=south] at ($(Q)+(0, 0.26)$)
+    {\hd{Low Quality Cost}\\[-1pt]\gl{low empirical NLL / accuracy loss}};
+  \node[corner, align=right, anchor=north east] at ($(C)+(-0.06, -0.20)$)
+    {\hd{Causality}\\[-1pt]\gl{prefix-only, batch-invariant}};
+  \node[corner, align=left, anchor=north west] at ($(E)+(0.06, -0.20)$)
+    {\hd{Tight EP Bounds}\\[-1pt]\gl{bounded per-GPU windows}};
+
+  % ---- Edge notes (inside): what every router on that edge gives up ----
+  \path (C) -- (Q) node[edgenote, pos=0.6, below=7pt] {sacrifices tight EP bounds};
+  \path (Q) -- (E) node[edgenote, pos=0.4, below=7pt] {sacrifices causality};
+  \path (C) -- (E) node[edgenote, midway, above=7pt] {pays a high quality cost};
+
+  % ---- Left edge (quality + causality, unbounded bursts) ----
+  % Height along the edge: closer to low quality cost vs. exact replay fidelity.
+  \foreach \pos/\lab/\sub in {
+      0.76/{DeepSeek-V3 '24}/{balances averages, not bursts},
+      0.50/{LongCat-Flash '25}/{absorbs average load, not bursts},
+      0.24/{Routing Replay '25}/{replays causal rollout bursts}} {
+    \coordinate (p) at ($(C)!\pos!(Q)$);
+    \node[prior] at (p) {};
+    \node[lblL] at ($(p)+(-0.33, 0)$) {\nm{\lab}\\[-0.5pt]\wy{\sub}};
+  }
+
+  % ---- Right edge (quality + hard bounds, non-causal) ----
+  \foreach \pos/\lab/\sub in {
+      0.64/{Expert Choice '22}/{reads future tokens},
+      0.30/{GShard '21 / Switch '22}/{couples sequences in the batch}} {
+    \coordinate (p) at ($(E)!\pos!(Q)$);
+    \node[prior] at (p) {};
+    \node[lblR] at ($(p)+(0.33, 0)$) {\nm{\lab}\\[-0.5pt]\wy{\sub}};
+  }
+
+  % ---- Base (causal + hard bounds, quality tax) ----
+  \coordinate (pF) at ($(C)!0.5!(E)$);
+  \node[prior] at (pF) {};
+  \node[method, align=center, anchor=north] at ($(pF)+(0, -0.22)$)
+    {\nm{Naive Prefix Clipping (baseline)}};
+
+  % ---- Interior: ours ----
+  \fill[emerald!9] (0, 0.10) circle (0.34);
+  \node[star, star points=5, star point ratio=2.25, inner sep=0pt, minimum size=15pt,
+        fill=emerald, draw=white, line width=0.5pt] (ours) at (0, 0.10) {};
+  \node[method, align=center, anchor=north] at (0, -0.36)
+    {{\footnotesize\bfseries\color{emerald}Prefix-Credit Routing (ours)}\\[-0.5pt]
+     {\scriptsize\bfseries\color{ink}keeps all three}};
+
+  % Keep the bounding box symmetric about the triangle's axis.
+  \path let \p1 = (current bounding box.west), \p2 = (current bounding box.east) in
+    ({-max(-\x1, \x2)}, 0) ({max(-\x1, \x2)}, 0);
+\end{tikzpicture}

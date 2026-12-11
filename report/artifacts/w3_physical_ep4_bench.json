@@ -1,0 +1,474 @@
+{
+  "ep_size": 4,
+  "repeats": 30,
+  "workloads": {
+    "qwen3_full_ep4_c1.25": {
+      "math500": {
+        "g0": {
+          "mean_ms": 264.0705902099609,
+          "ci95_ms": 0.4836718716388391,
+          "total_calls": 12582912,
+          "per_rank_recv_calls": [
+            3250329,
+            3024687,
+            3198966,
+            3108930
+          ],
+          "recv_max_over_mean": 1.0333,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.0
+        },
+        "credit": {
+          "mean_ms": 358.85569559733074,
+          "ci95_ms": 0.3323031662370383,
+          "total_calls": 12220089,
+          "per_rank_recv_calls": [
+            3105416,
+            2954203,
+            3121988,
+            3038482
+          ],
+          "recv_max_over_mean": 1.0219,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 0.7358684659314215
+        },
+        "matched_balanced": {
+          "mean_ms": 336.1778940836588,
+          "ci95_ms": 0.41840908960188883,
+          "total_calls": 12220089,
+          "per_rank_recv_calls": [
+            3057241,
+            3055877,
+            3054289,
+            3052682
+          ],
+          "recv_max_over_mean": 1.0007,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 0.7855084907642566
+        },
+        "llep": {
+          "mean_ms": 267.704438273112,
+          "ci95_ms": 0.49386531235601994,
+          "total_calls": 12582912,
+          "per_rank_recv_calls": [
+            3135987,
+            3093797,
+            3193328,
+            3159800
+          ],
+          "recv_max_over_mean": 1.0151,
+          "offloaded_experts_48L": 80,
+          "mb_transferred_48L": 754.97472,
+          "speedup_vs_g0": 0.9864258953396813
+        },
+        "llep_plus_credit": {
+          "mean_ms": 368.1507263183594,
+          "ci95_ms": 0.4402385113155302,
+          "total_calls": 12220089,
+          "per_rank_recv_calls": [
+            3018873,
+            3007301,
+            3105450,
+            3088465
+          ],
+          "recv_max_over_mean": 1.0165,
+          "offloaded_experts_48L": 50,
+          "mb_transferred_48L": 471.85920000000004,
+          "speedup_vs_g0": 0.7172893364920463
+        }
+      },
+      "dolma_code": {
+        "g0": {
+          "mean_ms": 278.89533081054685,
+          "ci95_ms": 0.17559716456388721,
+          "total_calls": 12582912,
+          "per_rank_recv_calls": [
+            3286472,
+            3211621,
+            3170961,
+            2913858
+          ],
+          "recv_max_over_mean": 1.0447,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.0
+        },
+        "credit": {
+          "mean_ms": 359.67820943196614,
+          "ci95_ms": 0.17685685277082833,
+          "total_calls": 11805342,
+          "per_rank_recv_calls": [
+            2991100,
+            3032356,
+            2991338,
+            2790548
+          ],
+          "recv_max_over_mean": 1.0275,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 0.7754023554860375
+        },
+        "matched_balanced": {
+          "mean_ms": 332.4410756429036,
+          "ci95_ms": 0.3255767949838076,
+          "total_calls": 11805342,
+          "per_rank_recv_calls": [
+            2953540,
+            2952095,
+            2950637,
+            2949070
+          ],
+          "recv_max_over_mean": 1.0007,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 0.8389316220060793
+        },
+        "llep": {
+          "mean_ms": 272.7110900878906,
+          "ci95_ms": 0.29453074204019514,
+          "total_calls": 12582912,
+          "per_rank_recv_calls": [
+            3137251,
+            3144813,
+            3178437,
+            3122411
+          ],
+          "recv_max_over_mean": 1.0104,
+          "offloaded_experts_48L": 102,
+          "mb_transferred_48L": 962.5927680000001,
+          "speedup_vs_g0": 1.0226768948804508
+        },
+        "llep_plus_credit": {
+          "mean_ms": 367.446528116862,
+          "ci95_ms": 0.42979212919394905,
+          "total_calls": 11805342,
+          "per_rank_recv_calls": [
+            2962853,
+            2973406,
+            2970110,
+            2898973
+          ],
+          "recv_max_over_mean": 1.0075,
+          "offloaded_experts_48L": 63,
+          "mb_transferred_48L": 594.542592,
+          "speedup_vs_g0": 0.7590092965087086
+        }
+      }
+    },
+    "qwen3_ep32_4rank_slice_c1.50": {
+      "math500": {
+        "g0": {
+          "mean_ms": 571.8548034667969,
+          "ci95_ms": 0.23362636743741913,
+          "total_calls": 18510504,
+          "per_rank_recv_calls": [
+            10083824,
+            4390984,
+            2542008,
+            1493688
+          ],
+          "recv_max_over_mean": 2.179,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.0
+        },
+        "credit": {
+          "mean_ms": 407.43028869628904,
+          "ci95_ms": 0.1907723010945586,
+          "total_calls": 12750304,
+          "per_rank_recv_calls": [
+            4806008,
+            3965440,
+            2500200,
+            1478656
+          ],
+          "recv_max_over_mean": 1.5077,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.4035647798710293
+        },
+        "matched_balanced": {
+          "mean_ms": 341.10706888834636,
+          "ci95_ms": 0.29785015173650764,
+          "total_calls": 12750304,
+          "per_rank_recv_calls": [
+            3187756,
+            3187756,
+            3187396,
+            3187396
+          ],
+          "recv_max_over_mean": 1.0001,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.6764671729918927
+        },
+        "llep": {
+          "mean_ms": 387.6893280029297,
+          "ci95_ms": 0.08478928015984243,
+          "total_calls": 18510504,
+          "per_rank_recv_calls": [
+            5285872,
+            4357328,
+            4173736,
+            4693568
+          ],
+          "recv_max_over_mean": 1.1422,
+          "offloaded_experts_48L": 146,
+          "mb_transferred_48L": 1377.8288639999994,
+          "speedup_vs_g0": 1.4750336472054641
+        },
+        "llep_plus_credit": {
+          "mean_ms": 381.342133585612,
+          "ci95_ms": 0.36105175389144245,
+          "total_calls": 12750304,
+          "per_rank_recv_calls": [
+            3172344,
+            3115224,
+            3151776,
+            3310960
+          ],
+          "recv_max_over_mean": 1.0387,
+          "offloaded_experts_48L": 132,
+          "mb_transferred_48L": 1245.7082879999998,
+          "speedup_vs_g0": 1.4995846330691767
+        }
+      },
+      "dolma_code": {
+        "g0": {
+          "mean_ms": 596.1722696940104,
+          "ci95_ms": 0.2602715101177295,
+          "total_calls": 18754968,
+          "per_rank_recv_calls": [
+            10633112,
+            4584032,
+            2269064,
+            1268760
+          ],
+          "recv_max_over_mean": 2.2678,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.0
+        },
+        "credit": {
+          "mean_ms": 396.0580607096354,
+          "ci95_ms": 0.20586609972793302,
+          "total_calls": 11328008,
+          "per_rank_recv_calls": [
+            4626048,
+            3517632,
+            2035632,
+            1148696
+          ],
+          "recv_max_over_mean": 1.6335,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.5052648306811915
+        },
+        "matched_balanced": {
+          "mean_ms": 325.09205729166666,
+          "ci95_ms": 0.0942538464261511,
+          "total_calls": 11328008,
+          "per_rank_recv_calls": [
+            2832196,
+            2832196,
+            2831808,
+            2831808
+          ],
+          "recv_max_over_mean": 1.0001,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.8338567686356468
+        },
+        "llep": {
+          "mean_ms": 410.7955271402995,
+          "ci95_ms": 0.0991338726376546,
+          "total_calls": 18754968,
+          "per_rank_recv_calls": [
+            5402040,
+            4532624,
+            4015176,
+            4805128
+          ],
+          "recv_max_over_mean": 1.1521,
+          "offloaded_experts_48L": 173,
+          "mb_transferred_48L": 1632.6328319999998,
+          "speedup_vs_g0": 1.4512628066916584
+        },
+        "llep_plus_credit": {
+          "mean_ms": 366.5237752278646,
+          "ci95_ms": 0.264158769363645,
+          "total_calls": 11328008,
+          "per_rank_recv_calls": [
+            2806952,
+            2702800,
+            2832800,
+            2985456
+          ],
+          "recv_max_over_mean": 1.0542,
+          "offloaded_experts_48L": 135,
+          "mb_transferred_48L": 1274.0198399999997,
+          "speedup_vs_g0": 1.6265582480246348
+        }
+      }
+    },
+    "qwen3_ep16_4rank_slice_c1.50": {
+      "math500": {
+        "g0": {
+          "mean_ms": 419.9189453125,
+          "ci95_ms": 0.20889905362883485,
+          "total_calls": 16191440,
+          "per_rank_recv_calls": [
+            6916460,
+            4350568,
+            2906324,
+            2018088
+          ],
+          "recv_max_over_mean": 1.7087,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.0
+        },
+        "credit": {
+          "mean_ms": 404.92254638671875,
+          "ci95_ms": 0.2545935857834241,
+          "total_calls": 13558428,
+          "per_rank_recv_calls": [
+            4657000,
+            4020544,
+            2872692,
+            2008192
+          ],
+          "recv_max_over_mean": 1.3739,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.0370352282420428
+        },
+        "matched_balanced": {
+          "mean_ms": 352.0834482828776,
+          "ci95_ms": 0.2355320982573964,
+          "total_calls": 13558428,
+          "per_rank_recv_calls": [
+            3390200,
+            3389768,
+            3389412,
+            3389048
+          ],
+          "recv_max_over_mean": 1.0002,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.1926688043998044
+        },
+        "llep": {
+          "mean_ms": 333.96478983561195,
+          "ci95_ms": 0.19689359640553009,
+          "total_calls": 16191440,
+          "per_rank_recv_calls": [
+            4327896,
+            4066844,
+            3836620,
+            3960080
+          ],
+          "recv_max_over_mean": 1.0692,
+          "offloaded_experts_48L": 128,
+          "mb_transferred_48L": 1207.9595519999996,
+          "speedup_vs_g0": 1.2573749032620996
+        },
+        "llep_plus_credit": {
+          "mean_ms": 390.49989624023436,
+          "ci95_ms": 0.2601857752848374,
+          "total_calls": 13558428,
+          "per_rank_recv_calls": [
+            3444840,
+            3369328,
+            3372420,
+            3371840
+          ],
+          "recv_max_over_mean": 1.0163,
+          "offloaded_experts_48L": 99,
+          "mb_transferred_48L": 934.2812160000001,
+          "speedup_vs_g0": 1.0753368934422638
+        }
+      },
+      "dolma_code": {
+        "g0": {
+          "mean_ms": 457.13494771321615,
+          "ci95_ms": 0.12137172846873391,
+          "total_calls": 16900788,
+          "per_rank_recv_calls": [
+            7690384,
+            4575332,
+            2865472,
+            1769600
+          ],
+          "recv_max_over_mean": 1.8201,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.0
+        },
+        "credit": {
+          "mean_ms": 397.5380533854167,
+          "ci95_ms": 0.08441961751037409,
+          "total_calls": 12858796,
+          "per_rank_recv_calls": [
+            4501144,
+            3970332,
+            2698824,
+            1688496
+          ],
+          "recv_max_over_mean": 1.4002,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.1499149422810595
+        },
+        "matched_balanced": {
+          "mean_ms": 345.1231160481771,
+          "ci95_ms": 0.12078905988720165,
+          "total_calls": 12858796,
+          "per_rank_recv_calls": [
+            3215276,
+            3214840,
+            3214520,
+            3214160
+          ],
+          "recv_max_over_mean": 1.0002,
+          "offloaded_experts_48L": 0,
+          "mb_transferred_48L": 0.0,
+          "speedup_vs_g0": 1.3245561553442942
+        },
+        "llep": {
+          "mean_ms": 358.4845845540365,
+          "ci95_ms": 0.11815985867038817,
+          "total_calls": 16900788,
+          "per_rank_recv_calls": [
+            4555732,
+            4176388,
+            4006660,
+            4162008
+          ],
+          "recv_max_over_mean": 1.0782,
+          "offloaded_experts_48L": 145,
+          "mb_transferred_48L": 1368.3916799999995,
+          "speedup_vs_g0": 1.2751871835211634
+        },
+        "llep_plus_credit": {
+          "mean_ms": 389.7151631673177,
+          "ci95_ms": 0.457848776080323,
+          "total_calls": 12858796,
+          "per_rank_recv_calls": [
+            3367576,
+            3131628,
+            3214856,
+            3144736
+          ],
+          "recv_max_over_mean": 1.0476,
+          "offloaded_experts_48L": 120,
+          "mb_transferred_48L": 1132.4620799999998,
+          "speedup_vs_g0": 1.1729975913638055
+        }
+      }
+    }
+  }
+}

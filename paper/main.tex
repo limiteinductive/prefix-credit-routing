@@ -1,0 +1,95 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\usepackage[font=small,skip=5pt]{caption}
+\usepackage{fancyhdr}
+\usepackage{float}
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\floatstyle{plain}
+\usepackage[noend]{algpseudocode}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\alglinenumber[1]{\footnotesize #1:}
+
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.1ex \@plus .4ex \@minus .2ex}{-0.8em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+
+% Restrained publication palette
+\definecolor{ink}{HTML}{111827}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{softfill}{HTML}{F8FAFC}
+\definecolor{emerald}{HTML}{0F766E}
+\definecolor{slate}{HTML}{1D4ED8}
+\definecolor{terra}{HTML}{B45309}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=slate,
+  citecolor=slate,
+  urlcolor=slate,
+}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\kbar}{\bar{k}}
+\newcommand{\Bmax}{B_{\max}}
+\input{figures/numbers}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\cfoot{\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \cfoot{\thepage}%
+}
+\AddToHook{shipout/background}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[rotate=90, anchor=center, font=\footnotesize\sffamily, text=muted!70]
+      at ([xshift=0.40in]current page.west) {Preprint v0.2 [2026-12-11]};
+  \end{tikzpicture}%
+}
+
+\title{\vspace{-2.4em}\Large\textbf{Prefix-Credit Routing:\\Hard Load Bounds for Causal Mixture-of-Experts Models}}
+\author{Benjamin Trom}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+An expert-parallel mixture-of-experts layer runs at the speed of its busiest GPU. Enforcing a capacity limit across a batch can make a token's route depend on other sequences, or even on future tokens. Prefix-Credit Routing instead gives each sequence its own budget on each GPU: an integer reservoir refilled on an exact rational clock, spending one credit per admitted call. Lower-ranked expert calls require larger reserves, leaving capacity for later tokens' first choices. The parameter-free rule provably bounds admitted calls over any window and, given identical router scores, makes routing bit-identical under any batch. Across two Marin pretraining scales, held-out negative log-likelihood differs from the baseline by at most \XMarinBothMaxPct\% (under \XOverheadBound\% paired step overhead at $d{=}512$). Applied without retraining to Qwen3-30B-A3B, credits speed up GRPO rollout-replay trainer steps on \XEpSixteenNodes{} H100 nodes by \XSonicCredGain\% over unbounded top-8 at an additional \XSonicDnllR{} nats per completion token, without moving expert weights, and compose with dynamic expert offloading. A two-call cap per token and GPU bounds every decode step at four times fair share, changing MATH-500 accuracy by \XGenDeepCapDiff{} points with a 95\% confidence interval spanning zero.
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_method}
+\input{sections/03_experiments}
+\input{sections/04_limitations}
+
+{\small\setlength{\bibsep}{2pt plus 1pt}
+\bibliographystyle{plainnat}
+\bibliography{refs}}
+
+\input{sections/05_appendix}
+
+\end{document}

@@ -1,0 +1,13 @@
+\section{Discussion and Limitations}
+\label{sec:limitations}
+
+\paragraph{Limits of causal routing.}
+A causal, batch-invariant router cannot borrow another sequence's idle capacity or know the value of a future call. Batch-global admission such as GShard-CF retains both advantages, and keeps a quality lead on code, prose and 32-GPU contiguous layouts. At a single decode step, integer calls impose a further floor: on 16 or 32 GPUs a single call already exceeds fair share, so tight per-step bounds require the cap $m$ alongside the long-window rate $c$.
+
+\paragraph{Experimental scope.}
+Our from-scratch runs test one matched seed at each Marin scale with shallow reservoirs over eight groups. Deep reservoirs have only been applied without retraining. The GRPO rollout study covers \XGrpoPrompts{} prompts with completions of at most \XGrpoMaxNew{} tokens.
+
+\paragraph{Systems integration.}
+The trainer speedup does not establish a serving speedup. Our eager-PyTorch multi-node decode prototype loses \XEpSixteenDecodeSlowLo--\XEpSixteenDecodeSlowHi\% throughput relative to unbounded routing. Fused decode admission takes \XCuteDecodeUsR\,$\mu$s per layer in isolation. Its end-to-end cost in a graph-captured serving engine remains unmeasured. Multi-node training timing uses a standalone rollout-replay trainer (replicated dense weights, not FSDP2 or credit-generated rollouts), 32-GPU timing is analytical replay, and on small balanced layouts such as single-node four-way EP there is no straggler to remove. When inference and training kernels compute different router scores, RL trainers still need rollout routing replay~\citep{ma2025r3} to match expert choices, though replaying ranked top-$\kbar$ reproduces the same bounded admitted calls.
+
+Prefix-Credit Routing shows that hard expert-parallel load bounds need not depend on the other sequences in a batch. The price of this independence is unused capacity that a batch router could otherwise reclaim. Whether that trade-off improves throughput depends on how much time the system spends waiting for its busiest GPU.

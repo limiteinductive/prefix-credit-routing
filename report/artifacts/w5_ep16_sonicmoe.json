@@ -1,0 +1,3846 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B",
+  "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+  "dimensions": {
+    "layers": 48,
+    "width": 2048,
+    "ff": 768,
+    "experts": 128,
+    "k": 8,
+    "heads": 32,
+    "kv_heads": 4,
+    "head_dim": 128,
+    "vocab": 151936,
+    "theta": 1000000.0,
+    "eps": 1e-06
+  },
+  "gpus": [
+    [
+      "NVIDIA H100 80GB HBM3",
+      "5ef83652-7911-42ab-e065-7309c5843c56"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "f080be38-14f1-691f-837d-d63ebda375ca"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "7cafa105-4214-3702-1e65-e254f8dc2fbe"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "970caa04-eacb-12dc-dc86-c5b80130a339"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "216e0835-4685-6839-911b-7e2edfd7db0f"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "3da3606d-8b37-c2a6-b345-10ec27d04532"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "f6a8b1ce-9957-82a0-9af9-8385518b3ec6"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "a57e50ef-071f-f228-85a0-0067db31e746"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "55d824a3-ddc5-96a2-c7ef-d0071a534b91"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "da452193-5a35-ac7f-3fb7-fdfb655a5c8f"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "57cf7258-2604-b1a5-4796-756871f061ef"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "a844851a-d6ad-28b3-65a0-d4aaebcb0afa"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "84bfc4ba-b29a-38e1-e5ff-14c1fdc6eb81"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "f99dd506-5287-01d5-1b68-7ac2d27d5c18"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "05873ed3-1ec3-9e00-f0a1-5a75ca1ba8e1"
+    ],
+    [
+      "NVIDIA H100 80GB HBM3",
+      "4a54ae80-f695-607d-622c-7dafb9c9d920"
+    ]
+  ],
+  "topology": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tGPU4\tGPU5\tGPU6\tGPU7\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t0-47,96-143\t0\t\tN/A\nGPU1\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t0-47,96-143\t0\t\tN/A\nGPU2\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNV18\t0-47,96-143\t0\t\tN/A\nGPU3\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tNV18\t0-47,96-143\t0\t\tN/A\nGPU4\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tNV18\t48-95,144-191\t1\t\tN/A\nGPU5\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tNV18\t48-95,144-191\t1\t\tN/A\nGPU6\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tNV18\t48-95,144-191\t1\t\tN/A\nGPU7\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t X \t48-95,144-191\t1\t\tN/A\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n",
+  "torch_version": "2.11.0+cu128",
+  "cuda_version": "12.8",
+  "nccl_version": [
+    2,
+    28,
+    9
+  ],
+  "credit_backend": "cutedsl",
+  "dataset": "HuggingFaceH4/MATH-500",
+  "dataset_fingerprint": "f3124375297911ba",
+  "args": {
+    "model": "Qwen/Qwen3-30B-A3B",
+    "revision": "main",
+    "math_revision": "main",
+    "synthetic_weights": false,
+    "allow_fallback": false,
+    "llep_mode": "nguyen",
+    "expert_backend": "sonicmoe",
+    "trainer_arms": [
+      "top8",
+      "credit_deep",
+      "random_drop",
+      "matched_balanced"
+    ],
+    "llep_min_spill": 128,
+    "siblings_per_rank": [
+      4,
+      32
+    ],
+    "new_tokens": 384,
+    "batch_local": 4,
+    "seq_len": 1024,
+    "rollout_repeats": 6,
+    "train_repeats": 10,
+    "warmup": 1,
+    "seed": 2026,
+    "objective": "grpo",
+    "workload": "trainer",
+    "out_json": "/tmp/w5_ep16_sonicmoe.json"
+  },
+  "ep_size": 16,
+  "nodes": 2,
+  "expert_backend": "sonicmoe",
+  "credit_policy": {
+    "B_max": 64,
+    "B_0": 32,
+    "c": 1.5,
+    "thresholds": [
+      1,
+      1,
+      8,
+      8,
+      16,
+      16,
+      24,
+      24
+    ],
+    "decode_primary_cap": 2,
+    "trainer_cap": null,
+    "sequence_phase": 0
+  },
+  "llep_mode": "nguyen",
+  "llep_policy": "Global largest-first spill above 1.10x mean, targeting 1.05x mean with at least 128 routes per spill and up to eight foreign experts per helper. Dedicated weight P2P overlaps native computation. Checkpoint replay reuses replicas.",
+  "timing": "rank-max synchronized wall; checkpointed replay includes replicated gradient SUM; no optimizer",
+  "method": "Standalone prime-rl R3 candidate replay with the project's PrimeRLPrefixCreditGate; matched_balanced substitutes experts and is a systems control only",
+  "attribution": "Separate diagnostic pass; admission is included in MoE; residual adds, sampling, loss, fork, gradient synchronization and host overhead are outside named module spans.",
+  "workloads": {
+    "trainer": {
+      "summary": {
+        "matched_balanced": {
+          "mean_ms": 1131.6279460999795,
+          "ms_ci95": [
+            1130.5959450999694,
+            1133.0504024999868
+          ],
+          "tokens_per_s": 57913.0271798801,
+          "tokens_per_s_ci95": [
+            57840.20987647784,
+            57965.5485247218
+          ],
+          "throughput_gain_pct": 32.911235374095725,
+          "paired_gain_pct_ci95": [
+            32.7322166422882,
+            33.03885545662519
+          ]
+        },
+        "random_drop": {
+          "mean_ms": 1507.7879370000005,
+          "ms_ci95": [
+            1467.7454956000247,
+            1587.1797878000052
+          ],
+          "tokens_per_s": 43464.998221430906,
+          "tokens_per_s_ci95": [
+            41290.69985776561,
+            44650.790194090245
+          ],
+          "throughput_gain_pct": -0.247200147218829,
+          "paired_gain_pct_ci95": [
+            -5.243658100592774,
+            2.4873781699001896
+          ]
+        },
+        "credit_deep": {
+          "mean_ms": 1302.0889766999858,
+          "ms_ci95": [
+            1301.3915695000037,
+            1302.8478056999916
+          ],
+          "tokens_per_s": 50331.429858268544,
+          "tokens_per_s_ci95": [
+            50301.92060347763,
+            50358.39655348875
+          ],
+          "throughput_gain_pct": 15.511359815968962,
+          "paired_gain_pct_ci95": [
+            15.435770925750836,
+            15.577840550277555
+          ]
+        },
+        "top8": {
+          "mean_ms": 1504.0606829999888,
+          "ms_ci95": [
+            1503.7615207000044,
+            1504.3767967999884
+          ],
+          "tokens_per_s": 43572.71002475935,
+          "tokens_per_s_ci95": [
+            43563.48542629724,
+            43581.35818192727
+          ],
+          "throughput_gain_pct": 0.0,
+          "paired_gain_pct_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "timed_ms": [
+        {
+          "matched_balanced": 1137.060427999927,
+          "random_drop": 1468.5169709999855,
+          "credit_deep": 1302.9560420000053,
+          "top8": 1503.4870519999686
+        },
+        {
+          "credit_deep": 1302.4389290000045,
+          "top8": 1504.1633719999936,
+          "random_drop": 1468.8426590000745,
+          "matched_balanced": 1130.8135259999972
+        },
+        {
+          "random_drop": 1469.7226729999784,
+          "top8": 1503.7923559999626,
+          "credit_deep": 1304.4247169999608,
+          "matched_balanced": 1132.254132000071
+        },
+        {
+          "matched_balanced": 1130.1417099999753,
+          "random_drop": 1864.1006359999892,
+          "credit_deep": 1302.8991229999747,
+          "top8": 1503.8516360000358
+        },
+        {
+          "matched_balanced": 1130.2326990000893,
+          "credit_deep": 1302.114151000069,
+          "random_drop": 1467.4467290000166,
+          "top8": 1504.5179310000094
+        },
+        {
+          "matched_balanced": 1131.0184049999634,
+          "random_drop": 1469.432516999973,
+          "top8": 1503.7711300000183,
+          "credit_deep": 1300.9037890000172
+        },
+        {
+          "top8": 1504.9864589999515,
+          "random_drop": 1467.811547999986,
+          "credit_deep": 1301.6099870000062,
+          "matched_balanced": 1130.6655699999055
+        },
+        {
+          "matched_balanced": 1132.5994649999984,
+          "top8": 1504.6563309999783,
+          "credit_deep": 1301.1163619999024,
+          "random_drop": 1467.2513019999087
+        },
+        {
+          "random_drop": 1466.7398060000778,
+          "credit_deep": 1302.3192559999188,
+          "matched_balanced": 1131.731441999932,
+          "top8": 1504.0800179999678
+        },
+        {
+          "top8": 1503.3005450000019,
+          "credit_deep": 1300.107410999999,
+          "random_drop": 1468.0145290000155,
+          "matched_balanced": 1129.7620839999354
+        }
+      ],
+      "benchmark_elapsed_seconds": 65.51120534100005,
+      "discarded_cold_trials": [],
+      "order": [
+        [
+          "matched_balanced",
+          "random_drop",
+          "credit_deep",
+          "top8"
+        ],
+        [
+          "credit_deep",
+          "top8",
+          "random_drop",
+          "matched_balanced"
+        ],
+        [
+          "random_drop",
+          "top8",
+          "credit_deep",
+          "matched_balanced"
+        ],
+        [
+          "matched_balanced",
+          "random_drop",
+          "credit_deep",
+          "top8"
+        ],
+        [
+          "matched_balanced",
+          "credit_deep",
+          "random_drop",
+          "top8"
+        ],
+        [
+          "matched_balanced",
+          "random_drop",
+          "top8",
+          "credit_deep"
+        ],
+        [
+          "top8",
+          "random_drop",
+          "credit_deep",
+          "matched_balanced"
+        ],
+        [
+          "matched_balanced",
+          "top8",
+          "credit_deep",
+          "random_drop"
+        ],
+        [
+          "random_drop",
+          "credit_deep",
+          "matched_balanced",
+          "top8"
+        ],
+        [
+          "top8",
+          "credit_deep",
+          "random_drop",
+          "matched_balanced"
+        ]
+      ],
+      "attribution_last_block": {
+        "top8": {
+          "component_rank": 14,
+          "component_ms_by_rank": [
+            {
+              "attention_norm": 69.61340802907944,
+              "moe_norm": 1.412639998830855,
+              "moe": 819.600800037384,
+              "head_norm": 3.4172160625457764,
+              "head_norm_backward": 6.0135040283203125,
+              "moe_backward": 461.8669443130493,
+              "moe_norm_backward": 2.33984000608325,
+              "attention_norm_backward": 66.221440076828
+            },
+            {
+              "attention_norm": 70.98979210853577,
+              "moe_norm": 1.4145279983058572,
+              "moe": 821.3576011657715,
+              "head_norm": 3.3927359580993652,
+              "head_norm_backward": 5.45417594909668,
+              "moe_backward": 460.54841709136963,
+              "moe_norm_backward": 2.3510079979896545,
+              "attention_norm_backward": 64.89215981960297
+            },
+            {
+              "attention_norm": 69.52809590101242,
+              "moe_norm": 1.4075199952349067,
+              "moe": 820.3175349235535,
+              "head_norm": 3.375135898590088,
+              "head_norm_backward": 5.938015937805176,
+              "moe_backward": 461.6271333694458,
+              "moe_norm_backward": 2.368288017809391,
+              "attention_norm_backward": 66.12150394916534
+            },
+            {
+              "attention_norm": 70.1243200302124,
+              "moe_norm": 1.4113280018791556,
+              "moe": 823.3724150657654,
+              "head_norm": 3.4762558937072754,
+              "head_norm_backward": 5.458047866821289,
+              "moe_backward": 460.82658767700195,
+              "moe_norm_backward": 2.3485760055482388,
+              "attention_norm_backward": 63.307551860809326
+            },
+            {
+              "attention_norm": 71.72271996736526,
+              "moe_norm": 1.3881280031055212,
+              "moe": 818.5701742172241,
+              "head_norm": 3.460576057434082,
+              "head_norm_backward": 5.446944236755371,
+              "moe_backward": 461.12000131607056,
+              "moe_norm_backward": 2.3701119907200336,
+              "attention_norm_backward": 66.6322557926178
+            },
+            {
+              "attention_norm": 69.47971171140671,
+              "moe_norm": 1.4080319982022047,
+              "moe": 821.6991338729858,
+              "head_norm": 3.33951997756958,
+              "head_norm_backward": 5.994239807128906,
+              "moe_backward": 460.1234230995178,
+              "moe_norm_backward": 2.3668799996376038,
+              "attention_norm_backward": 66.18300831317902
+            },
+            {
+              "attention_norm": 69.72915184497833,
+              "moe_norm": 1.4191999966278672,
+              "moe": 820.678204536438,
+              "head_norm": 3.3646719455718994,
+              "head_norm_backward": 6.070784091949463,
+              "moe_backward": 461.39631843566895,
+              "moe_norm_backward": 2.3365760073065758,
+              "attention_norm_backward": 64.80313611030579
+            },
+            {
+              "attention_norm": 69.4811201095581,
+              "moe_norm": 1.402720003388822,
+              "moe": 822.9223990440369,
+              "head_norm": 3.3277440071105957,
+              "head_norm_backward": 5.450719833374023,
+              "moe_backward": 461.4887008666992,
+              "moe_norm_backward": 2.3815680034458637,
+              "attention_norm_backward": 64.64044797420502
+            },
+            {
+              "attention_norm": 70.12713623046875,
+              "moe_norm": 1.4359680069610476,
+              "moe": 821.176609992981,
+              "head_norm": 3.376192092895508,
+              "head_norm_backward": 5.9832000732421875,
+              "moe_backward": 461.104510307312,
+              "moe_norm_backward": 2.3776639997959137,
+              "attention_norm_backward": 65.06761634349823
+            },
+            {
+              "attention_norm": 71.0644798874855,
+              "moe_norm": 1.407647998072207,
+              "moe": 820.912477016449,
+              "head_norm": 3.4118399620056152,
+              "head_norm_backward": 5.490687847137451,
+              "moe_backward": 461.20089626312256,
+              "moe_norm_backward": 2.351871993392706,
+              "attention_norm_backward": 65.24118411540985
+            },
+            {
+              "attention_norm": 69.80905568599701,
+              "moe_norm": 1.4061440015211701,
+              "moe": 822.1155486106873,
+              "head_norm": 3.39849591255188,
+              "head_norm_backward": 6.101056098937988,
+              "moe_backward": 460.3430061340332,
+              "moe_norm_backward": 2.377824004739523,
+              "attention_norm_backward": 64.90188813209534
+            },
+            {
+              "attention_norm": 69.5180481672287,
+              "moe_norm": 1.4066239967942238,
+              "moe": 822.3944606781006,
+              "head_norm": 3.4567039012908936,
+              "head_norm_backward": 5.490431785583496,
+              "moe_backward": 461.487585067749,
+              "moe_norm_backward": 2.351071994751692,
+              "attention_norm_backward": 64.72579228878021
+            },
+            {
+              "attention_norm": 69.40972805023193,
+              "moe_norm": 1.418112000450492,
+              "moe": 822.4321889877319,
+              "head_norm": 3.4328320026397705,
+              "head_norm_backward": 5.487584114074707,
+              "moe_backward": 461.1202549934387,
+              "moe_norm_backward": 2.365247994661331,
+              "attention_norm_backward": 64.29644811153412
+            },
+            {
+              "attention_norm": 71.0739198923111,
+              "moe_norm": 1.3948479993268847,
+              "moe": 819.226396560669,
+              "head_norm": 3.3453760147094727,
+              "head_norm_backward": 5.679135799407959,
+              "moe_backward": 460.92067432403564,
+              "moe_norm_backward": 2.340479999780655,
+              "attention_norm_backward": 67.0358076095581
+            },
+            {
+              "attention_norm": 70.77503979206085,
+              "moe_norm": 1.386815999634564,
+              "moe": 819.4899196624756,
+              "head_norm": 3.390687942504883,
+              "head_norm_backward": 5.898848056793213,
+              "moe_backward": 461.34953689575195,
+              "moe_norm_backward": 2.3299839943647385,
+              "attention_norm_backward": 66.69942378997803
+            },
+            {
+              "attention_norm": 70.8941759467125,
+              "moe_norm": 1.404735998250544,
+              "moe": 819.2208957672119,
+              "head_norm": 3.312864065170288,
+              "head_norm_backward": 5.48908805847168,
+              "moe_backward": 462.0755558013916,
+              "moe_norm_backward": 2.3514879941940308,
+              "attention_norm_backward": 65.3932158946991
+            }
+          ],
+          "component_ms": {
+            "attention_norm": 70.77503979206085,
+            "moe_norm": 1.386815999634564,
+            "moe": 819.4899196624756,
+            "head_norm": 3.390687942504883,
+            "head_norm_backward": 5.898848056793213,
+            "moe_backward": 461.34953689575195,
+            "moe_norm_backward": 2.3299839943647385,
+            "attention_norm_backward": 66.69942378997803
+          },
+          "moe_ms": 1280.8394565582275,
+          "non_moe_attention_norm_lm_ms": 150.48079957533628,
+          "admission_ms": 0,
+          "llep_weight_and_gradient_MB": 0.0,
+          "llep_experts_offloaded_per_layer_mean": null,
+          "llep_layers_still_above_1p15": null,
+          "blocked_pct": 0.0,
+          "layers": [
+            {
+              "layer": 0,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 46677.1,
+              "max_calls": 47200,
+              "peak_over_topk_fair_mean": 1.4404296875,
+              "peak_over_topk_fair_p99": 1.4404296875,
+              "peak_over_topk_fair_max": 1.4404296875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 1,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 47497.6,
+              "max_calls": 48226,
+              "peak_over_topk_fair_mean": 1.47174072265625,
+              "peak_over_topk_fair_p99": 1.47174072265625,
+              "peak_over_topk_fair_max": 1.47174072265625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 2,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 55637.9,
+              "max_calls": 56141,
+              "peak_over_topk_fair_mean": 1.713287353515625,
+              "peak_over_topk_fair_p99": 1.713287353515625,
+              "peak_over_topk_fair_max": 1.713287353515625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 3,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 45831.85,
+              "max_calls": 46285,
+              "peak_over_topk_fair_mean": 1.412506103515625,
+              "peak_over_topk_fair_p99": 1.412506103515625,
+              "peak_over_topk_fair_max": 1.412506103515625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 4,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 61159.3,
+              "max_calls": 61450,
+              "peak_over_topk_fair_mean": 1.87530517578125,
+              "peak_over_topk_fair_p99": 1.87530517578125,
+              "peak_over_topk_fair_max": 1.87530517578125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 5,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 59771.649999999994,
+              "max_calls": 60823,
+              "peak_over_topk_fair_mean": 1.856170654296875,
+              "peak_over_topk_fair_p99": 1.856170654296875,
+              "peak_over_topk_fair_max": 1.856170654296875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 6,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 71797.2,
+              "max_calls": 72423,
+              "peak_over_topk_fair_mean": 2.210174560546875,
+              "peak_over_topk_fair_p99": 2.210174560546875,
+              "peak_over_topk_fair_max": 2.210174560546875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 7,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 60248.35,
+              "max_calls": 61708,
+              "peak_over_topk_fair_mean": 1.8831787109375,
+              "peak_over_topk_fair_p99": 1.8831787109375,
+              "peak_over_topk_fair_max": 1.8831787109375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 8,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 49525.55,
+              "max_calls": 49601,
+              "peak_over_topk_fair_mean": 1.513702392578125,
+              "peak_over_topk_fair_p99": 1.513702392578125,
+              "peak_over_topk_fair_max": 1.513702392578125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 9,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 75328.59999999999,
+              "max_calls": 80527,
+              "peak_over_topk_fair_mean": 2.457489013671875,
+              "peak_over_topk_fair_p99": 2.457489013671875,
+              "peak_over_topk_fair_max": 2.457489013671875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 10,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 49352.7,
+              "max_calls": 49404,
+              "peak_over_topk_fair_mean": 1.5076904296875,
+              "peak_over_topk_fair_p99": 1.5076904296875,
+              "peak_over_topk_fair_max": 1.5076904296875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 11,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 57856.99999999999,
+              "max_calls": 59456,
+              "peak_over_topk_fair_mean": 1.814453125,
+              "peak_over_topk_fair_p99": 1.814453125,
+              "peak_over_topk_fair_max": 1.814453125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 12,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 56696.149999999994,
+              "max_calls": 59210,
+              "peak_over_topk_fair_mean": 1.80694580078125,
+              "peak_over_topk_fair_p99": 1.80694580078125,
+              "peak_over_topk_fair_max": 1.80694580078125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 13,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 44973.55,
+              "max_calls": 45115,
+              "peak_over_topk_fair_mean": 1.376800537109375,
+              "peak_over_topk_fair_p99": 1.376800537109375,
+              "peak_over_topk_fair_max": 1.376800537109375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 14,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 64633.299999999996,
+              "max_calls": 66517,
+              "peak_over_topk_fair_mean": 2.029937744140625,
+              "peak_over_topk_fair_p99": 2.029937744140625,
+              "peak_over_topk_fair_max": 2.029937744140625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 15,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 56873.799999999996,
+              "max_calls": 58432,
+              "peak_over_topk_fair_mean": 1.783203125,
+              "peak_over_topk_fair_p99": 1.783203125,
+              "peak_over_topk_fair_max": 1.783203125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 16,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 61034.15,
+              "max_calls": 61454,
+              "peak_over_topk_fair_mean": 1.87542724609375,
+              "peak_over_topk_fair_p99": 1.87542724609375,
+              "peak_over_topk_fair_max": 1.87542724609375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 17,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 61362.65,
+              "max_calls": 61862,
+              "peak_over_topk_fair_mean": 1.88787841796875,
+              "peak_over_topk_fair_p99": 1.88787841796875,
+              "peak_over_topk_fair_max": 1.88787841796875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 18,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 70781.45,
+              "max_calls": 71519,
+              "peak_over_topk_fair_mean": 2.182586669921875,
+              "peak_over_topk_fair_p99": 2.182586669921875,
+              "peak_over_topk_fair_max": 2.182586669921875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 19,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 49970.6,
+              "max_calls": 50057,
+              "peak_over_topk_fair_mean": 1.527618408203125,
+              "peak_over_topk_fair_p99": 1.527618408203125,
+              "peak_over_topk_fair_max": 1.527618408203125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 20,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 51332.85,
+              "max_calls": 51417,
+              "peak_over_topk_fair_mean": 1.569122314453125,
+              "peak_over_topk_fair_p99": 1.569122314453125,
+              "peak_over_topk_fair_max": 1.569122314453125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 21,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 67292.25,
+              "max_calls": 69405,
+              "peak_over_topk_fair_mean": 2.118072509765625,
+              "peak_over_topk_fair_p99": 2.118072509765625,
+              "peak_over_topk_fair_max": 2.118072509765625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 22,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 50598.45,
+              "max_calls": 51240,
+              "peak_over_topk_fair_mean": 1.563720703125,
+              "peak_over_topk_fair_p99": 1.563720703125,
+              "peak_over_topk_fair_max": 1.563720703125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 23,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 62520.549999999996,
+              "max_calls": 64945,
+              "peak_over_topk_fair_mean": 1.981964111328125,
+              "peak_over_topk_fair_p99": 1.981964111328125,
+              "peak_over_topk_fair_max": 1.981964111328125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 24,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 60796.7,
+              "max_calls": 63224,
+              "peak_over_topk_fair_mean": 1.929443359375,
+              "peak_over_topk_fair_p99": 1.929443359375,
+              "peak_over_topk_fair_max": 1.929443359375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 25,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 50919.5,
+              "max_calls": 50981,
+              "peak_over_topk_fair_mean": 1.555816650390625,
+              "peak_over_topk_fair_p99": 1.555816650390625,
+              "peak_over_topk_fair_max": 1.555816650390625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 26,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 57664.399999999994,
+              "max_calls": 59240,
+              "peak_over_topk_fair_mean": 1.807861328125,
+              "peak_over_topk_fair_p99": 1.807861328125,
+              "peak_over_topk_fair_max": 1.807861328125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 27,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 56106.7,
+              "max_calls": 57292,
+              "peak_over_topk_fair_mean": 1.7484130859375,
+              "peak_over_topk_fair_p99": 1.7484130859375,
+              "peak_over_topk_fair_max": 1.7484130859375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 28,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 60622.899999999994,
+              "max_calls": 61597,
+              "peak_over_topk_fair_mean": 1.879791259765625,
+              "peak_over_topk_fair_p99": 1.879791259765625,
+              "peak_over_topk_fair_max": 1.879791259765625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 29,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 68506.9,
+              "max_calls": 70498,
+              "peak_over_topk_fair_mean": 2.15142822265625,
+              "peak_over_topk_fair_p99": 2.15142822265625,
+              "peak_over_topk_fair_max": 2.15142822265625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 30,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 69047.45,
+              "max_calls": 69431,
+              "peak_over_topk_fair_mean": 2.118865966796875,
+              "peak_over_topk_fair_p99": 2.118865966796875,
+              "peak_over_topk_fair_max": 2.118865966796875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 31,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 55879.5,
+              "max_calls": 56772,
+              "peak_over_topk_fair_mean": 1.7325439453125,
+              "peak_over_topk_fair_p99": 1.7325439453125,
+              "peak_over_topk_fair_max": 1.7325439453125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 32,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 56101.899999999994,
+              "max_calls": 57295,
+              "peak_over_topk_fair_mean": 1.748504638671875,
+              "peak_over_topk_fair_p99": 1.748504638671875,
+              "peak_over_topk_fair_max": 1.748504638671875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 33,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 55965.65,
+              "max_calls": 56492,
+              "peak_over_topk_fair_mean": 1.7239990234375,
+              "peak_over_topk_fair_p99": 1.7239990234375,
+              "peak_over_topk_fair_max": 1.7239990234375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 34,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 48712.0,
+              "max_calls": 49057,
+              "peak_over_topk_fair_mean": 1.497100830078125,
+              "peak_over_topk_fair_p99": 1.497100830078125,
+              "peak_over_topk_fair_max": 1.497100830078125,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 35,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 58436.59999999999,
+              "max_calls": 60827,
+              "peak_over_topk_fair_mean": 1.856292724609375,
+              "peak_over_topk_fair_p99": 1.856292724609375,
+              "peak_over_topk_fair_max": 1.856292724609375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 36,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 50692.75,
+              "max_calls": 51307,
+              "peak_over_topk_fair_mean": 1.565765380859375,
+              "peak_over_topk_fair_p99": 1.565765380859375,
+              "peak_over_topk_fair_max": 1.565765380859375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 37,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 50817.2,
+              "max_calls": 52373,
+              "peak_over_topk_fair_mean": 1.598297119140625,
+              "peak_over_topk_fair_p99": 1.598297119140625,
+              "peak_over_topk_fair_max": 1.598297119140625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 38,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 55628.4,
+              "max_calls": 56355,
+              "peak_over_topk_fair_mean": 1.719818115234375,
+              "peak_over_topk_fair_p99": 1.719818115234375,
+              "peak_over_topk_fair_max": 1.719818115234375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 39,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 57486.49999999999,
+              "max_calls": 59495,
+              "peak_over_topk_fair_mean": 1.815643310546875,
+              "peak_over_topk_fair_p99": 1.815643310546875,
+              "peak_over_topk_fair_max": 1.815643310546875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 40,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 67280.59999999999,
+              "max_calls": 69206,
+              "peak_over_topk_fair_mean": 2.11199951171875,
+              "peak_over_topk_fair_p99": 2.11199951171875,
+              "peak_over_topk_fair_max": 2.11199951171875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 41,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 58769.85,
+              "max_calls": 60099,
+              "peak_over_topk_fair_mean": 1.834075927734375,
+              "peak_over_topk_fair_p99": 1.834075927734375,
+              "peak_over_topk_fair_max": 1.834075927734375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 42,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 62790.6,
+              "max_calls": 63234,
+              "peak_over_topk_fair_mean": 1.92974853515625,
+              "peak_over_topk_fair_p99": 1.92974853515625,
+              "peak_over_topk_fair_max": 1.92974853515625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 43,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 54418.049999999996,
+              "max_calls": 55092,
+              "peak_over_topk_fair_mean": 1.6812744140625,
+              "peak_over_topk_fair_p99": 1.6812744140625,
+              "peak_over_topk_fair_max": 1.6812744140625,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 44,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 50551.25,
+              "max_calls": 50750,
+              "peak_over_topk_fair_mean": 1.54876708984375,
+              "peak_over_topk_fair_p99": 1.54876708984375,
+              "peak_over_topk_fair_max": 1.54876708984375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 45,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 72012.25,
+              "max_calls": 74200,
+              "peak_over_topk_fair_mean": 2.264404296875,
+              "peak_over_topk_fair_p99": 2.264404296875,
+              "peak_over_topk_fair_max": 2.264404296875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 46,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 75907.99999999999,
+              "max_calls": 80270,
+              "peak_over_topk_fair_mean": 2.44964599609375,
+              "peak_over_topk_fair_p99": 2.44964599609375,
+              "peak_over_topk_fair_max": 2.44964599609375,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            },
+            {
+              "layer": 47,
+              "mean_calls_per_rank": 32768.0,
+              "p99_calls": 56983.35,
+              "max_calls": 57471,
+              "peak_over_topk_fair_mean": 1.753875732421875,
+              "peak_over_topk_fair_p99": 1.753875732421875,
+              "peak_over_topk_fair_max": 1.753875732421875,
+              "admitted_each_invocation": [
+                524288
+              ],
+              "admitted": 524288,
+              "possible": 524288
+            }
+          ],
+          "instrumented_wall_ms": 1506.1099389999981
+        },
+        "credit_deep": {
+          "component_rank": 14,
+          "component_ms_by_rank": [
+            {
+              "attention_norm": 69.56028789281845,
+              "moe_norm": 1.4262719992548227,
+              "moe": 702.9569272994995,
+              "admission": 4.6635839976370335,
+              "head_norm": 3.422368049621582,
+              "head_norm_backward": 5.9937920570373535,
+              "moe_backward": 377.8131217956543,
+              "moe_norm_backward": 2.3472320027649403,
+              "attention_norm_backward": 66.22399973869324
+            },
+            {
+              "attention_norm": 70.93923181295395,
+              "moe_norm": 1.4104319997131824,
+              "moe": 701.9719371795654,
+              "admission": 4.771679978817701,
+              "head_norm": 3.395456075668335,
+              "head_norm_backward": 5.454783916473389,
+              "moe_backward": 379.04348707199097,
+              "moe_norm_backward": 2.3573439866304398,
+              "attention_norm_backward": 64.93801617622375
+            },
+            {
+              "attention_norm": 69.493792116642,
+              "moe_norm": 1.414303993806243,
+              "moe": 702.63219165802,
+              "admission": 4.687647979706526,
+              "head_norm": 3.383039951324463,
+              "head_norm_backward": 5.936255931854248,
+              "moe_backward": 378.37596702575684,
+              "moe_norm_backward": 2.3583039976656437,
+              "attention_norm_backward": 66.14716804027557
+            },
+            {
+              "attention_norm": 70.19414418935776,
+              "moe_norm": 1.416671996936202,
+              "moe": 705.0518388748169,
+              "admission": 4.655807990580797,
+              "head_norm": 3.485919952392578,
+              "head_norm_backward": 5.456736087799072,
+              "moe_backward": 378.3098258972168,
+              "moe_norm_backward": 2.3559360057115555,
+              "attention_norm_backward": 63.29292821884155
+            },
+            {
+              "attention_norm": 71.68662393093109,
+              "moe_norm": 1.3899520011618733,
+              "moe": 701.5796799659729,
+              "admission": 4.694336008280516,
+              "head_norm": 3.4534718990325928,
+              "head_norm_backward": 5.446752071380615,
+              "moe_backward": 377.3808331489563,
+              "moe_norm_backward": 2.341568000614643,
+              "attention_norm_backward": 66.64537596702576
+            },
+            {
+              "attention_norm": 69.41807997226715,
+              "moe_norm": 1.4078399995341897,
+              "moe": 702.1166062355042,
+              "admission": 4.7810879945755005,
+              "head_norm": 3.3442881107330322,
+              "head_norm_backward": 5.9778242111206055,
+              "moe_backward": 378.9536633491516,
+              "moe_norm_backward": 2.3542079962790012,
+              "attention_norm_backward": 66.21024012565613
+            },
+            {
+              "attention_norm": 69.76627218723297,
+              "moe_norm": 1.4148800000548363,
+              "moe": 702.8214082717896,
+              "admission": 4.653983987867832,
+              "head_norm": 3.379744052886963,
+              "head_norm_backward": 6.077983856201172,
+              "moe_backward": 378.23935890197754,
+              "moe_norm_backward": 2.339615996927023,
+              "attention_norm_backward": 64.80220818519592
+            },
+            {
+              "attention_norm": 69.49827194213867,
+              "moe_norm": 1.4079040009528399,
+              "moe": 705.5671701431274,
+              "admission": 4.750623993575573,
+              "head_norm": 3.3280320167541504,
+              "head_norm_backward": 5.444736003875732,
+              "moe_backward": 377.8439350128174,
+              "moe_norm_backward": 2.3610879965126514,
+              "attention_norm_backward": 64.61715185642242
+            },
+            {
+              "attention_norm": 70.14879983663559,
+              "moe_norm": 1.4201919995248318,
+              "moe": 702.6836805343628,
+              "admission": 4.762464005500078,
+              "head_norm": 3.380703926086426,
+              "head_norm_backward": 5.981344223022461,
+              "moe_backward": 378.7500796318054,
+              "moe_norm_backward": 2.36854400485754,
+              "attention_norm_backward": 65.15654373168945
+            },
+            {
+              "attention_norm": 70.98214411735535,
+              "moe_norm": 1.4148160004988313,
+              "moe": 702.9990706443787,
+              "admission": 4.667103998363018,
+              "head_norm": 3.3907198905944824,
+              "head_norm_backward": 5.488639831542969,
+              "moe_backward": 378.42623949050903,
+              "moe_norm_backward": 2.3471679985523224,
+              "attention_norm_backward": 65.19692754745483
+            },
+            {
+              "attention_norm": 69.8386241197586,
+              "moe_norm": 1.4148799991235137,
+              "moe": 703.1768960952759,
+              "admission": 4.671647988259792,
+              "head_norm": 3.3973119258880615,
+              "head_norm_backward": 6.091584205627441,
+              "moe_backward": 378.5193920135498,
+              "moe_norm_backward": 2.344352003186941,
+              "attention_norm_backward": 64.96044838428497
+            },
+            {
+              "attention_norm": 69.63164818286896,
+              "moe_norm": 1.4118719985708594,
+              "moe": 703.6261115074158,
+              "admission": 4.704895988106728,
+              "head_norm": 3.436255931854248,
+              "head_norm_backward": 5.491231918334961,
+              "moe_backward": 379.31977796554565,
+              "moe_norm_backward": 2.34425600618124,
+              "attention_norm_backward": 64.74889600276947
+            },
+            {
+              "attention_norm": 69.51423978805542,
+              "moe_norm": 1.4081919938325882,
+              "moe": 703.9167046546936,
+              "admission": 4.68470399454236,
+              "head_norm": 3.403455972671509,
+              "head_norm_backward": 5.4878082275390625,
+              "moe_backward": 378.7761926651001,
+              "moe_norm_backward": 2.3508800007402897,
+              "attention_norm_backward": 64.30870413780212
+            },
+            {
+              "attention_norm": 70.98534405231476,
+              "moe_norm": 1.3959680004045367,
+              "moe": 700.9934067726135,
+              "admission": 4.752991996705532,
+              "head_norm": 3.353663921356201,
+              "head_norm_backward": 5.6809282302856445,
+              "moe_backward": 378.42431926727295,
+              "moe_norm_backward": 2.3593279868364334,
+              "attention_norm_backward": 66.98607981204987
+            },
+            {
+              "attention_norm": 70.79196798801422,
+              "moe_norm": 1.3976319944486022,
+              "moe": 701.2748808860779,
+              "admission": 4.6949119828641415,
+              "head_norm": 3.384927988052368,
+              "head_norm_backward": 5.894944190979004,
+              "moe_backward": 378.81244945526123,
+              "moe_norm_backward": 2.3564480021595955,
+              "attention_norm_backward": 66.5920639038086
+            },
+            {
+              "attention_norm": 70.8138878941536,
+              "moe_norm": 1.3984959991648793,
+              "moe": 702.0176329612732,
+              "admission": 4.72198398411274,
+              "head_norm": 3.3176000118255615,
+              "head_norm_backward": 5.501664161682129,
+              "moe_backward": 378.69904088974,
+              "moe_norm_backward": 2.3250239938497543,
+              "attention_norm_backward": 65.36111962795258
+            }
+          ],
+          "component_ms": {
+            "attention_norm": 70.79196798801422,
+            "moe_norm": 1.3976319944486022,
+            "moe": 701.2748808860779,
+            "admission": 4.6949119828641415,
+            "head_norm": 3.384927988052368,
+            "head_norm_backward": 5.894944190979004,
+            "moe_backward": 378.81244945526123,
+            "moe_norm_backward": 2.3564480021595955,
+            "attention_norm_backward": 66.5920639038086
+          },
+          "moe_ms": 1080.087330341339,
+          "non_moe_attention_norm_lm_ms": 150.41798406746238,
+          "admission_ms": 4.6949119828641415,
+          "llep_weight_and_gradient_MB": 0.0,
+          "llep_experts_offloaded_per_layer_mean": null,
+          "llep_layers_still_above_1p15": null,
+          "blocked_pct": 6.136504809061682,
+          "layers": [
+            {
+              "layer": 0,
+              "mean_calls_per_rank": 32612.0,
+              "p99_calls": 45185.549999999996,
+              "max_calls": 45501,
+              "peak_over_topk_fair_mean": 1.388580322265625,
+              "peak_over_topk_fair_p99": 1.388580322265625,
+              "peak_over_topk_fair_max": 1.388580322265625,
+              "admitted_each_invocation": [
+                521792
+              ],
+              "admitted": 521792,
+              "possible": 524288
+            },
+            {
+              "layer": 1,
+              "mean_calls_per_rank": 32466.1875,
+              "p99_calls": 45471.95,
+              "max_calls": 46130,
+              "peak_over_topk_fair_mean": 1.40777587890625,
+              "peak_over_topk_fair_p99": 1.40777587890625,
+              "peak_over_topk_fair_max": 1.40777587890625,
+              "admitted_each_invocation": [
+                519459
+              ],
+              "admitted": 519459,
+              "possible": 524288
+            },
+            {
+              "layer": 2,
+              "mean_calls_per_rank": 31234.1875,
+              "p99_calls": 48401.0,
+              "max_calls": 48785,
+              "peak_over_topk_fair_mean": 1.488800048828125,
+              "peak_over_topk_fair_p99": 1.488800048828125,
+              "peak_over_topk_fair_max": 1.488800048828125,
+              "admitted_each_invocation": [
+                499747
+              ],
+              "admitted": 499747,
+              "possible": 524288
+            },
+            {
+              "layer": 3,
+              "mean_calls_per_rank": 32233.625,
+              "p99_calls": 43073.05,
+              "max_calls": 43198,
+              "peak_over_topk_fair_mean": 1.31829833984375,
+              "peak_over_topk_fair_p99": 1.31829833984375,
+              "peak_over_topk_fair_max": 1.31829833984375,
+              "admitted_each_invocation": [
+                515738
+              ],
+              "admitted": 515738,
+              "possible": 524288
+            },
+            {
+              "layer": 4,
+              "mean_calls_per_rank": 30289.875,
+              "p99_calls": 48209.55,
+              "max_calls": 48261,
+              "peak_over_topk_fair_mean": 1.472808837890625,
+              "peak_over_topk_fair_p99": 1.472808837890625,
+              "peak_over_topk_fair_max": 1.472808837890625,
+              "admitted_each_invocation": [
+                484638
+              ],
+              "admitted": 484638,
+              "possible": 524288
+            },
+            {
+              "layer": 5,
+              "mean_calls_per_rank": 30851.125,
+              "p99_calls": 47062.05,
+              "max_calls": 47184,
+              "peak_over_topk_fair_mean": 1.43994140625,
+              "peak_over_topk_fair_p99": 1.43994140625,
+              "peak_over_topk_fair_max": 1.43994140625,
+              "admitted_each_invocation": [
+                493618
+              ],
+              "admitted": 493618,
+              "possible": 524288
+            },
+            {
+              "layer": 6,
+              "mean_calls_per_rank": 28935.0,
+              "p99_calls": 51553.5,
+              "max_calls": 51699,
+              "peak_over_topk_fair_mean": 1.577728271484375,
+              "peak_over_topk_fair_p99": 1.577728271484375,
+              "peak_over_topk_fair_max": 1.577728271484375,
+              "admitted_each_invocation": [
+                462960
+              ],
+              "admitted": 462960,
+              "possible": 524288
+            },
+            {
+              "layer": 7,
+              "mean_calls_per_rank": 30123.0,
+              "p99_calls": 48242.1,
+              "max_calls": 48549,
+              "peak_over_topk_fair_mean": 1.481597900390625,
+              "peak_over_topk_fair_p99": 1.481597900390625,
+              "peak_over_topk_fair_max": 1.481597900390625,
+              "admitted_each_invocation": [
+                481968
+              ],
+              "admitted": 481968,
+              "possible": 524288
+            },
+            {
+              "layer": 8,
+              "mean_calls_per_rank": 31264.6875,
+              "p99_calls": 45422.75,
+              "max_calls": 45560,
+              "peak_over_topk_fair_mean": 1.390380859375,
+              "peak_over_topk_fair_p99": 1.390380859375,
+              "peak_over_topk_fair_max": 1.390380859375,
+              "admitted_each_invocation": [
+                500235
+              ],
+              "admitted": 500235,
+              "possible": 524288
+            },
+            {
+              "layer": 9,
+              "mean_calls_per_rank": 30028.6875,
+              "p99_calls": 49747.649999999994,
+              "max_calls": 50787,
+              "peak_over_topk_fair_mean": 1.549896240234375,
+              "peak_over_topk_fair_p99": 1.549896240234375,
+              "peak_over_topk_fair_max": 1.549896240234375,
+              "admitted_each_invocation": [
+                480459
+              ],
+              "admitted": 480459,
+              "possible": 524288
+            },
+            {
+              "layer": 10,
+              "mean_calls_per_rank": 31813.25,
+              "p99_calls": 43932.25,
+              "max_calls": 44086,
+              "peak_over_topk_fair_mean": 1.34539794921875,
+              "peak_over_topk_fair_p99": 1.34539794921875,
+              "peak_over_topk_fair_max": 1.34539794921875,
+              "admitted_each_invocation": [
+                509012
+              ],
+              "admitted": 509012,
+              "possible": 524288
+            },
+            {
+              "layer": 11,
+              "mean_calls_per_rank": 31376.5,
+              "p99_calls": 46713.049999999996,
+              "max_calls": 47057,
+              "peak_over_topk_fair_mean": 1.436065673828125,
+              "peak_over_topk_fair_p99": 1.436065673828125,
+              "peak_over_topk_fair_max": 1.436065673828125,
+              "admitted_each_invocation": [
+                502024
+              ],
+              "admitted": 502024,
+              "possible": 524288
+            },
+            {
+              "layer": 12,
+              "mean_calls_per_rank": 31539.375,
+              "p99_calls": 47573.5,
+              "max_calls": 48568,
+              "peak_over_topk_fair_mean": 1.482177734375,
+              "peak_over_topk_fair_p99": 1.482177734375,
+              "peak_over_topk_fair_max": 1.482177734375,
+              "admitted_each_invocation": [
+                504630
+              ],
+              "admitted": 504630,
+              "possible": 524288
+            },
+            {
+              "layer": 13,
+              "mean_calls_per_rank": 31996.125,
+              "p99_calls": 42443.35,
+              "max_calls": 42622,
+              "peak_over_topk_fair_mean": 1.30072021484375,
+              "peak_over_topk_fair_p99": 1.30072021484375,
+              "peak_over_topk_fair_max": 1.30072021484375,
+              "admitted_each_invocation": [
+                511938
+              ],
+              "admitted": 511938,
+              "possible": 524288
+            },
+            {
+              "layer": 14,
+              "mean_calls_per_rank": 30375.75,
+              "p99_calls": 48058.35,
+              "max_calls": 48861,
+              "peak_over_topk_fair_mean": 1.491119384765625,
+              "peak_over_topk_fair_p99": 1.491119384765625,
+              "peak_over_topk_fair_max": 1.491119384765625,
+              "admitted_each_invocation": [
+                486012
+              ],
+              "admitted": 486012,
+              "possible": 524288
+            },
+            {
+              "layer": 15,
+              "mean_calls_per_rank": 30478.375,
+              "p99_calls": 44729.75,
+              "max_calls": 44954,
+              "peak_over_topk_fair_mean": 1.37188720703125,
+              "peak_over_topk_fair_p99": 1.37188720703125,
+              "peak_over_topk_fair_max": 1.37188720703125,
+              "admitted_each_invocation": [
+                487654
+              ],
+              "admitted": 487654,
+              "possible": 524288
+            },
+            {
+              "layer": 16,
+              "mean_calls_per_rank": 29141.625,
+              "p99_calls": 47854.299999999996,
+              "max_calls": 48235,
+              "peak_over_topk_fair_mean": 1.472015380859375,
+              "peak_over_topk_fair_p99": 1.472015380859375,
+              "peak_over_topk_fair_max": 1.472015380859375,
+              "admitted_each_invocation": [
+                466266
+              ],
+              "admitted": 466266,
+              "possible": 524288
+            },
+            {
+              "layer": 17,
+              "mean_calls_per_rank": 30375.9375,
+              "p99_calls": 49177.3,
+              "max_calls": 49240,
+              "peak_over_topk_fair_mean": 1.502685546875,
+              "peak_over_topk_fair_p99": 1.502685546875,
+              "peak_over_topk_fair_max": 1.502685546875,
+              "admitted_each_invocation": [
+                486015
+              ],
+              "admitted": 486015,
+              "possible": 524288
+            },
+            {
+              "layer": 18,
+              "mean_calls_per_rank": 28683.125,
+              "p99_calls": 50420.4,
+              "max_calls": 50457,
+              "peak_over_topk_fair_mean": 1.539825439453125,
+              "peak_over_topk_fair_p99": 1.539825439453125,
+              "peak_over_topk_fair_max": 1.539825439453125,
+              "admitted_each_invocation": [
+                458930
+              ],
+              "admitted": 458930,
+              "possible": 524288
+            },
+            {
+              "layer": 19,
+              "mean_calls_per_rank": 29636.625,
+              "p99_calls": 44706.6,
+              "max_calls": 44712,
+              "peak_over_topk_fair_mean": 1.364501953125,
+              "peak_over_topk_fair_p99": 1.364501953125,
+              "peak_over_topk_fair_max": 1.364501953125,
+              "admitted_each_invocation": [
+                474186
+              ],
+              "admitted": 474186,
+              "possible": 524288
+            },
+            {
+              "layer": 20,
+              "mean_calls_per_rank": 30813.125,
+              "p99_calls": 45275.15,
+              "max_calls": 45293,
+              "peak_over_topk_fair_mean": 1.382232666015625,
+              "peak_over_topk_fair_p99": 1.382232666015625,
+              "peak_over_topk_fair_max": 1.382232666015625,
+              "admitted_each_invocation": [
+                493010
+              ],
+              "admitted": 493010,
+              "possible": 524288
+            },
+            {
+              "layer": 21,
+              "mean_calls_per_rank": 29978.25,
+              "p99_calls": 47939.0,
+              "max_calls": 48197,
+              "peak_over_topk_fair_mean": 1.470855712890625,
+              "peak_over_topk_fair_p99": 1.470855712890625,
+              "peak_over_topk_fair_max": 1.470855712890625,
+              "admitted_each_invocation": [
+                479652
+              ],
+              "admitted": 479652,
+              "possible": 524288
+            },
+            {
+              "layer": 22,
+              "mean_calls_per_rank": 31483.25,
+              "p99_calls": 43009.1,
+              "max_calls": 43157,
+              "peak_over_topk_fair_mean": 1.317047119140625,
+              "peak_over_topk_fair_p99": 1.317047119140625,
+              "peak_over_topk_fair_max": 1.317047119140625,
+              "admitted_each_invocation": [
+                503732
+              ],
+              "admitted": 503732,
+              "possible": 524288
+            },
+            {
+              "layer": 23,
+              "mean_calls_per_rank": 30823.125,
+              "p99_calls": 46068.6,
+              "max_calls": 46908,
+              "peak_over_topk_fair_mean": 1.4315185546875,
+              "peak_over_topk_fair_p99": 1.4315185546875,
+              "peak_over_topk_fair_max": 1.4315185546875,
+              "admitted_each_invocation": [
+                493170
+              ],
+              "admitted": 493170,
+              "possible": 524288
+            },
+            {
+              "layer": 24,
+              "mean_calls_per_rank": 31192.8125,
+              "p99_calls": 47762.6,
+              "max_calls": 48956,
+              "peak_over_topk_fair_mean": 1.4940185546875,
+              "peak_over_topk_fair_p99": 1.4940185546875,
+              "peak_over_topk_fair_max": 1.4940185546875,
+              "admitted_each_invocation": [
+                499085
+              ],
+              "admitted": 499085,
+              "possible": 524288
+            },
+            {
+              "layer": 25,
+              "mean_calls_per_rank": 31551.625,
+              "p99_calls": 44622.15,
+              "max_calls": 45093,
+              "peak_over_topk_fair_mean": 1.376129150390625,
+              "peak_over_topk_fair_p99": 1.376129150390625,
+              "peak_over_topk_fair_max": 1.376129150390625,
+              "admitted_each_invocation": [
+                504826
+              ],
+              "admitted": 504826,
+              "possible": 524288
+            },
+            {
+              "layer": 26,
+              "mean_calls_per_rank": 30768.5,
+              "p99_calls": 46638.95,
+              "max_calls": 47135,
+              "peak_over_topk_fair_mean": 1.438446044921875,
+              "peak_over_topk_fair_p99": 1.438446044921875,
+              "peak_over_topk_fair_max": 1.438446044921875,
+              "admitted_each_invocation": [
+                492296
+              ],
+              "admitted": 492296,
+              "possible": 524288
+            },
+            {
+              "layer": 27,
+              "mean_calls_per_rank": 30535.3125,
+              "p99_calls": 45214.3,
+              "max_calls": 45337,
+              "peak_over_topk_fair_mean": 1.383575439453125,
+              "peak_over_topk_fair_p99": 1.383575439453125,
+              "peak_over_topk_fair_max": 1.383575439453125,
+              "admitted_each_invocation": [
+                488565
+              ],
+              "admitted": 488565,
+              "possible": 524288
+            },
+            {
+              "layer": 28,
+              "mean_calls_per_rank": 30099.125,
+              "p99_calls": 44944.65,
+              "max_calls": 45027,
+              "peak_over_topk_fair_mean": 1.374114990234375,
+              "peak_over_topk_fair_p99": 1.374114990234375,
+              "peak_over_topk_fair_max": 1.374114990234375,
+              "admitted_each_invocation": [
+                481586
+              ],
+              "admitted": 481586,
+              "possible": 524288
+            },
+            {
+              "layer": 29,
+              "mean_calls_per_rank": 30258.5,
+              "p99_calls": 49507.25,
+              "max_calls": 50018,
+              "peak_over_topk_fair_mean": 1.52642822265625,
+              "peak_over_topk_fair_p99": 1.52642822265625,
+              "peak_over_topk_fair_max": 1.52642822265625,
+              "admitted_each_invocation": [
+                484136
+              ],
+              "admitted": 484136,
+              "possible": 524288
+            },
+            {
+              "layer": 30,
+              "mean_calls_per_rank": 28874.1875,
+              "p99_calls": 50516.4,
+              "max_calls": 50586,
+              "peak_over_topk_fair_mean": 1.54376220703125,
+              "peak_over_topk_fair_p99": 1.54376220703125,
+              "peak_over_topk_fair_max": 1.54376220703125,
+              "admitted_each_invocation": [
+                461987
+              ],
+              "admitted": 461987,
+              "possible": 524288
+            },
+            {
+              "layer": 31,
+              "mean_calls_per_rank": 30294.125,
+              "p99_calls": 44736.5,
+              "max_calls": 44882,
+              "peak_over_topk_fair_mean": 1.36968994140625,
+              "peak_over_topk_fair_p99": 1.36968994140625,
+              "peak_over_topk_fair_max": 1.36968994140625,
+              "admitted_each_invocation": [
+                484706
+              ],
+              "admitted": 484706,
+              "possible": 524288
+            },
+            {
+              "layer": 32,
+              "mean_calls_per_rank": 30576.6875,
+              "p99_calls": 47300.0,
+              "max_calls": 47990,
+              "peak_over_topk_fair_mean": 1.46453857421875,
+              "peak_over_topk_fair_p99": 1.46453857421875,
+              "peak_over_topk_fair_max": 1.46453857421875,
+              "admitted_each_invocation": [
+                489227
+              ],
+              "admitted": 489227,
+              "possible": 524288
+            },
+            {
+              "layer": 33,
+              "mean_calls_per_rank": 30528.625,
+              "p99_calls": 45542.35,
+              "max_calls": 45559,
+              "peak_over_topk_fair_mean": 1.390350341796875,
+              "peak_over_topk_fair_p99": 1.390350341796875,
+              "peak_over_topk_fair_max": 1.390350341796875,
+              "admitted_each_invocation": [
+                488458
+              ],
+              "admitted": 488458,
+              "possible": 524288
+            },
+            {
+              "layer": 34,
+              "mean_calls_per_rank": 31544.25,
+              "p99_calls": 42947.6,
+              "max_calls": 43223,
+              "peak_over_topk_fair_mean": 1.319061279296875,
+              "peak_over_topk_fair_p99": 1.319061279296875,
+              "peak_over_topk_fair_max": 1.319061279296875,
+              "admitted_each_invocation": [
+                504708
+              ],
+              "admitted": 504708,
+              "possible": 524288
+            },
+            {
+              "layer": 35,
+              "mean_calls_per_rank": 31184.875,
+              "p99_calls": 45311.7,
+              "max_calls": 46206,
+              "peak_over_topk_fair_mean": 1.41009521484375,
+              "peak_over_topk_fair_p99": 1.41009521484375,
+              "peak_over_topk_fair_max": 1.41009521484375,
+              "admitted_each_invocation": [
+                498958
+              ],
+              "admitted": 498958,
+              "possible": 524288
+            },
+            {
+              "layer": 36,
+              "mean_calls_per_rank": 31796.0,
+              "p99_calls": 45625.15,
+              "max_calls": 46444,
+              "peak_over_topk_fair_mean": 1.4173583984375,
+              "peak_over_topk_fair_p99": 1.4173583984375,
+              "peak_over_topk_fair_max": 1.4173583984375,
+              "admitted_each_invocation": [
+                508736
+              ],
+              "admitted": 508736,
+              "possible": 524288
+            },
+            {
+              "layer": 37,
+              "mean_calls_per_rank": 31750.625,
+              "p99_calls": 42963.2,
+              "max_calls": 43355,
+              "peak_over_topk_fair_mean": 1.323089599609375,
+              "peak_over_topk_fair_p99": 1.323089599609375,
+              "peak_over_topk_fair_max": 1.323089599609375,
+              "admitted_each_invocation": [
+                508010
+              ],
+              "admitted": 508010,
+              "possible": 524288
+            },
+            {
+              "layer": 38,
+              "mean_calls_per_rank": 31199.3125,
+              "p99_calls": 46079.0,
+              "max_calls": 46259,
+              "peak_over_topk_fair_mean": 1.411712646484375,
+              "peak_over_topk_fair_p99": 1.411712646484375,
+              "peak_over_topk_fair_max": 1.411712646484375,
+              "admitted_each_invocation": [
+                499189
+              ],
+              "admitted": 499189,
+              "possible": 524288
+            },
+            {
+              "layer": 39,
+              "mean_calls_per_rank": 31171.5625,
+              "p99_calls": 46391.35,
+              "max_calls": 47074,
+              "peak_over_topk_fair_mean": 1.43658447265625,
+              "peak_over_topk_fair_p99": 1.43658447265625,
+              "peak_over_topk_fair_max": 1.43658447265625,
+              "admitted_each_invocation": [
+                498745
+              ],
+              "admitted": 498745,
+              "possible": 524288
+            },
+            {
+              "layer": 40,
+              "mean_calls_per_rank": 30389.125,
+              "p99_calls": 48901.299999999996,
+              "max_calls": 49411,
+              "peak_over_topk_fair_mean": 1.507904052734375,
+              "peak_over_topk_fair_p99": 1.507904052734375,
+              "peak_over_topk_fair_max": 1.507904052734375,
+              "admitted_each_invocation": [
+                486226
+              ],
+              "admitted": 486226,
+              "possible": 524288
+            },
+            {
+              "layer": 41,
+              "mean_calls_per_rank": 30960.875,
+              "p99_calls": 47437.4,
+              "max_calls": 47546,
+              "peak_over_topk_fair_mean": 1.45098876953125,
+              "peak_over_topk_fair_p99": 1.45098876953125,
+              "peak_over_topk_fair_max": 1.45098876953125,
+              "admitted_each_invocation": [
+                495374
+              ],
+              "admitted": 495374,
+              "possible": 524288
+            },
+            {
+              "layer": 42,
+              "mean_calls_per_rank": 30088.0625,
+              "p99_calls": 47844.4,
+              "max_calls": 47950,
+              "peak_over_topk_fair_mean": 1.46331787109375,
+              "peak_over_topk_fair_p99": 1.46331787109375,
+              "peak_over_topk_fair_max": 1.46331787109375,
+              "admitted_each_invocation": [
+                481409
+              ],
+              "admitted": 481409,
+              "possible": 524288
+            },
+            {
+              "layer": 43,
+              "mean_calls_per_rank": 30943.0,
+              "p99_calls": 48902.65,
+              "max_calls": 49711,
+              "peak_over_topk_fair_mean": 1.517059326171875,
+              "peak_over_topk_fair_p99": 1.517059326171875,
+              "peak_over_topk_fair_max": 1.517059326171875,
+              "admitted_each_invocation": [
+                495088
+              ],
+              "admitted": 495088,
+              "possible": 524288
+            },
+            {
+              "layer": 44,
+              "mean_calls_per_rank": 31341.875,
+              "p99_calls": 43967.0,
+              "max_calls": 44054,
+              "peak_over_topk_fair_mean": 1.34442138671875,
+              "peak_over_topk_fair_p99": 1.34442138671875,
+              "peak_over_topk_fair_max": 1.34442138671875,
+              "admitted_each_invocation": [
+                501470
+              ],
+              "admitted": 501470,
+              "possible": 524288
+            },
+            {
+              "layer": 45,
+              "mean_calls_per_rank": 29493.4375,
+              "p99_calls": 51442.95,
+              "max_calls": 52080,
+              "peak_over_topk_fair_mean": 1.58935546875,
+              "peak_over_topk_fair_p99": 1.58935546875,
+              "peak_over_topk_fair_max": 1.58935546875,
+              "admitted_each_invocation": [
+                471895
+              ],
+              "admitted": 471895,
+              "possible": 524288
+            },
+            {
+              "layer": 46,
+              "mean_calls_per_rank": 30147.75,
+              "p99_calls": 51172.299999999996,
+              "max_calls": 51811,
+              "peak_over_topk_fair_mean": 1.581146240234375,
+              "peak_over_topk_fair_p99": 1.581146240234375,
+              "peak_over_topk_fair_max": 1.581146240234375,
+              "admitted_each_invocation": [
+                482364
+              ],
+              "admitted": 482364,
+              "possible": 524288
+            },
+            {
+              "layer": 47,
+              "mean_calls_per_rank": 31102.0625,
+              "p99_calls": 47288.05,
+              "max_calls": 47416,
+              "peak_over_topk_fair_mean": 1.447021484375,
+              "peak_over_topk_fair_p99": 1.447021484375,
+              "peak_over_topk_fair_max": 1.447021484375,
+              "admitted_each_invocation": [
+                497633
+              ],
+              "admitted": 497633,
+              "possible": 524288
+            }
+          ],
+          "instrumented_wall_ms": 1305.5750889999445
+        },
+        "random_drop": {
+          "component_rank": 14,
+          "component_ms_by_rank": [
+            {
+              "attention_norm": 69.55631995201111,
+              "moe_norm": 1.4374719997867942,
+              "moe": 808.4111347198486,
+              "head_norm": 3.4275200366973877,
+              "head_norm_backward": 5.994143962860107,
+              "moe_backward": 437.7308769226074,
+              "moe_norm_backward": 2.3384000062942505,
+              "attention_norm_backward": 66.27814412117004
+            },
+            {
+              "attention_norm": 70.93340796232224,
+              "moe_norm": 1.411647998727858,
+              "moe": 810.1609568595886,
+              "head_norm": 3.3911681175231934,
+              "head_norm_backward": 5.456543922424316,
+              "moe_backward": 436.3178200721741,
+              "moe_norm_backward": 2.360032007098198,
+              "attention_norm_backward": 64.84223997592926
+            },
+            {
+              "attention_norm": 69.52064007520676,
+              "moe_norm": 1.422208004631102,
+              "moe": 808.9610543251038,
+              "head_norm": 3.3806400299072266,
+              "head_norm_backward": 5.952256202697754,
+              "moe_backward": 437.39151906967163,
+              "moe_norm_backward": 2.374975997954607,
+              "attention_norm_backward": 66.16111993789673
+            },
+            {
+              "attention_norm": 70.21414393186569,
+              "moe_norm": 1.4154880018904805,
+              "moe": 811.710207939148,
+              "head_norm": 3.4874560832977295,
+              "head_norm_backward": 5.458784103393555,
+              "moe_backward": 436.99827337265015,
+              "moe_norm_backward": 2.345951996743679,
+              "attention_norm_backward": 63.309823989868164
+            },
+            {
+              "attention_norm": 71.72278392314911,
+              "moe_norm": 1.4063679976388812,
+              "moe": 807.4907827377319,
+              "head_norm": 3.4562880992889404,
+              "head_norm_backward": 5.452479839324951,
+              "moe_backward": 436.7752642631531,
+              "moe_norm_backward": 2.380031995475292,
+              "attention_norm_backward": 66.62387216091156
+            },
+            {
+              "attention_norm": 69.39398401975632,
+              "moe_norm": 1.408192005008459,
+              "moe": 810.3334722518921,
+              "head_norm": 3.346463918685913,
+              "head_norm_backward": 5.981760025024414,
+              "moe_backward": 436.2205476760864,
+              "moe_norm_backward": 2.371424000710249,
+              "attention_norm_backward": 66.16377604007721
+            },
+            {
+              "attention_norm": 69.73580807447433,
+              "moe_norm": 1.4148160023614764,
+              "moe": 809.231038570404,
+              "head_norm": 3.377984046936035,
+              "head_norm_backward": 6.06771183013916,
+              "moe_backward": 437.330304145813,
+              "moe_norm_backward": 2.344928003847599,
+              "attention_norm_backward": 64.76118409633636
+            },
+            {
+              "attention_norm": 69.31667202711105,
+              "moe_norm": 1.399680002592504,
+              "moe": 811.9825615882874,
+              "head_norm": 3.3355519771575928,
+              "head_norm_backward": 5.444831848144531,
+              "moe_backward": 437.2686724662781,
+              "moe_norm_backward": 2.377023994922638,
+              "attention_norm_backward": 64.5803838968277
+            },
+            {
+              "attention_norm": 70.08496004343033,
+              "moe_norm": 1.4166080011054873,
+              "moe": 809.8097953796387,
+              "head_norm": 3.3844799995422363,
+              "head_norm_backward": 5.978303909301758,
+              "moe_backward": 437.11385440826416,
+              "moe_norm_backward": 2.383807998150587,
+              "attention_norm_backward": 65.04649639129639
+            },
+            {
+              "attention_norm": 70.90790432691574,
+              "moe_norm": 1.4208000022917986,
+              "moe": 809.8514213562012,
+              "head_norm": 3.388511896133423,
+              "head_norm_backward": 5.488351821899414,
+              "moe_backward": 436.99753522872925,
+              "moe_norm_backward": 2.3667519986629486,
+              "attention_norm_backward": 65.19001603126526
+            },
+            {
+              "attention_norm": 69.84345614910126,
+              "moe_norm": 1.4120640000328422,
+              "moe": 810.906813621521,
+              "head_norm": 3.393951892852783,
+              "head_norm_backward": 6.083295822143555,
+              "moe_backward": 436.1190710067749,
+              "moe_norm_backward": 2.376671988517046,
+              "attention_norm_backward": 64.95257604122162
+            },
+            {
+              "attention_norm": 69.5027522444725,
+              "moe_norm": 1.411680000834167,
+              "moe": 811.1203508377075,
+              "head_norm": 3.458559989929199,
+              "head_norm_backward": 5.490528106689453,
+              "moe_backward": 437.2832636833191,
+              "moe_norm_backward": 2.3826239965856075,
+              "attention_norm_backward": 64.71993613243103
+            },
+            {
+              "attention_norm": 69.43334418535233,
+              "moe_norm": 1.4093120032921433,
+              "moe": 811.1256008148193,
+              "head_norm": 3.422816038131714,
+              "head_norm_backward": 5.5128960609436035,
+              "moe_backward": 436.92386960983276,
+              "moe_norm_backward": 2.370687995105982,
+              "attention_norm_backward": 64.37590408325195
+            },
+            {
+              "attention_norm": 71.06489598751068,
+              "moe_norm": 1.3951680026948452,
+              "moe": 808.1737265586853,
+              "head_norm": 3.3490240573883057,
+              "head_norm_backward": 5.682015895843506,
+              "moe_backward": 436.5940809249878,
+              "moe_norm_backward": 2.3411839939653873,
+              "attention_norm_backward": 66.99555206298828
+            },
+            {
+              "attention_norm": 70.78886413574219,
+              "moe_norm": 1.3894399991258979,
+              "moe": 808.2059535980225,
+              "head_norm": 3.394848108291626,
+              "head_norm_backward": 5.871744155883789,
+              "moe_backward": 437.15203285217285,
+              "moe_norm_backward": 2.3349120058119297,
+              "attention_norm_backward": 66.70096051692963
+            },
+            {
+              "attention_norm": 70.93209594488144,
+              "moe_norm": 1.3973439997062087,
+              "moe": 808.2187223434448,
+              "head_norm": 3.3198719024658203,
+              "head_norm_backward": 5.490015983581543,
+              "moe_backward": 437.7177610397339,
+              "moe_norm_backward": 2.354560010135174,
+              "attention_norm_backward": 65.3815997838974
+            }
+          ],
+          "component_ms": {
+            "attention_norm": 70.78886413574219,
+            "moe_norm": 1.3894399991258979,
+            "moe": 808.2059535980225,
+            "head_norm": 3.394848108291626,
+            "head_norm_backward": 5.871744155883789,
+            "moe_backward": 437.15203285217285,
+            "moe_norm_backward": 2.3349120058119297,
+            "attention_norm_backward": 66.70096051692963
+          },
+          "moe_ms": 1245.3579864501953,
+          "non_moe_attention_norm_lm_ms": 150.48076892178506,
+          "admission_ms": 0,
+          "llep_weight_and_gradient_MB": 0.0,
+          "llep_experts_offloaded_per_layer_mean": null,
+          "llep_layers_still_above_1p15": null,
+          "blocked_pct": 6.132908662160242,
+          "layers": [
+            {
+              "layer": 0,
+              "mean_calls_per_rank": 30748.5,
+              "p99_calls": 43760.799999999996,
+              "max_calls": 44242,
+              "peak_over_topk_fair_mean": 1.35015869140625,
+              "peak_over_topk_fair_p99": 1.35015869140625,
+              "peak_over_topk_fair_max": 1.35015869140625,
+              "admitted_each_invocation": [
+                491976
+              ],
+              "admitted": 491976,
+              "possible": 524288
+            },
+            {
+              "layer": 1,
+              "mean_calls_per_rank": 30785.8125,
+              "p99_calls": 44569.549999999996,
+              "max_calls": 45248,
+              "peak_over_topk_fair_mean": 1.380859375,
+              "peak_over_topk_fair_p99": 1.380859375,
+              "peak_over_topk_fair_max": 1.380859375,
+              "admitted_each_invocation": [
+                492573
+              ],
+              "admitted": 492573,
+              "possible": 524288
+            },
+            {
+              "layer": 2,
+              "mean_calls_per_rank": 30769.875,
+              "p99_calls": 52214.9,
+              "max_calls": 52682,
+              "peak_over_topk_fair_mean": 1.60772705078125,
+              "peak_over_topk_fair_p99": 1.60772705078125,
+              "peak_over_topk_fair_max": 1.60772705078125,
+              "admitted_each_invocation": [
+                492318
+              ],
+              "admitted": 492318,
+              "possible": 524288
+            },
+            {
+              "layer": 3,
+              "mean_calls_per_rank": 30755.4375,
+              "p99_calls": 43034.6,
+              "max_calls": 43457,
+              "peak_over_topk_fair_mean": 1.326202392578125,
+              "peak_over_topk_fair_p99": 1.326202392578125,
+              "peak_over_topk_fair_max": 1.326202392578125,
+              "admitted_each_invocation": [
+                492087
+              ],
+              "admitted": 492087,
+              "possible": 524288
+            },
+            {
+              "layer": 4,
+              "mean_calls_per_rank": 30760.0,
+              "p99_calls": 57417.3,
+              "max_calls": 57690,
+              "peak_over_topk_fair_mean": 1.76055908203125,
+              "peak_over_topk_fair_p99": 1.76055908203125,
+              "peak_over_topk_fair_max": 1.76055908203125,
+              "admitted_each_invocation": [
+                492160
+              ],
+              "admitted": 492160,
+              "possible": 524288
+            },
+            {
+              "layer": 5,
+              "mean_calls_per_rank": 30755.125,
+              "p99_calls": 56136.35,
+              "max_calls": 57128,
+              "peak_over_topk_fair_mean": 1.743408203125,
+              "peak_over_topk_fair_p99": 1.743408203125,
+              "peak_over_topk_fair_max": 1.743408203125,
+              "admitted_each_invocation": [
+                492082
+              ],
+              "admitted": 492082,
+              "possible": 524288
+            },
+            {
+              "layer": 6,
+              "mean_calls_per_rank": 30754.25,
+              "p99_calls": 67383.25,
+              "max_calls": 67957,
+              "peak_over_topk_fair_mean": 2.073883056640625,
+              "peak_over_topk_fair_p99": 2.073883056640625,
+              "peak_over_topk_fair_max": 2.073883056640625,
+              "admitted_each_invocation": [
+                492068
+              ],
+              "admitted": 492068,
+              "possible": 524288
+            },
+            {
+              "layer": 7,
+              "mean_calls_per_rank": 30752.875,
+              "p99_calls": 56600.45,
+              "max_calls": 57980,
+              "peak_over_topk_fair_mean": 1.7694091796875,
+              "peak_over_topk_fair_p99": 1.7694091796875,
+              "peak_over_topk_fair_max": 1.7694091796875,
+              "admitted_each_invocation": [
+                492046
+              ],
+              "admitted": 492046,
+              "possible": 524288
+            },
+            {
+              "layer": 8,
+              "mean_calls_per_rank": 30758.125,
+              "p99_calls": 46463.75,
+              "max_calls": 46532,
+              "peak_over_topk_fair_mean": 1.4200439453125,
+              "peak_over_topk_fair_p99": 1.4200439453125,
+              "peak_over_topk_fair_max": 1.4200439453125,
+              "admitted_each_invocation": [
+                492130
+              ],
+              "admitted": 492130,
+              "possible": 524288
+            },
+            {
+              "layer": 9,
+              "mean_calls_per_rank": 30754.75,
+              "p99_calls": 70693.4,
+              "max_calls": 75575,
+              "peak_over_topk_fair_mean": 2.306365966796875,
+              "peak_over_topk_fair_p99": 2.306365966796875,
+              "peak_over_topk_fair_max": 2.306365966796875,
+              "admitted_each_invocation": [
+                492076
+              ],
+              "admitted": 492076,
+              "possible": 524288
+            },
+            {
+              "layer": 10,
+              "mean_calls_per_rank": 30751.3125,
+              "p99_calls": 46327.25,
+              "max_calls": 46379,
+              "peak_over_topk_fair_mean": 1.415374755859375,
+              "peak_over_topk_fair_p99": 1.415374755859375,
+              "peak_over_topk_fair_max": 1.415374755859375,
+              "admitted_each_invocation": [
+                492021
+              ],
+              "admitted": 492021,
+              "possible": 524288
+            },
+            {
+              "layer": 11,
+              "mean_calls_per_rank": 30752.9375,
+              "p99_calls": 54242.7,
+              "max_calls": 55755,
+              "peak_over_topk_fair_mean": 1.701507568359375,
+              "peak_over_topk_fair_p99": 1.701507568359375,
+              "peak_over_topk_fair_max": 1.701507568359375,
+              "admitted_each_invocation": [
+                492047
+              ],
+              "admitted": 492047,
+              "possible": 524288
+            },
+            {
+              "layer": 12,
+              "mean_calls_per_rank": 30764.5,
+              "p99_calls": 53294.59999999999,
+              "max_calls": 55667,
+              "peak_over_topk_fair_mean": 1.698822021484375,
+              "peak_over_topk_fair_p99": 1.698822021484375,
+              "peak_over_topk_fair_max": 1.698822021484375,
+              "admitted_each_invocation": [
+                492232
+              ],
+              "admitted": 492232,
+              "possible": 524288
+            },
+            {
+              "layer": 13,
+              "mean_calls_per_rank": 30776.6875,
+              "p99_calls": 42291.75,
+              "max_calls": 42417,
+              "peak_over_topk_fair_mean": 1.294464111328125,
+              "peak_over_topk_fair_p99": 1.294464111328125,
+              "peak_over_topk_fair_max": 1.294464111328125,
+              "admitted_each_invocation": [
+                492427
+              ],
+              "admitted": 492427,
+              "possible": 524288
+            },
+            {
+              "layer": 14,
+              "mean_calls_per_rank": 30774.6875,
+              "p99_calls": 60693.649999999994,
+              "max_calls": 62468,
+              "peak_over_topk_fair_mean": 1.9063720703125,
+              "peak_over_topk_fair_p99": 1.9063720703125,
+              "peak_over_topk_fair_max": 1.9063720703125,
+              "admitted_each_invocation": [
+                492395
+              ],
+              "admitted": 492395,
+              "possible": 524288
+            },
+            {
+              "layer": 15,
+              "mean_calls_per_rank": 30768.875,
+              "p99_calls": 53373.149999999994,
+              "max_calls": 54837,
+              "peak_over_topk_fair_mean": 1.673492431640625,
+              "peak_over_topk_fair_p99": 1.673492431640625,
+              "peak_over_topk_fair_max": 1.673492431640625,
+              "admitted_each_invocation": [
+                492302
+              ],
+              "admitted": 492302,
+              "possible": 524288
+            },
+            {
+              "layer": 16,
+              "mean_calls_per_rank": 30763.375,
+              "p99_calls": 57313.299999999996,
+              "max_calls": 57679,
+              "peak_over_topk_fair_mean": 1.760223388671875,
+              "peak_over_topk_fair_p99": 1.760223388671875,
+              "peak_over_topk_fair_max": 1.760223388671875,
+              "admitted_each_invocation": [
+                492214
+              ],
+              "admitted": 492214,
+              "possible": 524288
+            },
+            {
+              "layer": 17,
+              "mean_calls_per_rank": 30768.6875,
+              "p99_calls": 57576.4,
+              "max_calls": 58048,
+              "peak_over_topk_fair_mean": 1.771484375,
+              "peak_over_topk_fair_p99": 1.771484375,
+              "peak_over_topk_fair_max": 1.771484375,
+              "admitted_each_invocation": [
+                492299
+              ],
+              "admitted": 492299,
+              "possible": 524288
+            },
+            {
+              "layer": 18,
+              "mean_calls_per_rank": 30772.625,
+              "p99_calls": 66543.5,
+              "max_calls": 67268,
+              "peak_over_topk_fair_mean": 2.0528564453125,
+              "peak_over_topk_fair_p99": 2.0528564453125,
+              "peak_over_topk_fair_max": 2.0528564453125,
+              "admitted_each_invocation": [
+                492362
+              ],
+              "admitted": 492362,
+              "possible": 524288
+            },
+            {
+              "layer": 19,
+              "mean_calls_per_rank": 30773.75,
+              "p99_calls": 46930.85,
+              "max_calls": 47018,
+              "peak_over_topk_fair_mean": 1.43487548828125,
+              "peak_over_topk_fair_p99": 1.43487548828125,
+              "peak_over_topk_fair_max": 1.43487548828125,
+              "admitted_each_invocation": [
+                492380
+              ],
+              "admitted": 492380,
+              "possible": 524288
+            },
+            {
+              "layer": 20,
+              "mean_calls_per_rank": 30750.875,
+              "p99_calls": 48172.1,
+              "max_calls": 48257,
+              "peak_over_topk_fair_mean": 1.472686767578125,
+              "peak_over_topk_fair_p99": 1.472686767578125,
+              "peak_over_topk_fair_max": 1.472686767578125,
+              "admitted_each_invocation": [
+                492014
+              ],
+              "admitted": 492014,
+              "possible": 524288
+            },
+            {
+              "layer": 21,
+              "mean_calls_per_rank": 30784.3125,
+              "p99_calls": 63289.899999999994,
+              "max_calls": 65281,
+              "peak_over_topk_fair_mean": 1.992218017578125,
+              "peak_over_topk_fair_p99": 1.992218017578125,
+              "peak_over_topk_fair_max": 1.992218017578125,
+              "admitted_each_invocation": [
+                492549
+              ],
+              "admitted": 492549,
+              "possible": 524288
+            },
+            {
+              "layer": 22,
+              "mean_calls_per_rank": 30757.25,
+              "p99_calls": 47521.7,
+              "max_calls": 48122,
+              "peak_over_topk_fair_mean": 1.46856689453125,
+              "peak_over_topk_fair_p99": 1.46856689453125,
+              "peak_over_topk_fair_max": 1.46856689453125,
+              "admitted_each_invocation": [
+                492116
+              ],
+              "admitted": 492116,
+              "possible": 524288
+            },
+            {
+              "layer": 23,
+              "mean_calls_per_rank": 30755.1875,
+              "p99_calls": 58649.399999999994,
+              "max_calls": 60906,
+              "peak_over_topk_fair_mean": 1.85870361328125,
+              "peak_over_topk_fair_p99": 1.85870361328125,
+              "peak_over_topk_fair_max": 1.85870361328125,
+              "admitted_each_invocation": [
+                492083
+              ],
+              "admitted": 492083,
+              "possible": 524288
+            },
+            {
+              "layer": 24,
+              "mean_calls_per_rank": 30762.25,
+              "p99_calls": 57076.59999999999,
+              "max_calls": 59350,
+              "peak_over_topk_fair_mean": 1.81121826171875,
+              "peak_over_topk_fair_p99": 1.81121826171875,
+              "peak_over_topk_fair_max": 1.81121826171875,
+              "admitted_each_invocation": [
+                492196
+              ],
+              "admitted": 492196,
+              "possible": 524288
+            },
+            {
+              "layer": 25,
+              "mean_calls_per_rank": 30763.8125,
+              "p99_calls": 47798.75,
+              "max_calls": 47861,
+              "peak_over_topk_fair_mean": 1.460601806640625,
+              "peak_over_topk_fair_p99": 1.460601806640625,
+              "peak_over_topk_fair_max": 1.460601806640625,
+              "admitted_each_invocation": [
+                492221
+              ],
+              "admitted": 492221,
+              "possible": 524288
+            },
+            {
+              "layer": 26,
+              "mean_calls_per_rank": 30746.6875,
+              "p99_calls": 54135.45,
+              "max_calls": 55623,
+              "peak_over_topk_fair_mean": 1.697479248046875,
+              "peak_over_topk_fair_p99": 1.697479248046875,
+              "peak_over_topk_fair_max": 1.697479248046875,
+              "admitted_each_invocation": [
+                491947
+              ],
+              "admitted": 491947,
+              "possible": 524288
+            },
+            {
+              "layer": 27,
+              "mean_calls_per_rank": 30737.6875,
+              "p99_calls": 52625.75,
+              "max_calls": 53741,
+              "peak_over_topk_fair_mean": 1.640045166015625,
+              "peak_over_topk_fair_p99": 1.640045166015625,
+              "peak_over_topk_fair_max": 1.640045166015625,
+              "admitted_each_invocation": [
+                491803
+              ],
+              "admitted": 491803,
+              "possible": 524288
+            },
+            {
+              "layer": 28,
+              "mean_calls_per_rank": 30748.9375,
+              "p99_calls": 56915.1,
+              "max_calls": 57849,
+              "peak_over_topk_fair_mean": 1.765411376953125,
+              "peak_over_topk_fair_p99": 1.765411376953125,
+              "peak_over_topk_fair_max": 1.765411376953125,
+              "admitted_each_invocation": [
+                491983
+              ],
+              "admitted": 491983,
+              "possible": 524288
+            },
+            {
+              "layer": 29,
+              "mean_calls_per_rank": 30760.0625,
+              "p99_calls": 64348.2,
+              "max_calls": 66222,
+              "peak_over_topk_fair_mean": 2.02093505859375,
+              "peak_over_topk_fair_p99": 2.02093505859375,
+              "peak_over_topk_fair_max": 2.02093505859375,
+              "admitted_each_invocation": [
+                492161
+              ],
+              "admitted": 492161,
+              "possible": 524288
+            },
+            {
+              "layer": 30,
+              "mean_calls_per_rank": 30743.5,
+              "p99_calls": 64777.0,
+              "max_calls": 65134,
+              "peak_over_topk_fair_mean": 1.98773193359375,
+              "peak_over_topk_fair_p99": 1.98773193359375,
+              "peak_over_topk_fair_max": 1.98773193359375,
+              "admitted_each_invocation": [
+                491896
+              ],
+              "admitted": 491896,
+              "possible": 524288
+            },
+            {
+              "layer": 31,
+              "mean_calls_per_rank": 30761.0,
+              "p99_calls": 52409.25,
+              "max_calls": 53253,
+              "peak_over_topk_fair_mean": 1.625152587890625,
+              "peak_over_topk_fair_p99": 1.625152587890625,
+              "peak_over_topk_fair_max": 1.625152587890625,
+              "admitted_each_invocation": [
+                492176
+              ],
+              "admitted": 492176,
+              "possible": 524288
+            },
+            {
+              "layer": 32,
+              "mean_calls_per_rank": 30761.1875,
+              "p99_calls": 52678.85,
+              "max_calls": 53813,
+              "peak_over_topk_fair_mean": 1.642242431640625,
+              "peak_over_topk_fair_p99": 1.642242431640625,
+              "peak_over_topk_fair_max": 1.642242431640625,
+              "admitted_each_invocation": [
+                492179
+              ],
+              "admitted": 492179,
+              "possible": 524288
+            },
+            {
+              "layer": 33,
+              "mean_calls_per_rank": 30757.125,
+              "p99_calls": 52603.0,
+              "max_calls": 53113,
+              "peak_over_topk_fair_mean": 1.620880126953125,
+              "peak_over_topk_fair_p99": 1.620880126953125,
+              "peak_over_topk_fair_max": 1.620880126953125,
+              "admitted_each_invocation": [
+                492114
+              ],
+              "admitted": 492114,
+              "possible": 524288
+            },
+            {
+              "layer": 34,
+              "mean_calls_per_rank": 30766.0625,
+              "p99_calls": 45776.2,
+              "max_calls": 46108,
+              "peak_over_topk_fair_mean": 1.4071044921875,
+              "peak_over_topk_fair_p99": 1.4071044921875,
+              "peak_over_topk_fair_max": 1.4071044921875,
+              "admitted_each_invocation": [
+                492257
+              ],
+              "admitted": 492257,
+              "possible": 524288
+            },
+            {
+              "layer": 35,
+              "mean_calls_per_rank": 30743.125,
+              "p99_calls": 54839.399999999994,
+              "max_calls": 57072,
+              "peak_over_topk_fair_mean": 1.74169921875,
+              "peak_over_topk_fair_p99": 1.74169921875,
+              "peak_over_topk_fair_max": 1.74169921875,
+              "admitted_each_invocation": [
+                491890
+              ],
+              "admitted": 491890,
+              "possible": 524288
+            },
+            {
+              "layer": 36,
+              "mean_calls_per_rank": 30755.75,
+              "p99_calls": 47584.1,
+              "max_calls": 48158,
+              "peak_over_topk_fair_mean": 1.46966552734375,
+              "peak_over_topk_fair_p99": 1.46966552734375,
+              "peak_over_topk_fair_max": 1.46966552734375,
+              "admitted_each_invocation": [
+                492092
+              ],
+              "admitted": 492092,
+              "possible": 524288
+            },
+            {
+              "layer": 37,
+              "mean_calls_per_rank": 30751.625,
+              "p99_calls": 47767.35,
+              "max_calls": 49239,
+              "peak_over_topk_fair_mean": 1.502655029296875,
+              "peak_over_topk_fair_p99": 1.502655029296875,
+              "peak_over_topk_fair_max": 1.502655029296875,
+              "admitted_each_invocation": [
+                492026
+              ],
+              "admitted": 492026,
+              "possible": 524288
+            },
+            {
+              "layer": 38,
+              "mean_calls_per_rank": 30752.75,
+              "p99_calls": 52220.1,
+              "max_calls": 52908,
+              "peak_over_topk_fair_mean": 1.6146240234375,
+              "peak_over_topk_fair_p99": 1.6146240234375,
+              "peak_over_topk_fair_max": 1.6146240234375,
+              "admitted_each_invocation": [
+                492044
+              ],
+              "admitted": 492044,
+              "possible": 524288
+            },
+            {
+              "layer": 39,
+              "mean_calls_per_rank": 30741.875,
+              "p99_calls": 53938.649999999994,
+              "max_calls": 55812,
+              "peak_over_topk_fair_mean": 1.7032470703125,
+              "peak_over_topk_fair_p99": 1.7032470703125,
+              "peak_over_topk_fair_max": 1.7032470703125,
+              "admitted_each_invocation": [
+                491870
+              ],
+              "admitted": 491870,
+              "possible": 524288
+            },
+            {
+              "layer": 40,
+              "mean_calls_per_rank": 30759.0,
+              "p99_calls": 63123.7,
+              "max_calls": 64924,
+              "peak_over_topk_fair_mean": 1.9813232421875,
+              "peak_over_topk_fair_p99": 1.9813232421875,
+              "peak_over_topk_fair_max": 1.9813232421875,
+              "admitted_each_invocation": [
+                492144
+              ],
+              "admitted": 492144,
+              "possible": 524288
+            },
+            {
+              "layer": 41,
+              "mean_calls_per_rank": 30745.1875,
+              "p99_calls": 55130.0,
+              "max_calls": 56375,
+              "peak_over_topk_fair_mean": 1.720428466796875,
+              "peak_over_topk_fair_p99": 1.720428466796875,
+              "peak_over_topk_fair_max": 1.720428466796875,
+              "admitted_each_invocation": [
+                491923
+              ],
+              "admitted": 491923,
+              "possible": 524288
+            },
+            {
+              "layer": 42,
+              "mean_calls_per_rank": 30768.125,
+              "p99_calls": 58904.4,
+              "max_calls": 59316,
+              "peak_over_topk_fair_mean": 1.8101806640625,
+              "peak_over_topk_fair_p99": 1.8101806640625,
+              "peak_over_topk_fair_max": 1.8101806640625,
+              "admitted_each_invocation": [
+                492290
+              ],
+              "admitted": 492290,
+              "possible": 524288
+            },
+            {
+              "layer": 43,
+              "mean_calls_per_rank": 30759.125,
+              "p99_calls": 51015.799999999996,
+              "max_calls": 51644,
+              "peak_over_topk_fair_mean": 1.5760498046875,
+              "peak_over_topk_fair_p99": 1.5760498046875,
+              "peak_over_topk_fair_max": 1.5760498046875,
+              "admitted_each_invocation": [
+                492146
+              ],
+              "admitted": 492146,
+              "possible": 524288
+            },
+            {
+              "layer": 44,
+              "mean_calls_per_rank": 30761.5,
+              "p99_calls": 47448.5,
+              "max_calls": 47618,
+              "peak_over_topk_fair_mean": 1.45318603515625,
+              "peak_over_topk_fair_p99": 1.45318603515625,
+              "peak_over_topk_fair_max": 1.45318603515625,
+              "admitted_each_invocation": [
+                492184
+              ],
+              "admitted": 492184,
+              "possible": 524288
+            },
+            {
+              "layer": 45,
+              "mean_calls_per_rank": 30750.75,
+              "p99_calls": 67534.84999999999,
+              "max_calls": 69584,
+              "peak_over_topk_fair_mean": 2.12353515625,
+              "peak_over_topk_fair_p99": 2.12353515625,
+              "peak_over_topk_fair_max": 2.12353515625,
+              "admitted_each_invocation": [
+                492012
+              ],
+              "admitted": 492012,
+              "possible": 524288
+            },
+            {
+              "layer": 46,
+              "mean_calls_per_rank": 30742.8125,
+              "p99_calls": 71224.7,
+              "max_calls": 75326,
+              "peak_over_topk_fair_mean": 2.29876708984375,
+              "peak_over_topk_fair_p99": 2.29876708984375,
+              "peak_over_topk_fair_max": 2.29876708984375,
+              "admitted_each_invocation": [
+                491885
+              ],
+              "admitted": 491885,
+              "possible": 524288
+            },
+            {
+              "layer": 47,
+              "mean_calls_per_rank": 30751.9375,
+              "p99_calls": 53559.65,
+              "max_calls": 54020,
+              "peak_over_topk_fair_mean": 1.6485595703125,
+              "peak_over_topk_fair_p99": 1.6485595703125,
+              "peak_over_topk_fair_max": 1.6485595703125,
+              "admitted_each_invocation": [
+                492031
+              ],
+              "admitted": 492031,
+              "possible": 524288
+            }
+          ],
+          "instrumented_wall_ms": 1471.0582779999868
+        },
+        "matched_balanced": {
+          "component_rank": 4,
+          "component_ms_by_rank": [
+            {
+              "attention_norm": 69.39427208900452,
+              "moe_norm": 1.4089920008555055,
+              "moe": 612.5263686180115,
+              "admission": 4.673280004411936,
+              "head_norm": 3.3247361183166504,
+              "head_norm_backward": 5.451295852661133,
+              "moe_backward": 298.69526529312134,
+              "moe_norm_backward": 2.342112001031637,
+              "attention_norm_backward": 64.88182389736176
+            },
+            {
+              "attention_norm": 70.7383359670639,
+              "moe_norm": 1.3956480026245117,
+              "moe": 610.0504631996155,
+              "admission": 4.791551977396011,
+              "head_norm": 3.318079948425293,
+              "head_norm_backward": 5.442048072814941,
+              "moe_backward": 299.719135761261,
+              "moe_norm_backward": 2.328319985419512,
+              "attention_norm_backward": 64.92073571681976
+            },
+            {
+              "attention_norm": 69.31731194257736,
+              "moe_norm": 1.4077440025284886,
+              "moe": 610.9314551353455,
+              "admission": 4.67705600336194,
+              "head_norm": 3.307904005050659,
+              "head_norm_backward": 5.982687950134277,
+              "moe_backward": 298.664671421051,
+              "moe_norm_backward": 2.347552005201578,
+              "attention_norm_backward": 65.93913614749908
+            },
+            {
+              "attention_norm": 69.96044808626175,
+              "moe_norm": 1.4204479958862066,
+              "moe": 614.3192963600159,
+              "admission": 4.666496004909277,
+              "head_norm": 3.373568058013916,
+              "head_norm_backward": 5.456639766693115,
+              "moe_backward": 297.6157765388489,
+              "moe_norm_backward": 2.403551995754242,
+              "attention_norm_backward": 63.35494375228882
+            },
+            {
+              "attention_norm": 71.47024005651474,
+              "moe_norm": 1.3852160032838583,
+              "moe": 609.8959360122681,
+              "admission": 4.701759975403547,
+              "head_norm": 3.3611199855804443,
+              "head_norm_backward": 5.444320201873779,
+              "moe_backward": 298.09689712524414,
+              "moe_norm_backward": 2.324543986469507,
+              "attention_norm_backward": 66.65964782238007
+            },
+            {
+              "attention_norm": 69.22383999824524,
+              "moe_norm": 1.4051200039684772,
+              "moe": 611.3371839523315,
+              "admission": 4.793471980839968,
+              "head_norm": 3.259552001953125,
+              "head_norm_backward": 6.041600227355957,
+              "moe_backward": 298.5133128166199,
+              "moe_norm_backward": 2.3341759853065014,
+              "attention_norm_backward": 66.03193604946136
+            },
+            {
+              "attention_norm": 69.61603200435638,
+              "moe_norm": 1.4186880039051175,
+              "moe": 613.0312314033508,
+              "admission": 4.644223984330893,
+              "head_norm": 3.288991928100586,
+              "head_norm_backward": 5.511936187744141,
+              "moe_backward": 298.2474880218506,
+              "moe_norm_backward": 2.320064004510641,
+              "attention_norm_backward": 63.5556161403656
+            },
+            {
+              "attention_norm": 69.24911969900131,
+              "moe_norm": 1.3981439974159002,
+              "moe": 613.2430720329285,
+              "admission": 4.759999990463257,
+              "head_norm": 3.244863986968994,
+              "head_norm_backward": 5.442624092102051,
+              "moe_backward": 298.8752636909485,
+              "moe_norm_backward": 2.3277759850025177,
+              "attention_norm_backward": 64.64764821529388
+            },
+            {
+              "attention_norm": 70.00841581821442,
+              "moe_norm": 1.4184960052371025,
+              "moe": 610.6786575317383,
+              "admission": 4.763199999928474,
+              "head_norm": 3.310879945755005,
+              "head_norm_backward": 5.787487983703613,
+              "moe_backward": 299.69103813171387,
+              "moe_norm_backward": 2.366559997200966,
+              "attention_norm_backward": 64.71215999126434
+            },
+            {
+              "attention_norm": 70.87436830997467,
+              "moe_norm": 1.4153599981218576,
+              "moe": 609.7429094314575,
+              "admission": 4.670720007270575,
+              "head_norm": 3.30678391456604,
+              "head_norm_backward": 5.486815929412842,
+              "moe_backward": 299.96275091171265,
+              "moe_norm_backward": 2.335872009396553,
+              "attention_norm_backward": 65.22265601158142
+            },
+            {
+              "attention_norm": 69.75359976291656,
+              "moe_norm": 1.4152640020474792,
+              "moe": 612.1196155548096,
+              "admission": 4.668480012565851,
+              "head_norm": 3.3079679012298584,
+              "head_norm_backward": 5.449344158172607,
+              "moe_backward": 299.7113275527954,
+              "moe_norm_backward": 2.33644799888134,
+              "attention_norm_backward": 63.62345576286316
+            },
+            {
+              "attention_norm": 69.32889598608017,
+              "moe_norm": 1.4123200047761202,
+              "moe": 610.6237111091614,
+              "admission": 4.693728003650904,
+              "head_norm": 3.375808000564575,
+              "head_norm_backward": 5.488255977630615,
+              "moe_backward": 300.7698245048523,
+              "moe_norm_backward": 2.3407040052115917,
+              "attention_norm_backward": 64.69983994960785
+            },
+            {
+              "attention_norm": 69.30575966835022,
+              "moe_norm": 1.4071679981425405,
+              "moe": 611.3545618057251,
+              "admission": 4.68044801056385,
+              "head_norm": 3.330751895904541,
+              "head_norm_backward": 5.492256164550781,
+              "moe_backward": 299.73721647262573,
+              "moe_norm_backward": 2.3369599916040897,
+              "attention_norm_backward": 64.305823802948
+            },
+            {
+              "attention_norm": 70.82502406835556,
+              "moe_norm": 1.3933120016008615,
+              "moe": 607.874879360199,
+              "admission": 4.754559990018606,
+              "head_norm": 3.2666239738464355,
+              "head_norm_backward": 5.723455905914307,
+              "moe_backward": 300.31043338775635,
+              "moe_norm_backward": 2.3384320065379143,
+              "attention_norm_backward": 66.85427224636078
+            },
+            {
+              "attention_norm": 70.61839985847473,
+              "moe_norm": 1.393920005299151,
+              "moe": 609.7634887695312,
+              "admission": 4.6924479976296425,
+              "head_norm": 3.299072027206421,
+              "head_norm_backward": 5.444352149963379,
+              "moe_backward": 300.3700466156006,
+              "moe_norm_backward": 2.3385600075125694,
+              "attention_norm_backward": 65.23257577419281
+            },
+            {
+              "attention_norm": 70.610271692276,
+              "moe_norm": 1.376447998918593,
+              "moe": 608.9600324630737,
+              "admission": 4.7108479999005795,
+              "head_norm": 3.236448049545288,
+              "head_norm_backward": 5.489823818206787,
+              "moe_backward": 300.14329528808594,
+              "moe_norm_backward": 2.306336000561714,
+              "attention_norm_backward": 65.39724850654602
+            }
+          ],
+          "component_ms": {
+            "attention_norm": 71.47024005651474,
+            "moe_norm": 1.3852160032838583,
+            "moe": 609.8959360122681,
+            "admission": 4.701759975403547,
+            "head_norm": 3.3611199855804443,
+            "head_norm_backward": 5.444320201873779,
+            "moe_backward": 298.09689712524414,
+            "moe_norm_backward": 2.324543986469507,
+            "attention_norm_backward": 66.65964782238007
+          },
+          "moe_ms": 907.9928331375122,
+          "non_moe_attention_norm_lm_ms": 150.6450880561024,
+          "admission_ms": 4.701759975403547,
+          "llep_weight_and_gradient_MB": 0.0,
+          "llep_experts_offloaded_per_layer_mean": null,
+          "llep_layers_still_above_1p15": null,
+          "blocked_pct": 6.136504809061682,
+          "layers": [
+            {
+              "layer": 0,
+              "mean_calls_per_rank": 32612.0,
+              "p99_calls": 32612.0,
+              "max_calls": 32612,
+              "peak_over_topk_fair_mean": 0.9952392578125,
+              "peak_over_topk_fair_p99": 0.9952392578125,
+              "peak_over_topk_fair_max": 0.9952392578125,
+              "admitted_each_invocation": [
+                521792
+              ],
+              "admitted": 521792,
+              "possible": 524288
+            },
+            {
+              "layer": 1,
+              "mean_calls_per_rank": 32466.1875,
+              "p99_calls": 32467.0,
+              "max_calls": 32467,
+              "peak_over_topk_fair_mean": 0.990814208984375,
+              "peak_over_topk_fair_p99": 0.990814208984375,
+              "peak_over_topk_fair_max": 0.990814208984375,
+              "admitted_each_invocation": [
+                519459
+              ],
+              "admitted": 519459,
+              "possible": 524288
+            },
+            {
+              "layer": 2,
+              "mean_calls_per_rank": 31234.1875,
+              "p99_calls": 31235.0,
+              "max_calls": 31235,
+              "peak_over_topk_fair_mean": 0.953216552734375,
+              "peak_over_topk_fair_p99": 0.953216552734375,
+              "peak_over_topk_fair_max": 0.953216552734375,
+              "admitted_each_invocation": [
+                499747
+              ],
+              "admitted": 499747,
+              "possible": 524288
+            },
+            {
+              "layer": 3,
+              "mean_calls_per_rank": 32233.625,
+              "p99_calls": 32234.0,
+              "max_calls": 32234,
+              "peak_over_topk_fair_mean": 0.98370361328125,
+              "peak_over_topk_fair_p99": 0.98370361328125,
+              "peak_over_topk_fair_max": 0.98370361328125,
+              "admitted_each_invocation": [
+                515738
+              ],
+              "admitted": 515738,
+              "possible": 524288
+            },
+            {
+              "layer": 4,
+              "mean_calls_per_rank": 30289.875,
+              "p99_calls": 30290.0,
+              "max_calls": 30290,
+              "peak_over_topk_fair_mean": 0.92437744140625,
+              "peak_over_topk_fair_p99": 0.92437744140625,
+              "peak_over_topk_fair_max": 0.92437744140625,
+              "admitted_each_invocation": [
+                484638
+              ],
+              "admitted": 484638,
+              "possible": 524288
+            },
+            {
+              "layer": 5,
+              "mean_calls_per_rank": 30851.125,
+              "p99_calls": 30852.0,
+              "max_calls": 30852,
+              "peak_over_topk_fair_mean": 0.9415283203125,
+              "peak_over_topk_fair_p99": 0.9415283203125,
+              "peak_over_topk_fair_max": 0.9415283203125,
+              "admitted_each_invocation": [
+                493618
+              ],
+              "admitted": 493618,
+              "possible": 524288
+            },
+            {
+              "layer": 6,
+              "mean_calls_per_rank": 28935.0,
+              "p99_calls": 28935.0,
+              "max_calls": 28935,
+              "peak_over_topk_fair_mean": 0.883026123046875,
+              "peak_over_topk_fair_p99": 0.883026123046875,
+              "peak_over_topk_fair_max": 0.883026123046875,
+              "admitted_each_invocation": [
+                462960
+              ],
+              "admitted": 462960,
+              "possible": 524288
+            },
+            {
+              "layer": 7,
+              "mean_calls_per_rank": 30123.0,
+              "p99_calls": 30123.0,
+              "max_calls": 30123,
+              "peak_over_topk_fair_mean": 0.919281005859375,
+              "peak_over_topk_fair_p99": 0.919281005859375,
+              "peak_over_topk_fair_max": 0.919281005859375,
+              "admitted_each_invocation": [
+                481968
+              ],
+              "admitted": 481968,
+              "possible": 524288
+            },
+            {
+              "layer": 8,
+              "mean_calls_per_rank": 31264.6875,
+              "p99_calls": 31265.0,
+              "max_calls": 31265,
+              "peak_over_topk_fair_mean": 0.954132080078125,
+              "peak_over_topk_fair_p99": 0.954132080078125,
+              "peak_over_topk_fair_max": 0.954132080078125,
+              "admitted_each_invocation": [
+                500235
+              ],
+              "admitted": 500235,
+              "possible": 524288
+            },
+            {
+              "layer": 9,
+              "mean_calls_per_rank": 30028.6875,
+              "p99_calls": 30029.0,
+              "max_calls": 30029,
+              "peak_over_topk_fair_mean": 0.916412353515625,
+              "peak_over_topk_fair_p99": 0.916412353515625,
+              "peak_over_topk_fair_max": 0.916412353515625,
+              "admitted_each_invocation": [
+                480459
+              ],
+              "admitted": 480459,
+              "possible": 524288
+            },
+            {
+              "layer": 10,
+              "mean_calls_per_rank": 31813.25,
+              "p99_calls": 31814.0,
+              "max_calls": 31814,
+              "peak_over_topk_fair_mean": 0.97088623046875,
+              "peak_over_topk_fair_p99": 0.97088623046875,
+              "peak_over_topk_fair_max": 0.97088623046875,
+              "admitted_each_invocation": [
+                509012
+              ],
+              "admitted": 509012,
+              "possible": 524288
+            },
+            {
+              "layer": 11,
+              "mean_calls_per_rank": 31376.5,
+              "p99_calls": 31377.0,
+              "max_calls": 31377,
+              "peak_over_topk_fair_mean": 0.957550048828125,
+              "peak_over_topk_fair_p99": 0.957550048828125,
+              "peak_over_topk_fair_max": 0.957550048828125,
+              "admitted_each_invocation": [
+                502024
+              ],
+              "admitted": 502024,
+              "possible": 524288
+            },
+            {
+              "layer": 12,
+              "mean_calls_per_rank": 31539.375,
+              "p99_calls": 31540.0,
+              "max_calls": 31540,
+              "peak_over_topk_fair_mean": 0.9625244140625,
+              "peak_over_topk_fair_p99": 0.9625244140625,
+              "peak_over_topk_fair_max": 0.9625244140625,
+              "admitted_each_invocation": [
+                504630
+              ],
+              "admitted": 504630,
+              "possible": 524288
+            },
+            {
+              "layer": 13,
+              "mean_calls_per_rank": 31996.125,
+              "p99_calls": 31997.0,
+              "max_calls": 31997,
+              "peak_over_topk_fair_mean": 0.976470947265625,
+              "peak_over_topk_fair_p99": 0.976470947265625,
+              "peak_over_topk_fair_max": 0.976470947265625,
+              "admitted_each_invocation": [
+                511938
+              ],
+              "admitted": 511938,
+              "possible": 524288
+            },
+            {
+              "layer": 14,
+              "mean_calls_per_rank": 30375.75,
+              "p99_calls": 30376.0,
+              "max_calls": 30376,
+              "peak_over_topk_fair_mean": 0.927001953125,
+              "peak_over_topk_fair_p99": 0.927001953125,
+              "peak_over_topk_fair_max": 0.927001953125,
+              "admitted_each_invocation": [
+                486012
+              ],
+              "admitted": 486012,
+              "possible": 524288
+            },
+            {
+              "layer": 15,
+              "mean_calls_per_rank": 30478.375,
+              "p99_calls": 30479.0,
+              "max_calls": 30479,
+              "peak_over_topk_fair_mean": 0.930145263671875,
+              "peak_over_topk_fair_p99": 0.930145263671875,
+              "peak_over_topk_fair_max": 0.930145263671875,
+              "admitted_each_invocation": [
+                487654
+              ],
+              "admitted": 487654,
+              "possible": 524288
+            },
+            {
+              "layer": 16,
+              "mean_calls_per_rank": 29141.625,
+              "p99_calls": 29142.0,
+              "max_calls": 29142,
+              "peak_over_topk_fair_mean": 0.88934326171875,
+              "peak_over_topk_fair_p99": 0.88934326171875,
+              "peak_over_topk_fair_max": 0.88934326171875,
+              "admitted_each_invocation": [
+                466266
+              ],
+              "admitted": 466266,
+              "possible": 524288
+            },
+            {
+              "layer": 17,
+              "mean_calls_per_rank": 30375.9375,
+              "p99_calls": 30376.0,
+              "max_calls": 30376,
+              "peak_over_topk_fair_mean": 0.927001953125,
+              "peak_over_topk_fair_p99": 0.927001953125,
+              "peak_over_topk_fair_max": 0.927001953125,
+              "admitted_each_invocation": [
+                486015
+              ],
+              "admitted": 486015,
+              "possible": 524288
+            },
+            {
+              "layer": 18,
+              "mean_calls_per_rank": 28683.125,
+              "p99_calls": 28684.0,
+              "max_calls": 28684,
+              "peak_over_topk_fair_mean": 0.8753662109375,
+              "peak_over_topk_fair_p99": 0.8753662109375,
+              "peak_over_topk_fair_max": 0.8753662109375,
+              "admitted_each_invocation": [
+                458930
+              ],
+              "admitted": 458930,
+              "possible": 524288
+            },
+            {
+              "layer": 19,
+              "mean_calls_per_rank": 29636.625,
+              "p99_calls": 29637.0,
+              "max_calls": 29637,
+              "peak_over_topk_fair_mean": 0.904449462890625,
+              "peak_over_topk_fair_p99": 0.904449462890625,
+              "peak_over_topk_fair_max": 0.904449462890625,
+              "admitted_each_invocation": [
+                474186
+              ],
+              "admitted": 474186,
+              "possible": 524288
+            },
+            {
+              "layer": 20,
+              "mean_calls_per_rank": 30813.125,
+              "p99_calls": 30814.0,
+              "max_calls": 30814,
+              "peak_over_topk_fair_mean": 0.94036865234375,
+              "peak_over_topk_fair_p99": 0.94036865234375,
+              "peak_over_topk_fair_max": 0.94036865234375,
+              "admitted_each_invocation": [
+                493010
+              ],
+              "admitted": 493010,
+              "possible": 524288
+            },
+            {
+              "layer": 21,
+              "mean_calls_per_rank": 29978.25,
+              "p99_calls": 29979.0,
+              "max_calls": 29979,
+              "peak_over_topk_fair_mean": 0.914886474609375,
+              "peak_over_topk_fair_p99": 0.914886474609375,
+              "peak_over_topk_fair_max": 0.914886474609375,
+              "admitted_each_invocation": [
+                479652
+              ],
+              "admitted": 479652,
+              "possible": 524288
+            },
+            {
+              "layer": 22,
+              "mean_calls_per_rank": 31483.25,
+              "p99_calls": 31484.0,
+              "max_calls": 31484,
+              "peak_over_topk_fair_mean": 0.9608154296875,
+              "peak_over_topk_fair_p99": 0.9608154296875,
+              "peak_over_topk_fair_max": 0.9608154296875,
+              "admitted_each_invocation": [
+                503732
+              ],
+              "admitted": 503732,
+              "possible": 524288
+            },
+            {
+              "layer": 23,
+              "mean_calls_per_rank": 30823.125,
+              "p99_calls": 30824.0,
+              "max_calls": 30824,
+              "peak_over_topk_fair_mean": 0.940673828125,
+              "peak_over_topk_fair_p99": 0.940673828125,
+              "peak_over_topk_fair_max": 0.940673828125,
+              "admitted_each_invocation": [
+                493170
+              ],
+              "admitted": 493170,
+              "possible": 524288
+            },
+            {
+              "layer": 24,
+              "mean_calls_per_rank": 31192.8125,
+              "p99_calls": 31193.0,
+              "max_calls": 31193,
+              "peak_over_topk_fair_mean": 0.951934814453125,
+              "peak_over_topk_fair_p99": 0.951934814453125,
+              "peak_over_topk_fair_max": 0.951934814453125,
+              "admitted_each_invocation": [
+                499085
+              ],
+              "admitted": 499085,
+              "possible": 524288
+            },
+            {
+              "layer": 25,
+              "mean_calls_per_rank": 31551.625,
+              "p99_calls": 31552.0,
+              "max_calls": 31552,
+              "peak_over_topk_fair_mean": 0.962890625,
+              "peak_over_topk_fair_p99": 0.962890625,
+              "peak_over_topk_fair_max": 0.962890625,
+              "admitted_each_invocation": [
+                504826
+              ],
+              "admitted": 504826,
+              "possible": 524288
+            },
+            {
+              "layer": 26,
+              "mean_calls_per_rank": 30768.5,
+              "p99_calls": 30769.0,
+              "max_calls": 30769,
+              "peak_over_topk_fair_mean": 0.938995361328125,
+              "peak_over_topk_fair_p99": 0.938995361328125,
+              "peak_over_topk_fair_max": 0.938995361328125,
+              "admitted_each_invocation": [
+                492296
+              ],
+              "admitted": 492296,
+              "possible": 524288
+            },
+            {
+              "layer": 27,
+              "mean_calls_per_rank": 30535.3125,
+              "p99_calls": 30536.0,
+              "max_calls": 30536,
+              "peak_over_topk_fair_mean": 0.931884765625,
+              "peak_over_topk_fair_p99": 0.931884765625,
+              "peak_over_topk_fair_max": 0.931884765625,
+              "admitted_each_invocation": [
+                488565
+              ],
+              "admitted": 488565,
+              "possible": 524288
+            },
+            {
+              "layer": 28,
+              "mean_calls_per_rank": 30099.125,
+              "p99_calls": 30100.0,
+              "max_calls": 30100,
+              "peak_over_topk_fair_mean": 0.9185791015625,
+              "peak_over_topk_fair_p99": 0.9185791015625,
+              "peak_over_topk_fair_max": 0.9185791015625,
+              "admitted_each_invocation": [
+                481586
+              ],
+              "admitted": 481586,
+              "possible": 524288
+            },
+            {
+              "layer": 29,
+              "mean_calls_per_rank": 30258.5,
+              "p99_calls": 30259.0,
+              "max_calls": 30259,
+              "peak_over_topk_fair_mean": 0.923431396484375,
+              "peak_over_topk_fair_p99": 0.923431396484375,
+              "peak_over_topk_fair_max": 0.923431396484375,
+              "admitted_each_invocation": [
+                484136
+              ],
+              "admitted": 484136,
+              "possible": 524288
+            },
+            {
+              "layer": 30,
+              "mean_calls_per_rank": 28874.1875,
+              "p99_calls": 28875.0,
+              "max_calls": 28875,
+              "peak_over_topk_fair_mean": 0.881195068359375,
+              "peak_over_topk_fair_p99": 0.881195068359375,
+              "peak_over_topk_fair_max": 0.881195068359375,
+              "admitted_each_invocation": [
+                461987
+              ],
+              "admitted": 461987,
+              "possible": 524288
+            },
+            {
+              "layer": 31,
+              "mean_calls_per_rank": 30294.125,
+              "p99_calls": 30295.0,
+              "max_calls": 30295,
+              "peak_over_topk_fair_mean": 0.924530029296875,
+              "peak_over_topk_fair_p99": 0.924530029296875,
+              "peak_over_topk_fair_max": 0.924530029296875,
+              "admitted_each_invocation": [
+                484706
+              ],
+              "admitted": 484706,
+              "possible": 524288
+            },
+            {
+              "layer": 32,
+              "mean_calls_per_rank": 30576.6875,
+              "p99_calls": 30577.0,
+              "max_calls": 30577,
+              "peak_over_topk_fair_mean": 0.933135986328125,
+              "peak_over_topk_fair_p99": 0.933135986328125,
+              "peak_over_topk_fair_max": 0.933135986328125,
+              "admitted_each_invocation": [
+                489227
+              ],
+              "admitted": 489227,
+              "possible": 524288
+            },
+            {
+              "layer": 33,
+              "mean_calls_per_rank": 30528.625,
+              "p99_calls": 30529.0,
+              "max_calls": 30529,
+              "peak_over_topk_fair_mean": 0.931671142578125,
+              "peak_over_topk_fair_p99": 0.931671142578125,
+              "peak_over_topk_fair_max": 0.931671142578125,
+              "admitted_each_invocation": [
+                488458
+              ],
+              "admitted": 488458,
+              "possible": 524288
+            },
+            {
+              "layer": 34,
+              "mean_calls_per_rank": 31544.25,
+              "p99_calls": 31545.0,
+              "max_calls": 31545,
+              "peak_over_topk_fair_mean": 0.962677001953125,
+              "peak_over_topk_fair_p99": 0.962677001953125,
+              "peak_over_topk_fair_max": 0.962677001953125,
+              "admitted_each_invocation": [
+                504708
+              ],
+              "admitted": 504708,
+              "possible": 524288
+            },
+            {
+              "layer": 35,
+              "mean_calls_per_rank": 31184.875,
+              "p99_calls": 31185.0,
+              "max_calls": 31185,
+              "peak_over_topk_fair_mean": 0.951690673828125,
+              "peak_over_topk_fair_p99": 0.951690673828125,
+              "peak_over_topk_fair_max": 0.951690673828125,
+              "admitted_each_invocation": [
+                498958
+              ],
+              "admitted": 498958,
+              "possible": 524288
+            },
+            {
+              "layer": 36,
+              "mean_calls_per_rank": 31796.0,
+              "p99_calls": 31796.0,
+              "max_calls": 31796,
+              "peak_over_topk_fair_mean": 0.9703369140625,
+              "peak_over_topk_fair_p99": 0.9703369140625,
+              "peak_over_topk_fair_max": 0.9703369140625,
+              "admitted_each_invocation": [
+                508736
+              ],
+              "admitted": 508736,
+              "possible": 524288
+            },
+            {
+              "layer": 37,
+              "mean_calls_per_rank": 31750.625,
+              "p99_calls": 31751.0,
+              "max_calls": 31751,
+              "peak_over_topk_fair_mean": 0.968963623046875,
+              "peak_over_topk_fair_p99": 0.968963623046875,
+              "peak_over_topk_fair_max": 0.968963623046875,
+              "admitted_each_invocation": [
+                508010
+              ],
+              "admitted": 508010,
+              "possible": 524288
+            },
+            {
+              "layer": 38,
+              "mean_calls_per_rank": 31199.3125,
+              "p99_calls": 31200.0,
+              "max_calls": 31200,
+              "peak_over_topk_fair_mean": 0.9521484375,
+              "peak_over_topk_fair_p99": 0.9521484375,
+              "peak_over_topk_fair_max": 0.9521484375,
+              "admitted_each_invocation": [
+                499189
+              ],
+              "admitted": 499189,
+              "possible": 524288
+            },
+            {
+              "layer": 39,
+              "mean_calls_per_rank": 31171.5625,
+              "p99_calls": 31172.0,
+              "max_calls": 31172,
+              "peak_over_topk_fair_mean": 0.9512939453125,
+              "peak_over_topk_fair_p99": 0.9512939453125,
+              "peak_over_topk_fair_max": 0.9512939453125,
+              "admitted_each_invocation": [
+                498745
+              ],
+              "admitted": 498745,
+              "possible": 524288
+            },
+            {
+              "layer": 40,
+              "mean_calls_per_rank": 30389.125,
+              "p99_calls": 30390.0,
+              "max_calls": 30390,
+              "peak_over_topk_fair_mean": 0.92742919921875,
+              "peak_over_topk_fair_p99": 0.92742919921875,
+              "peak_over_topk_fair_max": 0.92742919921875,
+              "admitted_each_invocation": [
+                486226
+              ],
+              "admitted": 486226,
+              "possible": 524288
+            },
+            {
+              "layer": 41,
+              "mean_calls_per_rank": 30960.875,
+              "p99_calls": 30961.0,
+              "max_calls": 30961,
+              "peak_over_topk_fair_mean": 0.944854736328125,
+              "peak_over_topk_fair_p99": 0.944854736328125,
+              "peak_over_topk_fair_max": 0.944854736328125,
+              "admitted_each_invocation": [
+                495374
+              ],
+              "admitted": 495374,
+              "possible": 524288
+            },
+            {
+              "layer": 42,
+              "mean_calls_per_rank": 30088.0625,
+              "p99_calls": 30088.85,
+              "max_calls": 30089,
+              "peak_over_topk_fair_mean": 0.918243408203125,
+              "peak_over_topk_fair_p99": 0.918243408203125,
+              "peak_over_topk_fair_max": 0.918243408203125,
+              "admitted_each_invocation": [
+                481409
+              ],
+              "admitted": 481409,
+              "possible": 524288
+            },
+            {
+              "layer": 43,
+              "mean_calls_per_rank": 30943.0,
+              "p99_calls": 30943.0,
+              "max_calls": 30943,
+              "peak_over_topk_fair_mean": 0.944305419921875,
+              "peak_over_topk_fair_p99": 0.944305419921875,
+              "peak_over_topk_fair_max": 0.944305419921875,
+              "admitted_each_invocation": [
+                495088
+              ],
+              "admitted": 495088,
+              "possible": 524288
+            },
+            {
+              "layer": 44,
+              "mean_calls_per_rank": 31341.875,
+              "p99_calls": 31342.0,
+              "max_calls": 31342,
+              "peak_over_topk_fair_mean": 0.95648193359375,
+              "peak_over_topk_fair_p99": 0.95648193359375,
+              "peak_over_topk_fair_max": 0.95648193359375,
+              "admitted_each_invocation": [
+                501470
+              ],
+              "admitted": 501470,
+              "possible": 524288
+            },
+            {
+              "layer": 45,
+              "mean_calls_per_rank": 29493.4375,
+              "p99_calls": 29494.0,
+              "max_calls": 29494,
+              "peak_over_topk_fair_mean": 0.90008544921875,
+              "peak_over_topk_fair_p99": 0.90008544921875,
+              "peak_over_topk_fair_max": 0.90008544921875,
+              "admitted_each_invocation": [
+                471895
+              ],
+              "admitted": 471895,
+              "possible": 524288
+            },
+            {
+              "layer": 46,
+              "mean_calls_per_rank": 30147.75,
+              "p99_calls": 30148.0,
+              "max_calls": 30148,
+              "peak_over_topk_fair_mean": 0.9200439453125,
+              "peak_over_topk_fair_p99": 0.9200439453125,
+              "peak_over_topk_fair_max": 0.9200439453125,
+              "admitted_each_invocation": [
+                482364
+              ],
+              "admitted": 482364,
+              "possible": 524288
+            },
+            {
+              "layer": 47,
+              "mean_calls_per_rank": 31102.0625,
+              "p99_calls": 31102.85,
+              "max_calls": 31103,
+              "peak_over_topk_fair_mean": 0.949188232421875,
+              "peak_over_topk_fair_p99": 0.949188232421875,
+              "peak_over_topk_fair_max": 0.949188232421875,
+              "admitted_each_invocation": [
+                497633
+              ],
+              "admitted": 497633,
+              "possible": 524288
+            }
+          ],
+          "instrumented_wall_ms": 1132.771481000077
+        }
+      },
+      "global_tokens_per_trial": 65536,
+      "random_drop_rate": 0.06136504809061682
+    }
+  },
+  "replay_data": {
+    "sampled_groups": 16,
+    "mixed_reward_groups": 8,
+    "action_tokens": 48296,
+    "nonzero_advantage_tokens": 25708,
+    "has_policy_gradient_signal": true
+  },
+  "quality": {
+    "top8": 0.2872204561103507,
+    "credit_deep": 0.29136366567058963,
+    "llep": 0.2876913730232781,
+    "random_drop": 0.3088861867148986,
+    "delta_nll": 0.004143209560238947,
+    "llep_delta_nll": 0.00047091691292738824,
+    "llep_max_abs_logit_diff": 14.1875,
+    "completion_targets": 48296,
+    "units": "nats per sampled completion token, fresh routing on identical packed MATH-500 trajectories",
+    "random_drop_delta_nll": 0.021665730604547906
+  },
+  "adamw_step_ms": {
+    "mean_ms": 23.375361600005817,
+    "all_ms": [
+      23.374221000040052,
+      23.42328599991106,
+      23.33430800001679,
+      23.371721999978945,
+      23.37327100008224
+    ],
+    "fused": true
+  }
+}

@@ -1,0 +1,79 @@
+\section{Prefix-Credit Routing}
+\label{sec:method}
+
+The router proposes experts as usual. Prefix-Credit Routing decides which of those calls to admit. For each token the router proposes ranked candidates $e_1,\dots,e_{\kbar}$ with gate weights $w_1,\dots,w_{\kbar}$, and a placement maps each candidate to a GPU, $g_i = \mathrm{place}(e_i, i, t, \varphi_s)$. The placement may be $G$ contiguous expert blocks, an EPLB layout, or any deterministic replica rule reading only $e_i$, rank $i$, $t$ and the sequence phase $\varphi_s$. A token's $\kbar$ calls give each GPU a fair share of $\kbar/G$ calls. Each sequence $s$ keeps an integer credit balance $b_{s,g}$ per GPU and layer that earns credits at $c$ times the fair rate, $r = c\kbar/G$ per token, and spends one credit per admitted call (we omit $s$ for one sequence).
+
+First-come admission has a simple failure mode: one token's last choice can spend the credit that the next token needs for its first choice. Reservoir depth $\Bmax$ determines how long a burst can last, and nondecreasing rank thresholds $1 = \theta_1 \le \dots \le \theta_{\kbar}$ determine which calls survive as the reservoir empties. A rank-$i$ call spends only credits above $\theta_i - 1$, so bursts block low-ranked calls first while first choices survive until the reservoir is nearly empty (Figure~\ref{fig:mechanism}b). Our baseline, naive prefix clipping, is the shallow first-come case $\theta \equiv 1$ with $\Bmax = 7$.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/fig_mechanism}
+  \caption{\textbf{Budgeting along the prefix.} (a) The dark cell's decision reads only shaded cells. (b) Toy trace for one sequence on one GPU (cap disabled; $r=3/4$, $\Bmax=16$, $B_0=12$): bursts block low-ranked calls first (dot = admitted, cross = blocked, blank = no proposal). Dotted lines mark opening balances needed after earlier calls on the same token.}
+  \label{fig:mechanism}
+\end{figure}
+
+\paragraph{Exact refill clock and admission rule.}
+Integer credits make admission a counting rule whose long-run rate must not drift. We store $r = \rho_0 + P/Q$ as a reduced rational with $\rho_0 = \lfloor r \rfloor$ and $Q \le 1024$. Position $t = 1, 2, \dots$ counts valid tokens of the current document from its beginning-of-sequence token, where every balance resets to $b_g(0) := B_0$. At each position GPU $g$ receives
+\begin{equation}
+  R_g(t) = \rho_0 + \left\lfloor \frac{(t+1)P + a_g}{Q} \right\rfloor - \left\lfloor \frac{tP + a_g}{Q} \right\rfloor,
+  \qquad a_g = \varphi_s + \psi_g,\quad \psi_g = \lfloor gQ/G\rfloor \bmod Q .
+  \label{eq:refill}
+\end{equation}
+The floor difference is one iff $(tP + a_g) \bmod Q \ge Q-P$. Because the floors telescope on any constant-phase segment, any $W$ consecutive positions receive
+\begin{equation}
+  \textstyle\sum_{t=t_0+1}^{t_0+W} R_g(t) \;\le\; \rho_0 W + \lceil WP/Q \rceil \;\le\; rW + 1 .
+  \label{eq:clocksum}
+\end{equation}
+The offsets $\psi_g$ stagger refills across GPUs, and the request-owned phase $\varphi_s \in \{0,\dots,Q-1\}$ (a request hash or sibling index mod $Q$) staggers refills across sequences while staying fixed across prefill, rebatching and trainer replay. Sibling completions prefill once at offset $0$, sharing one KV cache and credit state, and switch to their own offsets at decode. Padding and end-of-sequence tokens are invalid: they freeze $b_g$ and $t$ and route to no expert.
+
+Algorithm~\ref{alg:admit} specifies one token's update. After every GPU refills up to $\Bmax$, candidates are visited in rank order. Candidate $i$ is admitted, spending one credit on GPU $g_i$, if
+\begin{equation}
+  u_{g_i} \ge \theta_i
+  \quad\text{and}\quad
+  n_i < m, \qquad n_i = \bigl|\{\, j < i : g_j = g_i,\ j \text{ admitted} \,\}\bigr| .
+  \label{eq:admit}
+\end{equation}
+Blocked candidates receive zero weight, and admitted weights are rescaled to preserve the token's routed weight sum (if all are blocked, the routed output is zero and any shared expert still runs).
+
+\begin{algorithm}[t]
+  \caption{Prefix-credit admission of token $t$ of sequence $s$ in one MoE layer}
+  \label{alg:admit}
+  \small
+  \begin{algorithmic}[1]
+    \Require ranked candidates $e_{1:\kbar}$, gate weights $w_{1:\kbar}$, balances $b_g(t-1)$, phase $\varphi_s$
+    \For{each GPU $g$}
+      \State $u_g \gets \min\bigl(b_g(t-1) + R_g(t),\ \Bmax\bigr)$,\quad $n_g \gets 0$ \Comment{exact refill clock, Eq.~\eqref{eq:refill}}
+    \EndFor
+    \State $\mathcal{A} \gets \emptyset$
+    \For{$i = 1, \dots, \kbar$} \Comment{rank order}
+      \State $g \gets \mathrm{place}(e_i, i, t, \varphi_s)$
+      \If{$u_g \ge \theta_i$ \textbf{and} $n_g < m$} \Comment{graded threshold and shard cap, Eq.~\eqref{eq:admit}}
+        \State $u_g \gets u_g - 1$,\quad $n_g \gets n_g + 1$,\quad $\mathcal{A} \gets \mathcal{A} \cup \{i\}$ \Comment{spend one credit}
+      \EndIf
+    \EndFor
+    \State $b_g(t) \gets u_g$ for every GPU $g$
+    \State \Return $\tilde w_i = w_i \sum_{j} w_j \big/ \sum_{j \in \mathcal{A}} w_j$ for $i \in \mathcal{A}$, else $0$ \Comment{mass-preserving rescale}
+  \end{algorithmic}
+\end{algorithm}
+
+\paragraph{Burst duration and window slack.}
+Training batches often pack short documents end to end into one fixed-length row, resetting credits at each document start. Larger $\Bmax$ sustains a burst of rate $x > r$ for roughly $\Bmax/(x-r)$ tokens while loosening the window bound by $(\Bmax+1)G/(\kbar W)$. Deep reservoirs use $\Bmax = 64$ starting half full with a linear two-rank threshold ladder (exact schedules in Appendix~\ref{app:repro}).
+
+\begin{proposition}[Window, invariance and decode bounds]
+\label{prop:window}
+Fix a placement and let $A_{s,g}(t)$ be the number of calls of sequence $s$ admitted on GPU $g$ at position $t$.
+(i)~If $W$ consecutive valid positions of row $s$ span $D_s$ documents and $\sigma_s$ phase switches, then $\sum_t A_{s,g}(t) \le rW + \Bmax + (D_s-1)B_0 + D_s + \sigma_s$. Over a batch whose rows average $\bar D$ documents and $\bar\sigma$ switches, the busiest GPU receives at most $c + (\Bmax + (\bar D-1)B_0 + \bar D + \bar\sigma)\,G/(\kbar W)$ times its fair share.
+(ii)~Given the prefix's exact floating-point router scores, a fixed tie-breaking order, the prefix's phase schedule and the placement, token $t$'s admitted experts are fully determined, so routing is bit-identical under any batch composition, permutation or repacking that preserves document boundaries and initial states, and cached decoding reproduces prefill.
+(iii)~With cap $m$, a decode step of $S$ sequences admits at most $mS$ calls on any GPU, $mG/\kbar$ times its fair share.
+\end{proposition}
+
+\begin{proof}
+(i)~Within a document, $b(t) = \min(b(t-1)+R(t),\Bmax) - A(t)$, so $A(t) \le b(t-1) + R(t) - b(t)$. Summing inside one document telescopes to at most the starting balance plus that segment's refill: $\Bmax$ for the first segment, $B_0$ for each reset, and by Eq.~\eqref{eq:clocksum} at most $rW_j + 1$ per constant-phase segment (plus one per switch). Summing over sequences and dividing by the fair share $S\kbar W/G$, with $rG/\kbar = c$, yields the bound.
+(ii)~By induction on $t$: the reset value, $R_g(t)$ and Eq.~\eqref{eq:admit} read only $t$, $\varphi_s(t)$, the placement, the refilled balances and token $t$'s ranked candidates.
+(iii)~Each token places at most $m$ calls on a GPU, against fair share $S\kbar/G$.
+\end{proof}
+
+The window bound controls sustained overload: a single \XSeqLen-token document adds only \XSingleExcessDeepR{} to $c$ for deep reservoirs on 16 GPUs, and packed MATH-500 rows stay below their multi-document bound (Table~\ref{tab:app_sweep}A). It says little about a single decode step, where the entire reservoir may still be available. The per-token cap closes this gap: by part~(iii), $m=2$ caps every decode step at four times fair share.
+
+\paragraph{Parallel prefix-scan kernels.}
+For a fixed token, one GPU's balance update maps $\{0,\dots,\Bmax\}$ to itself, and these maps compose associatively, admitting a parallel prefix scan. Our SM90 CuTeDSL kernel tabulates each fixed-size chunk's map for every entry balance, chains the tables, and replays each chunk. On one H100, prefill admission for \XCuteBWord{} \XCuteT-token sequences takes \XCutePrefillUsR\,$\mu$s (\XCuteSpeedupWord{} times faster than sequential), and fused decode takes \XCuteDecodeUsR\,$\mu$s per layer and step, matching the sequential reference bit for bit on admission masks and integer state (Appendix~\ref{app:repro}).

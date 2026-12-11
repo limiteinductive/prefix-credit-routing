@@ -1,0 +1,22 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "sm": [9, 0],
+  "B": 4,
+  "T": 2048,
+  "G": 16,
+  "N": 128,
+  "K": 8,
+  "B_max": 64,
+  "chunk_size": 64,
+  "prefill_parallel_chunked_ms": 0.0584,
+  "prefill_parallel_chunked_us": 58.4,
+  "prefill_sequential_ms": 0.9419,
+  "prefill_speedup_vs_sequential": 16.13,
+  "triton_mask_only_ms": 1.276,
+  "decode_fused_us": 12.3,
+  "replay_matched_cpu_oracle": true,
+  "rebound_prefill_blocked_pct": 89.9,
+  "rebound_decode_blocked_pct": 93.8,
+  "source_command": "python benchmarks/benchmark_cutedsl.py --mode both --B 4 --T 2048 --G 16 --B-max 64 --compare-sequential",
+  "source_host": "NVIDIA H100 80GB HBM3"
+}

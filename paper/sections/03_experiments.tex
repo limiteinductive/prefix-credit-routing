@@ -1,0 +1,78 @@
+\section{Experiments}
+\label{sec:experiments}
+
+Load is the busiest GPU's admitted calls in a layer's forward pass over its fair share $n\kbar/G$ for $n$ valid tokens. We report its mean over layers and batches (``load'') and maximum (``peak''). Quality is next-token negative log-likelihood (NLL, nats), and $\Delta$NLL is measured against the same model's unbounded top-$\kbar$ routing.
+
+\subsection{Pretraining under hard load bounds}
+\label{sec:scratch}
+
+We add prefix credits to Marin's bias-balanced MoE recipe~\citep{marin2025github} (256 routed experts, top-4, one shared expert) and train both variants from the same initialization at two scales ($d{=}512$ and $d{=}768$, a \XMarinFlopsScale$\times$ active-FLOPs increase; Table~\ref{tab:marin}). Credits run over $G=8$ simulated EP groups at $c=1.75$ with shallow graded reservoirs and no cap. Evaluation uses Paloma~\citep{magnusson2023paloma} and Uncheatable Eval~\citep{uncheatable2024eval} (Appendix~\ref{app:repro}).
+
+\begin{table}[t]
+  \centering
+  \small
+  \input{figures/table1_marin}
+  \caption{\textbf{Marin MoE pretraining at two scales (one matched seed each).} Held-out NLL and blocked calls ($d{=}512$ published reference and paired timing in Appendix~\ref{app:repro}).}
+  \label{tab:marin}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \input{figures/fig_marin_burst}
+  \caption{\textbf{Routing after training with credits ($d{=}768$, \XMarinRTwoTokens{}B tokens).} (a) Peak load with admission disabled (gray: baseline; green: credit-trained). (b) Absolute NLL difference (credit-trained minus baseline) under increasingly tight post-hoc credit budgets; negative is better (all five domains in Table~\ref{tab:app_sweep}).}
+  \label{fig:marin_burst}
+\end{figure*}
+
+Across both scales, the largest observed difference in held-out NLL is \XMarinBothMaxPct\%, blocking at most about two percent of calls per layer with zero dead experts (Table~\ref{tab:marin}). Paired step timing at $d{=}512$ measures under \XOverheadBound\% overhead. Does training with credits change where the router sends tokens? We disable admission at evaluation and find that the credit-trained model still routes code more evenly, cutting unbounded Dolma code and C++ peaks by a third (Figure~\ref{fig:marin_burst}a). Under post-hoc credits, it more than halves credit $\Delta$NLL on every code domain and beats the baseline in absolute NLL at every tested rate on Python and C++, while Dolma code catches up only at the tightest rate (Figure~\ref{fig:marin_burst}b, Table~\ref{tab:app_sweep}).
+
+\subsection{The quality cost of causal admission}
+\label{sec:retrofit}
+
+We apply credits without retraining to Qwen3-30B-A3B (128 experts, top-8, 48 layers) and OLMoE-1B-7B~\citep{muennighoff2024olmoe} on packed \XSeqLen-token rows of MATH-500~\citep{hendrycks2021math,lightman2024verify}, Dolma code and C4 English (16 rows per domain, 8 for the prose sweep curve). Our non-causal reference pools capacity across all sequences on each GPU, accepting $\mathrm{round}(cn\kbar/G)$ calls in rank order. We call this GPU-level baseline GShard-CF. A rate-matched random-drop control tests whether which calls are dropped matters. Unless noted, runs use $c=1.5$ on 16 GPUs with contiguous expert blocks.
+
+\begin{figure*}[t]
+  \centering
+  \input{figures/fig3_pareto}
+  \caption{\textbf{Quality against load without retraining.} $\Delta$NLL (log scale) against mean busiest-GPU load for $c \in \{1.25, 1.5, 1.75\}$, left to right. Panel (d) uses 16 GPUs. Only GShard-CF is non-causal. Star: EPLB with replicas (Table~\ref{tab:factorial}).}
+  \label{fig:pareto}
+\end{figure*}
+
+At the same measured load on MATH-500 (Figure~\ref{fig:pareto}a), deep graded admission cuts excess load (load $-\,1$) by more than half at \XDeepDnllMathR{} nats, about a third of naive clipping's interpolated cost. The gap to batch-global admission depends on the workload: credits match GShard-CF at the default and looser rates on MATH-500 (and roughly match it on OLMoE, panel d), but GShard-CF retains an advantage on code, prose and the wider 32-GPU contiguous layout (panels b, c). Rate-matched random dropping worsens both load and NLL, and a half-depth reservoir lands on the deep curve (Table~\ref{tab:app_sweep}B).
+
+\begin{table}[t]
+  \centering
+  \small
+  \input{figures/table2_factorial}
+  \caption{\textbf{Fixed-rate ablation ($c=1.5$) on Qwen3-30B-A3B:} reservoir depth, rank reservation, per-token cap and placement. EPLB is fitted on disjoint batches of the evaluated domain.}
+  \label{tab:factorial}
+\end{table}
+
+Table~\ref{tab:factorial} separates the mechanisms at fixed refill rate (while Figure~\ref{fig:pareto} compares equal realized load). Depth and rank reservation contribute separately: deeper reservoirs reduce $\Delta$NLL on every domain by up to \XDepthGainHi$\times$, and grading reduces it further at fixed depth. The cap $m=2$ adds at most \XCapCostDeepR{} nats to deep graded reservoirs. Because admission reads only $g_i$, it composes with placement: replicating each layer's $G$ hottest experts via EPLB holds 32-GPU MATH-500 load at $c$, with a $\Delta$NLL 95\% CI spanning zero (star in Figure~\ref{fig:pareto}c).
+
+\subsection{Generation under a decode-step bound}
+\label{sec:generation}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/fig4_generation}
+  \caption{\textbf{Greedy MATH-500 generation on Qwen3-30B-A3B (16 simulated GPUs).} Paired accuracy change on all \XGenN{} problems (95\% CIs) alongside worst single-step decode load.}
+  \label{fig:generation}
+\end{figure}
+
+Teacher-forced NLL measures admission cost on a fixed prefix. During generation, an altered prediction also changes the prefix on which later routes depend. We decode all \XGenN{} MATH-500 problems greedily on Qwen3-30B-A3B over 16 simulated GPUs (Figure~\ref{fig:generation}, Table~\ref{tab:app_gen}A). Relative to unbounded routing, naive clipping drops accuracy sharply (McNemar $p<\XGenShallowP$), whereas deep graded admission stays within half a point. Adding the cap $m=2$ bounds every decode step at four times fair share with a 95\% confidence interval spanning zero (Figure~\ref{fig:generation}). The deep and naive arms differ in $c$ as well as depth. Table~\ref{tab:factorial} isolates depth at fixed $c$. The cap alone also preserves accuracy, but permits the same overload indefinitely, whereas credits constrain sustained demand.
+
+To test sibling correlation in RLVR rollouts, we prefill each of \XGrpoPrompts{} MATH-500 prompts once and sample \XGrpoSiblings{} completions at $c=1.5$, staggering $\varphi_s$ by sibling index at decode (Table~\ref{tab:app_gen}B). Unbounded routing averages nearly three times fair share per decode step and peaks at eight times. Staggering reduces mean load for shallow reservoirs but leaves it unchanged for deep reservoirs, where graded thresholds bind before emptying. With $m=2$, every step obeys Proposition~\ref{prop:window}(iii) and pass@1 stays within top-8's prompt-level standard error.
+
+\subsection{Trainer speedup under bursty routing}
+\label{sec:systems}
+
+\begin{figure*}[t]
+  \centering
+  \input{figures/fig5_systems}
+  \caption{\textbf{Two-node GRPO trainer step on \XEpSixteenGpus{} H100 GPUs.} Paired-median step speedup over unbounded top-8 (95\% bootstrap CIs, \XEpSixteenTrials{} interleaved trials on one packed batch). Traffic is weights and gradients moved per step. Dashed: ideal balance limit (uniform load at matched call count).}
+  \label{fig:systems}
+\end{figure*}
+
+Dropping expert calls reduces both total work and load imbalance. To separate these effects, we compare credits against uniform random dropping at the same global drop rate on a two-node, \XEpSixteenGpus-GPU H100 GRPO rollout-replay trainer for Qwen3-30B-A3B (Figure~\ref{fig:systems}; raw means, fused AdamW and 32-GPU analytical replay in Table~\ref{tab:app_sys}). On both PyTorch grouped GEMMs and prime-rl SonicMoE local kernels, credits deliver roughly \XEpSixteenTimesRand{} times the speedup of random dropping at less than a fifth of its additional NLL. Inside SonicMoE, credits speed up steps by \XSonicCredGain\% (\XSonicCredAdamGain\% with fused AdamW) at \XSonicDnllR{} nats extra NLL without moving weights. Grouped GEMMs match that gain with CuTeDSL admission under five milliseconds. The number of calls removed therefore explains only part of the speedup: which GPU loses those calls matters.
+
+Credits and LLEP~\citep{nguyen2026llep} act at different stages. Overlapped LLEP nearly flattens load at zero logit drift by shipping expert weights and gradients across nodes each step (Figure~\ref{fig:systems}a). Credits reduce demand before LLEP decides which experts to move. Combining them trims weight traffic and adds \XEpSixteenStackDeltaPp{} percentage points of speedup over LLEP alone.

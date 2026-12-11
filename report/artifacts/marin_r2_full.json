@@ -1,0 +1,250 @@
+{
+  "r2_marin_g0_73200": {
+    "max_step": 16875,
+    "loss_last100": 2.9103765058517457,
+    "active_alg_flops_total": 4372556018895452160,
+    "gpu_hours": 20.986841930538002,
+    "final_layers": [
+      {
+        "blocked_pct": 0.0,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 0.0
+      },
+      {
+        "blocked_pct": 0.0,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 0.0
+      },
+      {
+        "blocked_pct": 0.0,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 0.0
+      },
+      {
+        "blocked_pct": 0.0,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 0.0
+      },
+      {
+        "blocked_pct": 0.0,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 0.0
+      },
+      {
+        "blocked_pct": 0.0,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 0.0
+      },
+      {
+        "blocked_pct": 0.0,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 0.0
+      },
+      {
+        "blocked_pct": 0.0,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 0.0
+      }
+    ],
+    "evals": {
+      "paloma": {
+        "macro": 3.279245048761368,
+        "micro": 2.982623776203877,
+        "tokens": 59244419,
+        "domains": {
+          "4chan": 2.6843411922454834,
+          "c4_100_domains": 3.046508550643921,
+          "c4_en": 3.1747777462005615,
+          "dolma-v1_5": 2.9606785774230957,
+          "dolma_100_programing_languages": 1.8667082786560059,
+          "dolma_100_subreddits": 3.5303142070770264,
+          "falcon-refinedweb": 3.2737951278686523,
+          "gab": 4.632985591888428,
+          "m2d2_s2orc_unsplit": 2.990809440612793,
+          "m2d2_wikipedia_unsplit": 2.922464609146118,
+          "manosphere_meta_sep": 3.506209135055542,
+          "mc4": 2.7859346866607666,
+          "ptb": 3.591752767562866,
+          "redpajama": 2.8659815788269043,
+          "twitterAAE_HELM_fixed": 5.6442999839782715,
+          "wikitext_103": 2.990359306335449
+        }
+      },
+      "uncheatable": {
+        "macro": 2.8422339814049855,
+        "micro": 2.855122126162498,
+        "tokens": 6321596,
+        "domains": {
+          "ao3_english": 3.540224075317383,
+          "arxiv_computer_science": 3.222442388534546,
+          "arxiv_physics": 3.148366928100586,
+          "bbc_news": 2.9739036560058594,
+          "github_cpp": 1.9594959020614624,
+          "github_python": 2.199955701828003,
+          "wikipedia_english": 2.8512492179870605
+        }
+      },
+      "paloma_marin_compat": {
+        "macro": 3.2309649512171745,
+        "micro": 2.9796770111850432,
+        "tokens": 59437268,
+        "domains": {
+          "4chan": 2.705533742904663,
+          "c4_100_domains": 3.0561282634735107,
+          "c4_en": 3.1803388595581055,
+          "dolma-v1_5": 2.9674758911132812,
+          "dolma_100_programing_languages": 1.9001325368881226,
+          "dolma_100_subreddits": 3.5043437480926514,
+          "falcon-refinedweb": 3.279432773590088,
+          "gab": 4.426347732543945,
+          "m2d2_s2orc_unsplit": 2.990770101547241,
+          "m2d2_wikipedia_unsplit": 2.92309832572937,
+          "manosphere_meta_sep": 3.5111777782440186,
+          "mc4": 2.8014330863952637,
+          "ptb": 3.590041399002075,
+          "redpajama": 2.874462604522705,
+          "twitterAAE_HELM_fixed": 4.973989963531494,
+          "wikitext_103": 3.010732412338257
+        }
+      },
+      "uncheatable_marin_compat": {
+        "macro": 2.8669209480285645,
+        "micro": 2.880350883965232,
+        "tokens": 6320673,
+        "domains": {
+          "ao3_english": 3.554973840713501,
+          "arxiv_computer_science": 3.2499897480010986,
+          "arxiv_physics": 3.1745247840881348,
+          "bbc_news": 2.983966588973999,
+          "github_cpp": 2.000593900680542,
+          "github_python": 2.2384493350982666,
+          "wikipedia_english": 2.865948438644409
+        }
+      }
+    }
+  },
+  "r2_marin_credit_74237": {
+    "max_step": 16875,
+    "loss_last100": 2.91309335231781,
+    "active_alg_flops_total": 4362150320828872704,
+    "gpu_hours": 21.814149474313275,
+    "final_layers": [
+      {
+        "blocked_pct": 1.3347625732421875,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 1.07603515625
+      },
+      {
+        "blocked_pct": 0.6631851196289062,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 1.05357177734375
+      },
+      {
+        "blocked_pct": 1.691436767578125,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 1.04985107421875
+      },
+      {
+        "blocked_pct": 1.60369873046875,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 1.05798095703125
+      },
+      {
+        "blocked_pct": 1.9869804382324219,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 1.08316650390625
+      },
+      {
+        "blocked_pct": 1.7671585083007812,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 1.0871630859375
+      },
+      {
+        "blocked_pct": 2.0425796508789062,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 1.08273681640625
+      },
+      {
+        "blocked_pct": 1.7184257507324219,
+        "dead_expert_frac": 0.0,
+        "max_norm_load": 1.09188720703125
+      }
+    ],
+    "evals": {
+      "paloma": {
+        "macro": 3.279308430850506,
+        "micro": 2.984991365601413,
+        "tokens": 59244419,
+        "domains": {
+          "4chan": 2.6853697299957275,
+          "c4_100_domains": 3.046372890472412,
+          "c4_en": 3.1761820316314697,
+          "dolma-v1_5": 2.962245225906372,
+          "dolma_100_programing_languages": 1.8707510232925415,
+          "dolma_100_subreddits": 3.531996250152588,
+          "falcon-refinedweb": 3.2764840126037598,
+          "gab": 4.634162425994873,
+          "m2d2_s2orc_unsplit": 2.9949018955230713,
+          "m2d2_wikipedia_unsplit": 2.9246139526367188,
+          "manosphere_meta_sep": 3.5070390701293945,
+          "mc4": 2.787411689758301,
+          "ptb": 3.5676329135894775,
+          "redpajama": 2.8709137439727783,
+          "twitterAAE_HELM_fixed": 5.641994953155518,
+          "wikitext_103": 2.990863084793091
+        }
+      },
+      "uncheatable": {
+        "macro": 2.8452660015651157,
+        "micro": 2.8580327319908974,
+        "tokens": 6321596,
+        "domains": {
+          "ao3_english": 3.535942792892456,
+          "arxiv_computer_science": 3.2269845008850098,
+          "arxiv_physics": 3.1553173065185547,
+          "bbc_news": 2.9750471115112305,
+          "github_cpp": 1.964216709136963,
+          "github_python": 2.2037293910980225,
+          "wikipedia_english": 2.855624198913574
+        }
+      },
+      "paloma_marin_compat": {
+        "macro": 3.230979271233082,
+        "micro": 2.982019780142585,
+        "tokens": 59437268,
+        "domains": {
+          "4chan": 2.706418037414551,
+          "c4_100_domains": 3.056225299835205,
+          "c4_en": 3.182035207748413,
+          "dolma-v1_5": 2.969032049179077,
+          "dolma_100_programing_languages": 1.9041305780410767,
+          "dolma_100_subreddits": 3.505985975265503,
+          "falcon-refinedweb": 3.2818660736083984,
+          "gab": 4.427416801452637,
+          "m2d2_s2orc_unsplit": 2.9947781562805176,
+          "m2d2_wikipedia_unsplit": 2.925116539001465,
+          "manosphere_meta_sep": 3.5120790004730225,
+          "mc4": 2.802952527999878,
+          "ptb": 3.5654985904693604,
+          "redpajama": 2.8790500164031982,
+          "twitterAAE_HELM_fixed": 4.971985816955566,
+          "wikitext_103": 3.0110976696014404
+        }
+      },
+      "uncheatable_marin_compat": {
+        "macro": 2.869813476290022,
+        "micro": 2.883130791209816,
+        "tokens": 6320673,
+        "domains": {
+          "ao3_english": 3.550769090652466,
+          "arxiv_computer_science": 3.254171371459961,
+          "arxiv_physics": 3.181251287460327,
+          "bbc_news": 2.985456705093384,
+          "github_cpp": 2.0053162574768066,
+          "github_python": 2.2418253421783447,
+          "wikipedia_english": 2.8699042797088623
+        }
+      }
+    }
+  }
+}

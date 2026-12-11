@@ -1,0 +1,276 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B",
+  "G": 16,
+  "n_prompts": 16,
+  "siblings": 32,
+  "max_new": 512,
+  "source_jobs": {
+    "arms_1_to_5": "74204",
+    "arm_6": "74223"
+  },
+  "arms": {
+    "g0": {
+      "pass@1": 0.551,
+      "pass@1_se": 0.118,
+      "maj@32": 0.625,
+      "ep_nval_eq32": {
+        "mean": 2.71,
+        "p99": 5.12,
+        "max": 8.0
+      },
+      "ep_all_steps": {
+        "max": 8.0
+      },
+      "blk_pct": 0.0
+    },
+    "b7_graded_sync": {
+      "pass@1": 0.551,
+      "pass@1_se": 0.121,
+      "maj@32": 0.625,
+      "ep_nval_eq32": {
+        "mean": 2.01,
+        "p99": 4.0,
+        "max": 8.0
+      },
+      "ep_all_steps": {
+        "max": 8.0
+      },
+      "blk_pct": 11.51
+    },
+    "b7_graded_stagger": {
+      "pass@1": 0.531,
+      "pass@1_se": 0.121,
+      "maj@32": 0.625,
+      "ep_nval_eq32": {
+        "mean": 1.94,
+        "p99": 4.0,
+        "max": 8.0
+      },
+      "ep_all_steps": {
+        "max": 8.0
+      },
+      "blk_pct": 11.59
+    },
+    "b64_graded_sync": {
+      "pass@1": 0.553,
+      "pass@1_se": 0.119,
+      "maj@32": 0.625,
+      "ep_nval_eq32": {
+        "mean": 2.22,
+        "p99": 4.62,
+        "max": 8.0
+      },
+      "ep_all_steps": {
+        "max": 8.0
+      },
+      "blk_pct": 7.17
+    },
+    "b64_graded_stagger": {
+      "pass@1": 0.559,
+      "pass@1_se": 0.117,
+      "maj@32": 0.688,
+      "ep_nval_eq32": {
+        "mean": 2.22,
+        "p99": 4.62,
+        "max": 8.0
+      },
+      "ep_all_steps": {
+        "max": 8.0
+      },
+      "blk_pct": 7.2
+    },
+    "b64_graded_cap2_stagger": {
+      "n_prompts": 16,
+      "siblings": 32,
+      "pass@1": 0.556640625,
+      "pass@1_se": 0.11797370816015444,
+      "pass@8": 0.6398735418271013,
+      "maj@32": 0.6875,
+      "ep_all_steps": {
+        "mean": 2.156578302383423,
+        "p95": 3.6875,
+        "p99": 4.0,
+        "max": 4.0,
+        "n": 299040
+      },
+      "ep_nval_ge16": {
+        "mean": 2.1042699813842773,
+        "p95": 3.4375,
+        "p99": 4.0,
+        "max": 4.0,
+        "n": 266928
+      },
+      "ep_nval_eq32": {
+        "mean": 2.1369478702545166,
+        "p95": 3.625,
+        "p99": 4.0,
+        "max": 4.0,
+        "n": 227856
+      },
+      "blk_pct": 7.7470287680625916,
+      "per_prompt": [
+        {
+          "correct": 0,
+          "pass1": 0.0,
+          "pass8": 0.0,
+          "maj32": 0,
+          "steps": 236,
+          "hc32_mean_ep": 2.3063151836395264,
+          "hc32_p99_ep": 3.8431284427642822,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 0,
+          "pass1": 0.0,
+          "pass8": 0.0,
+          "maj32": 0,
+          "steps": 512,
+          "hc32_mean_ep": 2.0272774696350098,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 32,
+          "pass1": 1.0,
+          "pass8": 1.0,
+          "maj32": 1,
+          "steps": 381,
+          "hc32_mean_ep": 2.8023555278778076,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 32,
+          "pass1": 1.0,
+          "pass8": 1.0,
+          "maj32": 1,
+          "steps": 261,
+          "hc32_mean_ep": 2.455779790878296,
+          "hc32_p99_ep": 3.875,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 32,
+          "pass1": 1.0,
+          "pass8": 1.0,
+          "maj32": 1,
+          "steps": 392,
+          "hc32_mean_ep": 2.2049436569213867,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 32,
+          "pass1": 1.0,
+          "pass8": 1.0,
+          "maj32": 1,
+          "steps": 137,
+          "hc32_mean_ep": 2.4591472148895264,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 32,
+          "pass1": 1.0,
+          "pass8": 1.0,
+          "maj32": 1,
+          "steps": 432,
+          "hc32_mean_ep": 2.240236759185791,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 0,
+          "pass1": 0.0,
+          "pass8": 0.0,
+          "maj32": 0,
+          "steps": 512,
+          "hc32_mean_ep": 1.8688998222351074,
+          "hc32_p99_ep": 3.3125,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 32,
+          "pass1": 1.0,
+          "pass8": 1.0,
+          "maj32": 1,
+          "steps": 221,
+          "hc32_mean_ep": 2.6264123916625977,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 0,
+          "pass1": 0.0,
+          "pass8": 0.0,
+          "maj32": 0,
+          "steps": 512,
+          "hc32_mean_ep": 1.8437602519989014,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 28,
+          "pass1": 0.875,
+          "pass8": 1.0,
+          "maj32": 1,
+          "steps": 512,
+          "hc32_mean_ep": 2.1449363231658936,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 0,
+          "pass1": 0.0,
+          "pass8": 0.0,
+          "maj32": 0,
+          "steps": 512,
+          "hc32_mean_ep": 1.9049351215362549,
+          "hc32_p99_ep": 3.6875,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 12,
+          "pass1": 0.375,
+          "pass8": 0.9880237300704486,
+          "maj32": 1,
+          "steps": 512,
+          "hc32_mean_ep": 1.9536752700805664,
+          "hc32_p99_ep": 3.875,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 32,
+          "pass1": 1.0,
+          "pass8": 1.0,
+          "maj32": 1,
+          "steps": 192,
+          "hc32_mean_ep": 2.7735188007354736,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 20,
+          "pass1": 0.625,
+          "pass8": 0.9999529391631727,
+          "maj32": 1,
+          "steps": 410,
+          "hc32_mean_ep": 2.0484530925750732,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        },
+        {
+          "correct": 1,
+          "pass1": 0.03125,
+          "pass8": 0.25,
+          "maj32": 1,
+          "steps": 512,
+          "hc32_mean_ep": 2.144792079925537,
+          "hc32_p99_ep": 4.0,
+          "hc32_max_ep": 4.0
+        }
+      ],
+      "sec": 1326.4297058582306
+    }
+  }
+}

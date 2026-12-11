@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prefix-credit"
+version = "0.2.0"
+description = "Prefix-Credit Routing: causal hard expert-parallel load bounds and SM90 CuTeDSL kernels for MoE models"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Benjamin Trom"}]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "nvidia-cutlass-dsl>=4.4,<5",
+    "cuda-python>=12",
+]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["prefix_credit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

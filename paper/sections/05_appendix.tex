@@ -1,0 +1,133 @@
+\appendix
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 4pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\section{Experimental and Reproducibility Details}
+\label{app:repro}
+
+\paragraph{Pretraining recipe and timing protocol.}
+We reproduce Marin's compute-optimal MoE recipe~\citep{marin2025github} at two scales: $d{=}512$ ($\XMarinROneFlops\times10^{17}$ active FLOPs; 6 layers, 4 query heads, 1 KV head, batch 32, \XMarinSteps{} steps, \XMarinTokens{}B tokens, two H200 GPUs with FSDP2) and $d{=}768$ ($\XMarinRTwoFlops\times10^{18}$ active FLOPs, \XMarinFlopsScale$\times$ larger; 8 layers, 6 query heads, 1 KV head, batch 64, \XMarinRTwoSteps{} steps, \XMarinRTwoTokens{}B tokens, four H200 GPUs with FSDP2). Both use a 2,048-token sliding window, 256 routed experts (top-4), one shared expert, the Llama-3.1 tokenizer (128,256 entries, revision \texttt{1f47e50cdbe8}), 4,096-token sequences, Marin's Nemotron-CC + StarCoder + Proof-Pile-2 mixture, MuonH on hidden matrices, Adam elsewhere, 1\% warmup, linear decay to zero, and seed 42. Credits run over $G=8$ simulated EP groups of 32 experts (independent of the two- or four-GPU FSDP2 data-parallel layout) with $c=1.75$ ($r=\XMarinRefill$), $\Bmax=7$, $B_0=4$, $\theta=(1,1,3,3)$ and no cap, blocking \XMarinBlkLo--\XMarinBlkHi\% ($d{=}512$) and \XMarinRTwoBlkLo--\XMarinRTwoBlkHi\% ($d{=}768$) of calls per layer with zero dead experts (active FLOPs ratio \XFlopsRatio{} and \XFlopsRatioRTwo). Paloma~\citep{magnusson2023paloma} (\XPalomaDomains{} sources, \XPalomaTokensM{}M tokens) and Uncheatable Eval~\citep{uncheatable2024eval} (\XUncheatableDomains{} domains, \XUncheatableTokensM{}M tokens) are read at pinned manifests; at $d{=}512$, our baseline matches Marin's published train loss (3.2172), Paloma macro (3.5422) and Uncheatable macro (3.2395) within \XReproGapTrain\%, \XReproGapPaloma\% and \XReproGapUncheatable\%. At $d{=}512$, credits shift held-out averages by at most \XMaxRelDelta\% (\XMaxRelDeltaRTwo\% at $d{=}768$) and cut $c{=}1.5$ code $\Delta$NLL by \XBurstCodeRatioLo--\XBurstCodeRatioHi$\times$. For paired timing at $d{=}512$, both arms run on one node with synthetic batches and manual gradient all-reduce in \XPairedBlocks{} interleaved blocks of \XPairedBlockSteps{} steps (dropping \XPairedWarmup{} warmup steps per block, \XPairedSteps{} timed steps per arm): credits take \XCreditStepMs{} vs.\ \XBaseStepMs{}\,ms (\XOverheadPct\% $\pm$ \XOverheadCI\%, 95\% CI over paired steps; full FSDP2 unpaired run overhead is \XUnpairedOverheadPct\% step time at $d{=}512$ and \XUnpairedRTwoOverheadPct\% GPU-hours at $d{=}768$).
+
+\paragraph{Admission parameters and kernel validation.}
+Within a token, a block on a GPU is permanent: $u$ stops falling, $\theta$ is nondecreasing and $n$ only grows. Admitted candidates thus form a prefix of each GPU's candidate list, so letting $n_i$ count all higher-ranked candidates on $g_i$ gives identical decisions. Deep graded reservoirs use $\Bmax=64$, $B_0=32$ and $\theta=(1,1,8,8,16,16,24,24)$; shallow graded admission uses $\theta=(1,1,2,2,3,3,4,4)$ at $\Bmax=7$ (and $\theta=(1,1,1,1,3,3,3,3)$ in the GRPO sibling rollout sweep). With $G=16$, $\kbar=8$ and $W=\XSeqLen$, a single document adds \XSingleExcessDeep{} to $c$ at $\Bmax=64$ and \XSingleExcessShallow{} at $\Bmax=7$; packed MATH-500 rows hold up to \XDocsMax{} problems (batch mean up to \XDocsBarMax{}). On one H100 (SM90), the parallel-chunked CuTeDSL kernel launches $B\times G\times T/\XCuteChunk$ thread blocks that tabulate each chunk's exit balance for all $\Bmax+1$ entry balances, chains the tables in a $B\times G$ pass, and replays each chunk from its entry balance in a second chunked pass. For $B=\XCuteB$, $T=\XCuteT$ and $G=\XCuteG$, prefill admission takes \XCutePrefillUs\,$\mu$s vs.\ \XCuteSeqMs\,ms for the sequential scan (\XCuteSpeedup$\times$) and \XCuteTritonMask\,ms for a Triton mask-only kernel. Fused decode admission takes \XCuteDecodeUs\,$\mu$s per layer and step. Both are bit-exact on admission masks and integer state against the sequential reference and a CPU oracle (rescaled weights match within floating-point tolerance), also after rebinding input pointers, and deterministic under Nsight Compute replay.
+
+\paragraph{Teacher-forced evaluation and expert placement.}
+OLMoE-1B-7B (\XOlmoeN{} experts, top-8, \XOlmoeL{} layers) matches reference NLL within $\XOlmoeParity\times10^{-6}$ nats. MATH-500~\citep{hendrycks2021math,lightman2024verify} problems and solutions are packed in canonical order into \XSeqLen-token rows (16 rows in \XRowsPerBatch{} batches per domain; 8 rows for the prose sweep curve, 16 in Table~\ref{tab:factorial}). Across Table~\ref{tab:factorial}, shallow-to-deep graded cuts $\Delta$NLL \XDepthGainLo--\XDepthGainHi$\times$, grading at depth cuts it \XGradeGainLo--\XGradeGainHi$\times$, and $m=2$ adds at most \XCapCostDeep{} nats to deep graded (\XCapCostMax{} across all four depth$\times$grading arms). For placement, EPLB is fitted on four held-out batches of the evaluated domain and gives each of the $G$ hottest experts per layer a replica on a second GPU, at most one per GPU ($+25\%$ expert storage, lowering top-8 load to \XRepTopLoad$\times$ vs.\ credits' \XRepCredLoad$\times$); calls to a replicated expert alternate between copies by position plus candidate-rank parity, before admission.
+
+\paragraph{Generation, grading and sibling sampling.}
+For generation, each prompt uses the chat-templated instruction ``Solve the following math problem concisely and put your final answer inside \texttt{\textbackslash boxed\{\}}.'' with thinking disabled, greedy decoding in batches of 32 for up to \XGenMaxNew{} tokens, and $\varphi_s$ set to the problem index modulo $Q$. Primary grading normalizes spaces, commas and dollar signs inside the last \texttt{\textbackslash boxed\{\}}; a second grader also canonicalizes TeX (top-8 \XGenTopCanonAcc\%). Pre-run self-tests verify prefix-truncation and batch-permutation invariance. For GRPO siblings, each prompt is prefilled once at offset $0$ and cloned into 32 siblings sampled at temperature 0.7, top-$p$ 0.95 and $c=1.5$ for up to \XGrpoMaxNew{} tokens with $\varphi_s$ set to the sibling index at decode; loads are measured over all-active decode steps, and top-8's pass@1 s.e.\ across prompts is \XGrpoSE.
+
+\paragraph{Trainer replay, baselines and uncertainty.}
+The trainer runs Qwen3-30B-A3B in BF16 on \XEpSixteenNodes{} nodes of \XEpSixteenGpusPerNode{} H100 GPUs with \XEpSixteenGpus-way expert parallelism over EFA. Non-expert weights are replicated and their gradients summed. Each GPU holds \XEpSixteenBatchLocal{} packed sequences of \XEpSixteenSeqLen{} tokens (\XEpSixteenTokens{} tokens per step) from \XEpSixteenGroups{} sampled GRPO groups of MATH-500 rollouts with up to \XEpSixteenNewTokens{} new tokens. We run two paired suites on identical hardware using the same prompt suite rolled out separately per run: PyTorch \texttt{torch.\_grouped\_mm} (\XEpSixteenMixedGroups{} mixed-reward groups, \XEpSixteenAdvTokens{} of \XEpSixteenActionTokens{} completion tokens with nonzero advantage; all six arms) and unmodified upstream prime-rl SonicMoE local expert kernels (\texttt{S1ro1/sonic-moe@0bf06ac} inside our custom NCCL dispatch, not the full FSDP2 trainer; \XSonicMixedGroups{} mixed-reward groups, \XSonicAdvTokens{} of \XSonicActionTokens{} tokens; four arms without dynamic weight offloading). As in rollout routing replay~\citep{ma2025r3} in prime-rl, a standalone trainer replays the recorded top-8 ranked candidates, which credits (deep graded, $c=\XEpSixteenC$, no cap) admit with the CuTeDSL kernel. A step is the forward and backward pass of the clipped GRPO objective with activation checkpointing, including gradient synchronization; a warmed fused AdamW step is timed separately (\XEpSixteenAdamMs{} and \XSonicAdamMs\,ms) and included in Table~\ref{tab:app_sys}A. We report paired medians and 95\% bootstrap CIs across \XEpSixteenTrials{} shuffled interleaved trials of one packed batch (measuring timing noise on that batch, not across-batch variance) to filter single-step Python/CUDA allocator pauses (raw-mean gains are also listed). The dynamic-offload comparator implements Nguyen et al.'s~\citep{nguyen2026llep} overlapped LLEP planner: at each layer, GPUs above \XEpSixteenLlepAlpha$\times$ mean load spill their largest-load experts down to \XEpSixteenLlepCap$\times$ mean (minimum \XEpSixteenLlepMinSpill{} calls per spill, up to \XEpSixteenLlepMaxForeign{} foreign experts per helper), overlapping BF16 weight P2P and backward gradient return on a secondary NCCL stream with native computation and reusing replicas during checkpoint replay (max absolute logit diff $0.0$ vs.\ top-8; \XEpSixteenLlepGb\,GB/step). Prefix-Credit + LLEP combines both rules; its $\Delta$NLL equals Prefix-Credit's because LLEP preserves logits exactly. Random drop uses a deterministic per-(rank, layer) RNG seed shared across activation-checkpoint recomputation, matching credits' global (not per-layer) blocked-call fraction uniformly. The ideal balance limit substitutes experts to spread credits' admitted calls evenly across GPUs, as a timing ceiling only. $\Delta$NLL is per sampled completion token under fresh routing on the same trajectories (top-8 \XEpSixteenTopNll, credits \XEpSixteenCredNll, random drop $+\XEpSixteenRandDnll$ on grouped GEMMs and $+\XSonicRandDnll$ vs.\ $+\XSonicDnll$ on SonicMoE).
+
+\paragraph{Analytical replay at wider expert parallelism.}
+Table~\ref{tab:app_sys}B extends the Qwen3-30B-A3B traces to 32 GPUs using an H200-calibrated analytical replay (earlier sequential kernel), dividing every arm by top-8's unbounded balanced MoE time. At 32 GPUs, credits on stale placement more than halve modeled MoE time and beat oracle-placed top-8, whereas at 16 GPUs oracle placement alone beats them.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \toprule
+    \multicolumn{7}{@{}l}{\makebox[0pt][l]{\textbf{A. Packed MATH-500 window bounds vs.\ measured deep peaks ($\Bmax=64$, $W=\XSeqLen$ routed tokens/row)}}} \\
+    \midrule
+     & \multicolumn{2}{c}{$c=1.25$} & \multicolumn{2}{c}{$c=1.5$} & \multicolumn{2}{c}{$c=1.75$} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+    Setting & Bound & Peak & Bound & Peak & Bound & Peak \\
+    \midrule
+    16 GPUs ($\bar D \le \XDocsBarMax$) & \XBoundSixteenLo$\times$ & \XPeakSixteenLo$\times$ & \XBoundSixteen$\times$ & \XPeakSixteen$\times$ & \XBoundSixteenHi$\times$ & \XPeakSixteenHi$\times$ \\
+    32 GPUs ($\bar D \le \XDocsBarMax$) & \XBoundThirtyTwoLo$\times$ & \XPeakThirtyTwoLo$\times$ & \XBoundThirtyTwo$\times$ & \XPeakThirtyTwo$\times$ & \XBoundThirtyTwoHi$\times$ & \XPeakThirtyTwoHi$\times$ \\
+    \midrule
+  \end{tabular*}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \multicolumn{7}{@{}l}{\makebox[0pt][l]{\textbf{B. Without-retraining sweep and controls ($\Delta$NLL in nats; naive/CF interpolated at arm load unless noted)}}} \\
+    \midrule
+    Workload / control & $G$ & $c$ & Top-8 load & Arm load & Arm $\Delta$NLL & Comparator $\Delta$NLL \\
+    \midrule
+    Qwen3 MATH-500 & 16 & 1.25 & \XQwenTopLoadMath$\times$ & \XDeepLoadMathLo$\times$ & \XDeepDnllMathLo & --- / \XCfAtDeepLoadLo \\
+    Qwen3 MATH-500 & 16 & 1.50 & \XQwenTopLoadMath$\times$ & \XDeepLoadMath$\times$ & \XDeepDnllMath & \XShallowAtDeepLoad{} / \XCfAtDeepLoad \\
+    Qwen3 MATH-500 & 16 & 1.75 & \XQwenTopLoadMath$\times$ & \XDeepLoadMathHi$\times$ & \XDeepDnllMathHi & --- / \XCfAtDeepLoadHi \\
+    Qwen3 Dolma code & 16 & 1.50 & \XQwenTopLoadCode$\times$ & \XCodeDeepLoad$\times$ & \XCodeDeepDnll & --- / \XCodeCfAtDeepLoad \\
+    Qwen3 C4 prose (8 rows) & 16 & 1.50 & \XQwenTopLoadProse$\times$ & \XProseDeepLoad$\times$ & \XProseDeepDnll & --- / \XProseCfAtDeepLoad \\
+    Qwen3 MATH-500 (contiguous) & 32 & 1.50 & \XQwenTopLoadMathThirtyTwo$\times$ (pk.\ \XQwenTopPeakMathThirtyTwo$\times$) & \XThirtyTwoDeepLoad$\times$ & \XThirtyTwoDeepDnll & \XThirtyTwoShallowDnll$^\dagger$ / \XThirtyTwoCfDnll$^\dagger$ \\
+    Qwen3 MATH-500 (EPLB + 1 rep.) & 32 & 1.50 & \XRepTopLoad$\times$ & \XRepCredLoad$\times$ & \XRepDnll$\,\pm\,$\XRepCI & --- / --- \\
+    OLMoE-1B-7B MATH-500 & 16 & 1.50 & \XOlmoeTopLoad$\times$ & \XOlmoeDeepLoad$\times$ & \XOlmoeDeepDnll & \XOlmoeShallowAtDeepLoad{} / \XOlmoeCfAtDeepLoad \\
+    Half-depth ($\Bmax=32$, MATH) & 16 & 1.50 & \XQwenTopLoadMath$\times$ & \XHalfResLoad$\times$ & \XHalfResDnll & \XHalfResDeepAt{} (deep interp.) \\
+    Random drop (\XRandomDropBlk\% vs.\ \XShallowGradedBlk\% blk) & 16 & 1.50 & \XQwenTopLoadMath$\times$ & \XRandomDropLoad$\times$ & \XRandomDropDnll & \XFactShallowGradedMath{} (shallow gr.) \\
+    \bottomrule
+  \end{tabular*}
+
+  \vspace{6pt}
+  \input{figures/table_app_marin_burst}
+  \caption{\textbf{Window bounds, without-retraining operating points, and $d{=}768$ Marin burst table.} Default arm in B is deep graded ($\Bmax=64$) except the bottom two controls. $^\dagger$Equal-rate ($c=1.50$) comparators (CF at $1.50\times$). EPLB $\Delta$NLL shows 95\% CI over \XRepRows{} rows. Bottom: raw five-domain values plotted in Figure~\ref{fig:marin_burst}.}
+  \label{tab:app_sweep}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \toprule
+    \multicolumn{7}{@{}l}{\makebox[0pt][l]{\textbf{A. Greedy MATH-500 generation (\XGenN{} problems, 16 GPUs; top-8 solves \XGenTopCorrect/\XGenN{}, \XGenTopTrunc{} hit limit)}}} \\
+    \midrule
+    Arm & Acc (\%) & $\Delta$ vs.\ top-8 & W / L & $p$ & Canon.\ $\Delta$ & Max decode \\
+    \midrule
+    Top-8 & \XGenTopAcc & --- & --- & --- & --- & \XGenTopDecodeMax$\times$ \\
+    Naive clipping ($c=1.5$) & \XGenShallowAcc & \XGenShallowDiff & \XGenShallowWins{} / \XGenShallowLosses & $<\!\XGenShallowP$ & \XGenShallowCanonDiff & \XGenShallowDecodeMax$\times$ \\
+    Deep graded ($c=1.75$) & \XGenDeepAcc & \XGenDeepDiff & \XGenDeepWins{} / \XGenDeepLosses & \XGenDeepP & \XGenDeepCanonDiff & \XGenDeepDecodeMax$\times$ \\
+    Deep graded ($c=1.75$) + $m=2$ & \XGenDeepCapAcc & \XGenDeepCapDiff & \XGenDeepCapWins{} / \XGenDeepCapLosses & \XGenDeepCapP & \XGenDeepCapCanonDiff & \XGenDeepCapDecodeMax$\times$ \\
+    Cap alone ($m=2$) & \XGenCapAcc & \XGenCapDiff & \XGenCapWins{} / \XGenCapLosses & \XGenCapP & \XGenCapCanonDiff & \XGenCapDecodeMax$\times$ \\
+    \midrule
+  \end{tabular*}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+    \multicolumn{6}{@{}l}{\makebox[0pt][l]{\textbf{B. GRPO sibling rollouts (\XGrpoPrompts{} prompts $\times$ \XGrpoSiblings{} siblings, $c=1.5$, all-active decode steps)}}} \\
+    \midrule
+    Arm & Mean load & p99 load & Max load & pass@1 & maj@32 \\
+    \midrule
+    Top-8 & \XGrpoTopMean$\times$ & \XGrpoTopPnn$\times$ & \XGrpoTopMax$\times$ & \XGrpoTopPass & \XGrpoTopMaj \\
+    Shallow graded ($\Bmax=7$), sync & \XGrpoShallowSyncMean$\times$ & \XGrpoShallowSyncPnn$\times$ & \XGrpoShallowSyncMax$\times$ & \XGrpoShallowSyncPass & \XGrpoShallowSyncMaj \\
+    Shallow graded ($\Bmax=7$), staggered & \XGrpoShallowStagMean$\times$ & \XGrpoShallowStagPnn$\times$ & \XGrpoShallowStagMax$\times$ & \XGrpoShallowStagPass & \XGrpoShallowStagMaj \\
+    Deep graded ($\Bmax=64$), sync & \XGrpoDeepSyncMean$\times$ & \XGrpoDeepSyncPnn$\times$ & \XGrpoDeepSyncMax$\times$ & \XGrpoDeepSyncPass & \XGrpoDeepSyncMaj \\
+    Deep graded ($\Bmax=64$), staggered & \XGrpoDeepStagMean$\times$ & \XGrpoDeepStagPnn$\times$ & \XGrpoDeepStagMax$\times$ & \XGrpoDeepStagPass & \XGrpoDeepStagMaj \\
+    Deep graded + $m=2$, staggered & \XGrpoDeepCapMean$\times$ & \XGrpoDeepCapPnn$\times$ & \XGrpoDeepCapMax$\times$ & \XGrpoDeepCapPass & \XGrpoDeepCapMaj \\
+    \bottomrule
+  \end{tabular*}
+  \caption{\textbf{Generation and GRPO rollouts on Qwen3-30B-A3B (16 GPUs).} A: paired McNemar $p$ (deep + $m=2$ s.e.\ \XGenDeepCapSE{} pp). Under the canonical grader, $p<\XGenShallowCanonP$ for naive clipping, \XGenDeepCanonP{} for deep graded and \XGenDeepCapCanonP{} for deep graded + $m=2$. Cap alone has $p=\XGenCapP$ under both graders. B: top-8's pass@1 s.e.\ across prompts is \XGrpoSE.}
+  \label{tab:app_gen}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \toprule
+    \multicolumn{7}{@{}l}{\makebox[0pt][l]{\textbf{A. Two-node GRPO trainer step (\XEpSixteenGpus{} H100 GPUs, \XEpSixteenTokens{} tokens/step, \XEpSixteenTrials{} paired trials)}}} \\
+    \midrule
+    Arm & Med.\ ms & Gain \% [95\% CI] & Mean / +Opt & Peak & $\Delta$NLL & LLEP GB \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{PyTorch \texttt{grouped\_mm} (full six-arm comparison)}} \\
+    Top-8 & \XEpSixteenTopMs & --- & --- & \XEpSixteenTopPeakMean/\XEpSixteenTopPeakMax$\times$ & 0 & --- \\
+    Random drop (\XEpSixteenRandBlk\%) & \XEpSixteenRandMs & \XEpSixteenRandGain{} [\XEpSixteenRandCILo, \XEpSixteenRandCIHi] & \XEpSixteenRandMeanGain/\XEpSixteenRandAdamGain\% & \XEpSixteenRandPeakMean/\XEpSixteenRandPeakMax$\times$ & +\XEpSixteenRandDnll & --- \\
+    \textbf{Prefix-Credit (ours)} & \textbf{\XEpSixteenCredMs} & \textbf{\XEpSixteenCredGain} [\XEpSixteenCredCILo, \XEpSixteenCredCIHi] & \XEpSixteenCredMeanGain/\XEpSixteenCredAdamGain\% & \XEpSixteenCredPeakMean/\XEpSixteenCredPeakMax$\times$ & +\XEpSixteenDnll & \XEpSixteenCredGb \\
+    LLEP (overlapped) & \XEpSixteenLlepMs & \XEpSixteenLlepGain{} [\XEpSixteenLlepCILo, \XEpSixteenLlepCIHi] & \XEpSixteenLlepMeanGain/\XEpSixteenLlepAdamGain\% & \XEpSixteenLlepPeakMean/\XEpSixteenLlepPeakMax$\times$ & 0.0000 & \XEpSixteenLlepGb \\
+    \textbf{Prefix-Credit + LLEP (ours)} & \textbf{\XEpSixteenLlepCredMs} & \textbf{\XEpSixteenLlepCredGain} [\XEpSixteenLlepCredCILo, \XEpSixteenLlepCredCIHi] & \XEpSixteenLlepCredMeanGain/\XEpSixteenLlepCredAdamGain\% & \XEpSixteenLlepCredPeakMean/\XEpSixteenLlepCredPeakMax$\times$ & +\XEpSixteenDnll & \XEpSixteenLlepCredGb \\
+    Ideal balance limit & \XEpSixteenMatchedMs & \XEpSixteenMatchedGain{} [\XEpSixteenMatchedCILo, \XEpSixteenMatchedCIHi] & \XEpSixteenMatchedMeanGain/\XEpSixteenMatchedAdamGain\% & \XEpSixteenMatchedPeakMean/\XEpSixteenMatchedPeakMax$\times$ & --- & --- \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{Upstream prime-rl SonicMoE (\texttt{S1ro1/sonic-moe@0bf06ac}, zero weight movement)}} \\
+    Top-8 (SonicMoE) & \XSonicTopMs & --- & --- & \XSonicTopPeakMean/\XSonicTopPeakMax$\times$ & 0 & --- \\
+    Random drop (\XSonicRandBlk\%) & \XSonicRandMs & \XSonicRandGain{} [\XSonicRandCILo, \XSonicRandCIHi] & \XSonicRandMeanGain/\XSonicRandAdamGain\% & \XSonicRandPeakMean/\XSonicRandPeakMax$\times$ & +\XSonicRandDnll & --- \\
+    \textbf{Prefix-Credit (ours)} & \textbf{\XSonicCredMs} & \textbf{\XSonicCredGain} [\XSonicCredCILo, \XSonicCredCIHi] & \XSonicCredMeanGain/\XSonicCredAdamGain\% & \XSonicCredPeakMean/\XSonicCredPeakMax$\times$ & +\XSonicDnll & 0 \\
+    Ideal balance limit & \XSonicMatchedMs & \XSonicMatchedGain{} [\XSonicMatchedCILo, \XSonicMatchedCIHi] & \XSonicMatchedMeanGain/\XSonicMatchedAdamGain\% & \XSonicMatchedPeakMean/\XSonicMatchedPeakMax$\times$ & --- & --- \\
+    \midrule
+  \end{tabular*}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \multicolumn{7}{@{}l}{\makebox[0pt][l]{\textbf{B. H200-calibrated analytical replay (prose within \XRepProseLo--\XRepProseHi$\times$ of balanced time)}}} \\
+    \midrule
+     & & \multicolumn{3}{c}{MoE time / balanced time} & \multicolumn{2}{c}{Credits-stale speedup} \\
+    \cmidrule(lr){3-5}\cmidrule(l){6-7}
+    Layout & BW (GB/s) & Top-8 stale & Top-8 oracle & Credits stale & vs.\ stale & vs.\ oracle \\
+    \midrule
+    16 GPUs & \XBwSixteen & \XRepSixteenTopStaleLo--\XRepSixteenTopStaleHi$\times$ & \XRepSixteenTopOracleLo--\XRepSixteenTopOracleHi$\times$ & \XRepSixteenCredStaleLo--\XRepSixteenCredStaleHi$\times$ & \XRepSixteenGainStaleLo--\XRepSixteenGainStaleHi$\times$ & \XRepSixteenGainVsOracleLo--\XRepSixteenGainVsOracleHi$\times$ \\
+    32 GPUs & \XBwThirtyTwo & \XRepThirtyTwoTopStaleLo--\XRepThirtyTwoTopStaleHi$\times$ & \XRepThirtyTwoTopOracleLo--\XRepThirtyTwoTopOracleHi$\times$ & \XRepThirtyTwoCredStaleLo--\XRepThirtyTwoCredStaleHi$\times$ & \XRepThirtyTwoGainStaleLo--\XRepThirtyTwoGainStaleHi$\times$ & \XRepThirtyTwoGainVsOracleLo--\XRepThirtyTwoGainVsOracleHi$\times$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{\textbf{Systems details.} A: paired medians and 95\% bootstrap CIs; Mean/+Opt reports raw-mean step gain and median gain including warmed fused AdamW (\XEpSixteenAdamMs{} and \XSonicAdamMs\,ms). CuTeDSL admission takes \XEpSixteenCredAdmMs--\XEpSixteenLlepCredAdmMs\,ms (\XEpSixteenAdmPct\% of the credit step), and non-MoE modules take \XEpSixteenNonMoeLo--\XEpSixteenNonMoeHi\,ms in every arm. Peak is the busiest GPU's calls over top-8's fair share, mean/max over layers. B: ranges span MATH-500 and Dolma code.}
+  \label{tab:app_sys}
+\end{table}
