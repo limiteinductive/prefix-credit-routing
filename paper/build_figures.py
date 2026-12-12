@@ -142,7 +142,8 @@ def build_table1_marin() -> None:
     def rel(x0: float, x1: float) -> float:
         return 100.0 * (x1 - x0) / x0
 
-    ev = lambda r, s, a: r["evals"][s][a]
+    def ev(r, s, a):
+        return r["evals"][s][a]
     rels = [rel(ev(b, s, a), ev(c, s, a))
             for s in ("paloma", "uncheatable", "paloma_marin_compat", "uncheatable_marin_compat")
             for a in ("macro", "micro")]
@@ -183,14 +184,14 @@ def build_table1_marin() -> None:
     num("MarinROneFlops", f"{b['active_alg_flops_total'] / 1e17:.1f}")
     num("MarinRTwoFlops", f"{b2['active_alg_flops_total'] / 1e18:.1f}")
     num("MarinFlopsScale", f"{b2['active_alg_flops_total'] / b['active_alg_flops_total']:.1f}")
-    blk = [l["blocked_pct"] for l in c["final_layers"]]
-    blk2 = [l["blocked_pct"] for l in c2["final_layers"]]
+    blk = [layer["blocked_pct"] for layer in c["final_layers"]]
+    blk2 = [layer["blocked_pct"] for layer in c2["final_layers"]]
     num("MarinBlkLo", f"{min(blk):.2f}")
     num("MarinBlkHi", f"{max(blk):.2f}")
     num("MarinRTwoBlkLo", f"{min(blk2):.2f}")
     num("MarinRTwoBlkHi", f"{max(blk2):.2f}")
-    num("MarinDeadExperts", str(int(sum(l["dead_expert_frac"] for l in c["final_layers"]))))
-    assert int(sum(l["dead_expert_frac"] for l in c2["final_layers"])) == 0
+    num("MarinDeadExperts", str(int(sum(layer["dead_expert_frac"] for layer in c["final_layers"]))))
+    assert int(sum(layer["dead_expert_frac"] for layer in c2["final_layers"])) == 0
     num("FlopsRatio", f"{c['active_alg_flops_total'] / b['active_alg_flops_total']:.4f}")
     num("FlopsRatioRTwo", f"{c2['active_alg_flops_total'] / b2['active_alg_flops_total']:.4f}")
     num("PalomaDomains", str(len(b["evals"]["paloma"]["domains"])))
@@ -818,7 +819,7 @@ def build_ep16_trainer() -> dict:
     for key, stem, _ in EP16_ARMS:
         s_, a_ = sm[key], at[key]
         med_ms, gain, lo, hi, gain_ad = _paired_median_gain(top8_vals, by_arm[key], adamw)
-        peaks = [l["peak_over_topk_fair_mean"] for l in a_["layers"]]
+        peaks = [layer["peak_over_topk_fair_mean"] for layer in a_["layers"]]
         assert len(peaks) == QWEN["L"]
         num(f"EpSixteen{stem}Ms", thousands(round(med_ms)))
         num(f"EpSixteen{stem}MeanMs", thousands(round(s_["mean_ms"])))
@@ -867,7 +868,7 @@ def build_ep16_trainer() -> dict:
     for key, stem in SONIC_ARMS:
         s_, a_ = ssm[key], sat[key]
         med_ms, gain, lo, hi, gain_ad = _paired_median_gain(s_top8, s_by_arm[key], s_adamw)
-        peaks = [l["peak_over_topk_fair_mean"] for l in a_["layers"]]
+        peaks = [layer["peak_over_topk_fair_mean"] for layer in a_["layers"]]
         assert len(peaks) == QWEN["L"]
         num(f"Sonic{stem}Ms", thousands(round(med_ms)))
         num(f"Sonic{stem}MoeMs", thousands(round(a_["moe_ms"])))
@@ -900,7 +901,9 @@ def build_ep16_trainer() -> dict:
     assert abs(r_rand - round(r_rand)) < 0.15, r_rand
     num("EpSixteenTimesRand", NUM_WORDS[round(r_rand)])
     # Prose claims: ordering under faithful overlapped LLEP; composition beats LLEP alone and saves traffic.
-    pk = lambda k: sum(l["peak_over_topk_fair_mean"] for l in at[k]["layers"])
+    def pk(k):
+        return sum(layer["peak_over_topk_fair_mean"] for layer in at[k]["layers"])
+
     assert pk("llep_credit") < pk("llep") < pk("credit_deep") < pk("top8")
     assert out["random_drop"]["gain"] < out["credit_deep"]["gain"] < out["llep"]["gain"] < out["llep_credit"]["gain"] < out["matched_balanced"]["gain"]
     assert out["llep_credit"]["ci"][0] > out["llep"]["ci"][1]
@@ -911,7 +914,7 @@ def build_ep16_trainer() -> dict:
     num("EpSixteenLlepSavedGbR", f"{gb_saved:.1f}")
     num("EpSixteenStackDeltaPp", f"{out['llep_credit']['gain'] - out['llep']['gain']:.1f}")
     assert 2.5 < out["llep"]["gain"] - out["credit_deep"]["gain"] < 3.5  # Limitations: LLEP beats credits alone "by about three points"
-    assert max(l["peak_over_topk_fair_mean"] for l in at["llep"]["layers"]) < 1.1  # Section 3.4: LLEP "nearly flattens load"
+    assert max(layer["peak_over_topk_fair_mean"] for layer in at["llep"]["layers"]) < 1.1  # Section 3.4: LLEP "nearly flattens load"
     assert max(at[k]["admission_ms"] for k in ("credit_deep", "llep_credit")) < 5.0  # "under five milliseconds"
     return {"grouped_mm": out, "sonicmoe": s_out}
 
@@ -926,7 +929,8 @@ def build_fig5_systems() -> None:
     wk_full = next(k for k in wl if "full" in k)
     wk16 = next(k for k in wl if "ep16" in k)
     wk32 = next(k for k in wl if "ep32" in k)
-    sp = lambda wk, d, arm: wl[wk][d][arm]["speedup_vs_g0"]
+    def sp(wk, d, arm):
+        return wl[wk][d][arm]["speedup_vs_g0"]
 
     def rng(vals: list[float], nd: int = 2) -> tuple[str, str]:
         return f(min(vals), nd), f(max(vals), nd)
@@ -953,7 +957,8 @@ def build_fig5_systems() -> None:
 
     # Analytical replay macros (Appendix Table 5B).
     ws = load("qwen30b_gate_b_ep_sim.json")["window_sim"]
-    so = lambda ep_, d, k: ws[ep_][d][k]["straggler_overhead"]
+    def so(ep_, d, k):
+        return ws[ep_][d][k]["straggler_overhead"]
     for ep_, nm in (("EP16", "Sixteen"), ("EP32", "ThirtyTwo")):
         doms = ("math500", "dolma_code")
         for k, an in (("G0_staleEPLB_prose", "TopStale"), ("G0_oracleEPLB", "TopOracle"),
@@ -1122,7 +1127,8 @@ def build_prose_roundings() -> None:
 
     Every bound asserted here is what the prose claims ("less than", "under", "more than").
     """
-    v = lambda k: float(NUM[k])
+    def v(k):
+        return float(NUM[k])
     rel = max(v("MaxRelDelta"), v("TrainRelDelta"))
     rel_bound = math.ceil(rel * 100) / 100
     assert rel < rel_bound
@@ -1196,8 +1202,11 @@ def build_fig_mechanism() -> None:
     dx, dy = 0.14, 0.105                                # cm per token, cm per credit
     x0, base = 7.55, 1.02                               # panel (b) origin
     rows = {1: 0.66, 3: 0.42, 6: 0.18}                  # event strip, by choice rank
-    X = lambda t: x0 + t * dx
-    Y = lambda v: base + v * dy
+    def X(t):
+        return x0 + t * dx
+
+    def Y(v):
+        return base + v * dy
 
     # Panel (a): two 4 x 12 grids of tokens; the deciding token is (row 1, col 7).
     cell, ncol, nrow, cur_r, cur_c = 0.2, 12, 4, 1, 7
@@ -1236,7 +1245,6 @@ def build_fig_mechanism() -> None:
     ])
 
     # Panel (b): pre-token balance after refill, opening-balance guides (10 for 6th, 5 for 3rd), and outcomes.
-    T = len(trace)
     b_lo, b_hi = trace[0][0], trace[-1][0] + 1
     burst = [t for t, _, d in trace if len(d) > 1]
     bs, be = burst[0], burst[-1] + 1

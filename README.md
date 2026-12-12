@@ -43,7 +43,7 @@ pip install -e .
 pip install -e ".[cuda]"
 ```
 
-The package runs on CPU or CUDA with a pure-PyTorch reference fallback whenever `nvidia-cutlass-dsl` is not installed, and automatically dispatches to the parallel-chunked CuTeDSL kernels on supported GPUs.
+The package runs on CPU or any CUDA GPU with a pure-PyTorch reference fallback whenever `nvidia-cutlass-dsl` is not installed or the GPU is older than SM90 (`backend="auto"`), and automatically dispatches to the dynamic-shape SM90 CuTeDSL kernels on supported Hopper+ GPUs (`B_max <= 127` for parallel-chunked prefill, `K <= 32` for fused decode). Pass `backend="cutedsl"` to require CuTeDSL explicitly.
 
 ## Quickstart
 
@@ -76,7 +76,9 @@ valid = torch.ones((B, T), device=device, dtype=torch.bool)
 bos = torch.zeros_like(valid); bos[:, 0] = True
 bal = tables.initial.expand(B, -1).clone()
 pos = torch.zeros(B, device=device, dtype=torch.int64)
-phase = torch.arange(B, device=device, dtype=torch.int64)
+# Document-stable phase (e.g. a document ID hash or zero), never the batch index,
+# so admission stays bit-identical under arbitrary batch permutation and repacking.
+phase = torch.zeros(B, device=device, dtype=torch.int64)
 
 # Prefill / packed trainer microbatch (uses SM90 CuTeDSL parallel-chunked scan on CUDA)
 res = prefix_credit_admit(ids, weights, tables, valid, bos, bal, pos, phase)
@@ -95,12 +97,14 @@ step = prefix_credit_decode_step(
 
 ## SM90 CuTeDSL Kernel Architecture
 
-For a fixed token, one GPU's balance update maps $\{0, \dots, B_{\max}\}$ to itself, and these transition maps compose associatively. In [`prefix_credit/kernels/cutedsl.py`](prefix_credit/kernels/cutedsl.py):
+For a fixed token, one GPU's balance update maps $\{0, \dots, B_{\max}\}$ to itself, and these transition maps compose associatively. In [`prefix_credit/kernels/cutedsl.py`](prefix_credit/kernels/cutedsl.py), layouts are marked dynamic along batch/sequence/chunk dimensions so one prefill and one decode compilation cover all $(B, T)$ shapes without per-length JIT misses:
 
-1. **Chunk summary (`B × G × T/64` blocks):** each block tabulates its 64-token chunk's exit balance for every entry balance $b \in \{0, \dots, B_{\max}\}$.
-2. **Inter-chunk prefix chain (`B × G` blocks):** chains the chunk tables to obtain each chunk's exact entry balance.
-3. **Chunk replay (`B × G × T/64` blocks):** replays every chunk in parallel from its exact entry balance, emitting bit-exact admission masks, rescaled weights, per-GPU counts, and exit state.
-4. **Fused decode (`B × G` blocks):** runs the $T=1$ single-step update in one kernel launch (**12.3 µs/layer** on H100).
+1. **Prefill (`B_max <= 127`, 6-kernel parallel-chunked scan):**
+   - *Prepare & clock starts:* warp-scan 64-token chunks to resolve expert groups, document summaries, and per-chunk clock residues.
+   - *Chunk LUT (`B × G × ceil(T/64)` blocks):* each block tabulates its chunk's exit balance for every entry balance $b \in \{0, \dots, B_{\max}\}$.
+   - *Compose (`B × G` blocks):* chains chunk LUTs from the clamped entry balance to obtain every chunk's exact entry balance.
+   - *Emit & combine (`B × G × ceil(T/64)` + `B × tiles` blocks):* replays chunks in parallel, emits bit-exact masks, rescales admitted weights to preserve each token's proposed weight mass, and reduces per-GPU counts. (For `B_max > 127`, `backend="auto"` falls back to the reference scan and `backend="cutedsl"` uses a sequential CuTeDSL scan.)
+2. **Fused decode (`T = 1, K <= 32`, `B × ceil(G/8)` two-warp blocks):** warp 0 updates up to 8 group balances/counts per tile while warp 1 (tile 0) emits candidate masks and mass-preserving weights in a single launch (**12.3 µs/layer** on H100).
 
 Run the standalone GPU benchmark and pointer-rebind determinism check:
 
@@ -115,7 +119,7 @@ python benchmarks/benchmark_cutedsl.py --B 4 --T 2048 --G 16 --N 128 --K 8 --B-m
 - **Paper figures, tables, and PDF:** every figure and LaTeX number macro regenerates directly from the committed JSON artifacts in [`report/artifacts/`](report/artifacts/).
 - **Large-scale training & RL runs:** the raw JSON results for Marin pretraining, Qwen3-30B-A3B / OLMoE evaluations, and two-node 16×H100 GRPO trainer benchmarks are included in `report/artifacts/`. A standalone reference script for the Table 1 pretraining runs is planned as a follow-up, and native `prime-rl` integration is being prepared upstream.
 
-Run the CPU/CUDA test suite (covers exact rational clock arithmetic, Proposition 1 bounds, batch/prefix invariance, decode-prefill parity, and CuTeDSL bit-exactness):
+Run the test suite (CPU tests run in GitHub CI and verify exact conservative rational clock arithmetic, Proposition 1 bounds, batch-permutation/repacking invariance, mass-preserving rescaling + gradients, and chunk-LUT composition; hardware-gated CuTeDSL parity, dynamic-shape cache reuse, singleton-stride, and CUDA Graph tests run automatically on SM90+ GPUs with `.[cuda]` installed):
 
 ```bash
 pytest
@@ -133,10 +137,10 @@ cd paper && tectonic main.tex
 ```text
 prefix-credit-routing/
 ├── prefix_credit/
-│   ├── clock.py              # Exact rational RefillClock, TokenMetadata, initial_credits
-│   └── kernels/cutedsl.py    # SM90 CuTeDSL parallel-chunked prefill + fused decode + PyTorch ref
+│   ├── clock.py              # Conservative rational RefillClock, initial_credits, mass-preserving rescaling
+│   └── kernels/cutedsl.py    # Dynamic-(B,T) SM90 CuTeDSL prefill + fused decode + PyTorch reference
 ├── benchmarks/
-│   └── benchmark_cutedsl.py  # H100/H200 kernel timing & Nsight Compute replay harness
+│   └── benchmark_cutedsl.py  # H100/H200 kernel timing, pointer-rebind check & CUDA profiler harness
 ├── tests/                    # Clock, invariants, and CuTeDSL bit-exactness suite
 ├── paper/                    # Preprint PDF, LaTeX sources, vector TikZ figures, build_figures.py
 └── report/artifacts/         # Raw JSON experiment artifacts backing every table and figure

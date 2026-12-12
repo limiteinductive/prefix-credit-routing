@@ -28,6 +28,7 @@ dev = [
 include = ["prefix_credit*"]
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
 addopts = "-q"
 

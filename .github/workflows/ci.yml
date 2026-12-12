@@ -20,6 +20,23 @@ jobs:
           pip install --no-deps -e .
           pip install pytest ruff
       - name: Lint
-        run: ruff check prefix_credit benchmarks tests
+        run: ruff check prefix_credit benchmarks tests paper
       - name: Test
         run: pytest tests/
+      - name: Quickstart smoke test
+        run: |
+          python -c "
+          import torch
+          from prefix_credit import CreditTables, PrefixCreditConfig, prefix_credit_admit, prefix_credit_decode_step
+          cfg = PrefixCreditConfig(128, 16, 8, 1.5, 64, 32, (1, 1, 8, 8, 16, 16, 24, 24), 2)
+          tables = CreditTables.build(cfg, 'cpu')
+          ids = torch.randint(0, cfg.N, (2, 16, cfg.K), dtype=torch.int32)
+          w = torch.softmax(torch.randn(2, 16, cfg.K), dim=-1)
+          valid = torch.ones((2, 16), dtype=torch.bool)
+          bos = torch.zeros_like(valid); bos[:, 0] = True
+          bal = tables.initial.expand(2, -1).clone()
+          pos = torch.zeros(2, dtype=torch.int64)
+          phase = torch.zeros(2, dtype=torch.int64)
+          res = prefix_credit_admit(ids, w, tables, valid, bos, bal, pos, phase)
+          prefix_credit_decode_step(ids[:, :1], w[:, :1], tables, valid[:, :1], torch.zeros((2, 1), dtype=torch.bool), res.bal_out, res.t_doc_out, phase)
+          "

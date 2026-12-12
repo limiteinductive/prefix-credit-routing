@@ -42,6 +42,10 @@ def arguments():
         parser.error("B, T, warmup and iters must be positive")
     if args.mode == "decode" and args.compare_sequential:
         parser.error("--compare-sequential applies to prefill mode only")
+    if args.compare_sequential and args.T < 2:
+        parser.error("--compare-sequential requires --T >= 2")
+    if args.compare_sequential and args.B_max > 127:
+        parser.error("--compare-sequential requires --B-max <= 127 (parallel-chunked LUT supports B_max <= 127)")
     return args
 
 
@@ -203,7 +207,8 @@ def prepare(args, mode):
         compare_sequential(args, launch, result, inputs)
     else:
         timing = milliseconds(launch, max(10, args.iters))
-        print(f"Prepared {mode} admission+combine {1000 * timing:.2f} us")
+        label = "sequential prefill" if (mode == "prefill" and args.B_max > 127) else mode
+        print(f"Prepared {label} admission+combine {1000 * timing:.2f} us")
     return launch
 
 
@@ -211,13 +216,14 @@ def prepare(args, mode):
 def main():
     args = arguments()
     if not cutedsl_available():
-        raise SystemExit("Requires Linux CUDA, cutlass.cute and CUDA driver bindings")
+        raise SystemExit("Requires Linux CUDA SM90+, cutlass.cute and CUDA driver bindings")
     modes = ("prefill", "decode") if args.mode == "both" else (args.mode,)
     launches = {mode: prepare(args, mode) for mode in modes}
     torch.cuda.synchronize()
     print(
         f"{torch.cuda.get_device_name()} sm{torch.cuda.get_device_capability()} | "
-        f"replay check passed | {args.iters} measured iteration(s) per mode",
+        f"replay check passed | {args.iters} Nsight-profiled iteration(s) per mode "
+        f"(wall timing over {max(10, args.iters)} iters)",
         flush=True,
     )
     torch.cuda.check_error(torch.cuda.cudart().cudaProfilerStart())

@@ -1,10 +1,10 @@
 """Prefix-Credit Routing: causal hard expert-parallel load bounds for MoE models."""
 
 from prefix_credit.clock import (
+    MAX_CLOCK_DENOM,
     RefillClock,
-    TokenMetadata,
-    document_positions,
     initial_credits,
+    rescale_admitted_weights,
 )
 from prefix_credit.kernels.cutedsl import (
     CreditResult,
@@ -19,17 +19,17 @@ from prefix_credit.kernels.cutedsl import (
 )
 
 __all__ = [
+    "MAX_CLOCK_DENOM",
     "CreditResult",
     "CreditTables",
     "PrefixCreditConfig",
     "RefillClock",
-    "TokenMetadata",
     "cutedsl_available",
-    "document_positions",
     "initial_credits",
     "prefix_credit_admit",
     "prefix_credit_admit_ref",
     "prefix_credit_decode_step",
     "prefix_credit_decode_step_ref",
     "prepare_cutedsl_launch",
+    "rescale_admitted_weights",
 ]
