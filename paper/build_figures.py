@@ -372,7 +372,7 @@ def build_table1_marin() -> None:
 {chr(10).join(lines_mb)}
 \end{{groupplot}}
 \node[font=\sffamily\scriptsize\bfseries, text=ink, anchor=south west] at ([yshift=10pt, xshift=-68pt]group c1r1.north west) {{(a) Unbounded peak burst load (credits off)}};
-\node[font=\sffamily\scriptsize\bfseries, text=ink, anchor=south west] at ([yshift=10pt, xshift=-38pt]group c2r1.north west) {{(b) Absolute NLL gap under credits (code)}};
+\node[font=\sffamily\scriptsize\bfseries, text=ink, anchor=south west] at ([yshift=10pt, xshift=-38pt]group c2r1.north west) {{(b) Signed NLL gap under credits (code)}};
 \end{{tikzpicture}}
 """
     write("fig_marin_burst.tex", fig_marin)

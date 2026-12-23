@@ -2,7 +2,7 @@
 \label{sec:limitations}
 
 \paragraph{Limits of causal routing.}
-A causal, batch-invariant router cannot borrow another sequence's idle capacity or know the value of a future call. Batch-global admission such as GShard-CF retains both advantages, and keeps a quality lead on code, prose and 32-GPU contiguous layouts. At a single decode step, integer calls impose a further floor: on 16 or 32 GPUs a single call already exceeds fair share, so tight per-step bounds require the cap $m$ alongside the long-window rate $c$.
+A causal, batch-invariant router cannot borrow another sequence's idle capacity or see future calls. GShard-CF can do both and keeps a quality lead on code, prose and 32-GPU contiguous layouts. At a single decode step, integer calls impose a further floor: on 16 or 32 GPUs a single top-8 call already exceeds one token's fair share, so tight per-step bounds require the cap $m$ alongside the long-window rate $c$.
 
 \paragraph{Experimental scope.}
 Our from-scratch runs test one matched seed at each Marin scale with shallow reservoirs over eight groups. Deep reservoirs have only been applied without retraining. The GRPO rollout study covers \XGrpoPrompts{} prompts with completions of at most \XGrpoMaxNew{} tokens.

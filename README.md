@@ -11,14 +11,14 @@ Reference PyTorch implementation, **SM90 CuTeDSL kernels**, and full paper sourc
 
 ## Overview
 
-An expert-parallel (EP) MoE layer runs at the speed of its busiest GPU. Batch capacity factors bound per-step load by budgeting across the batch, which breaks causality so cached decoding need not match prefill and trainers cannot recompute rollout routes from scores alone.
+An expert-parallel (EP) MoE layer runs at the speed of its busiest GPU. Batch capacity factors bound per-step load by budgeting across the batch, which can break causality. Cached decoding may then differ from prefill, and trainers may be unable to recompute rollout routes from scores alone.
 
 **Prefix-Credit Routing** budgets each sequence independently on each GPU:
 
 - Every sequence keeps an integer credit reservoir of depth $B_{\max}$ per GPU and layer, refilled on an exact rational clock at $c$ times the fair rate ($r = c\bar{k}/G$).
-- Each admitted call spends one credit, and lower-ranked candidates require larger reserves ($1 = \theta_1 \le \dots \le \theta_{\bar{k}}$), protecting primary specialists during bursts.
+- Each admitted call spends one credit, and lower-ranked candidates require larger reserves ($1 = \theta_1 \le \dots \le \theta_{\bar{k}}$), reserving credits for first choices during bursts.
 - A per-token, per-GPU cap $m$ bounds every single decode step at $mG/\bar{k}$ times fair share.
-- Given identical router scores, admission is **bit-identical** under any batch composition, permutation, or repacking, and cached decoding reproduces prefill.
+- With fixed router scores, tie-breaking, placement and phase schedule, admission is **bit-identical** across batches and repackings that preserve document boundaries and initial states, and cached decoding reproduces prefill.
 
 <p align="center">
   <img src="assets/fig2_mechanism.png" alt="Budgeting along the prefix" width="760">
@@ -28,9 +28,9 @@ An expert-parallel (EP) MoE layer runs at the speed of its busiest GPU. Batch ca
 
 | Experiment | Metric | Result |
 | :--- | :--- | :--- |
-| **Marin MoE pretraining** ($d=512$, 1.44B tok & $d=768$, 4.42B tok) | Held-out NLL shift vs. bias-balanced baseline | $\le 0.11\%$ (<3% paired step overhead at $d=512$); cuts unbounded code peaks by 28–35% |
+| **Marin MoE pretraining** ($d=512$, 1.44B tok & $d=768$, 4.42B tok) | Held-out NLL shift vs. bias-balanced baseline | $\le 0.11\%$ (<3% paired step overhead at $d=512$); cuts unbounded Dolma code and C++ peaks by 28–35% at $d=768$ |
 | **Qwen3-30B-A3B without retraining** (16 GPUs, MATH-500) | $\Delta$NLL vs. unbounded top-8 at $c=1.5$ | $+0.0060$ nats ($2.21\times \to 1.56\times$ load), matching non-causal GShard-CF |
-| **Greedy MATH-500 generation** (500 problems, 16 GPUs) | Accuracy change with cap $m=2$ ($4.0\times$ max decode) | $-1.2$ pp vs. $70.8\%$ top-8 (95% CI spans zero; naive clipping loses $-8.4$ pp) |
+| **Greedy MATH-500 generation** (500 problems, 16 GPUs) | Accuracy change with deep graded credits and cap $m=2$ ($4.0\times$ max decode) | $-1.2$ pp vs. $70.8\%$ top-8 (95% CI spans zero; naive clipping: $-8.4$ pp) |
 | **Two-node 16×H100 GRPO trainer** (Qwen3-30B-A3B) | Paired-median step speedup over unbounded top-8 | **+15.5%** in SonicMoE (`0 MB` weight traffic, $+0.004$ nats); **+16.0%** alone / **+23.1%** stacked with overlapped LLEP on grouped GEMMs |
 | **SM90 CuTeDSL kernels** (H100, $B=4, T=2048, G=16, K=8, B_{\max}=64$) | Prefill scan / fused decode latency | **58.4 µs** prefill ($16.1\times$ over sequential) / **12.3 µs** decode per layer |
 
@@ -114,9 +114,9 @@ python benchmarks/benchmark_cutedsl.py --B 4 --T 2048 --G 16 --N 128 --K 8 --B-m
 
 ## Tests & Paper Reproduction
 
-**What is reproducible directly in this repository:**
+**Included in this repository:**
 - **Admission rule & SM90 CuTeDSL kernels:** full CPU/CUDA bit-exactness tests (`pytest`) and H100/H200 prefill/decode kernel benchmarks (`benchmarks/benchmark_cutedsl.py`).
-- **Paper figures, tables, and PDF:** every figure and LaTeX number macro regenerates directly from the committed JSON artifacts in [`report/artifacts/`](report/artifacts/).
+- **Paper figures, tables, and PDF:** data figures and LaTeX number macros regenerate directly from the committed JSON artifacts in [`report/artifacts/`](report/artifacts/).
 - **Large-scale training & RL runs:** the raw JSON results for Marin pretraining, Qwen3-30B-A3B / OLMoE evaluations, and two-node 16×H100 GRPO trainer benchmarks are included in `report/artifacts/`. A standalone reference script for the Table 1 pretraining runs is planned as a follow-up, and native `prime-rl` integration is being prepared upstream.
 
 Run the test suite (CPU tests run in GitHub CI and verify exact conservative rational clock arithmetic, Proposition 1 bounds, batch-permutation/repacking invariance, mass-preserving rescaling + gradients, and chunk-LUT composition; hardware-gated CuTeDSL parity, dynamic-shape cache reuse, singleton-stride, and CUDA Graph tests run automatically on SM90+ GPUs with `.[cuda]` installed):
@@ -125,7 +125,7 @@ Run the test suite (CPU tests run in GitHub CI and verify exact conservative rat
 pytest
 ```
 
-Regenerate every paper figure and macro (`paper/figures/*.tex`) from the committed artifacts in [`report/artifacts/`](report/artifacts/), then rebuild [`paper/main.pdf`](paper/main.pdf):
+Regenerate paper data figures, tables and macros (`paper/figures/*.tex`) from the committed artifacts in [`report/artifacts/`](report/artifacts/), then rebuild [`paper/main.pdf`](paper/main.pdf):
 
 ```bash
 python3 paper/build_figures.py

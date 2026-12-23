@@ -13,20 +13,20 @@ First-come admission has a simple failure mode: one token's last choice can spen
 \end{figure}
 
 \paragraph{Exact refill clock and admission rule.}
-Integer credits make admission a counting rule whose long-run rate must not drift. We store $r = \rho_0 + P/Q$ as a reduced rational with $\rho_0 = \lfloor r \rfloor$ and $Q \le 1024$. Position $t = 1, 2, \dots$ counts valid tokens of the current document from its beginning-of-sequence token, where every balance resets to $b_g(0) := B_0$. At each position GPU $g$ receives
+To avoid rounding drift, we store $r = \rho_0 + P/Q$ as a reduced rational with $\rho_0 = \lfloor r \rfloor$ and $Q \le 1024$. Position $t = 1, 2, \dots$ counts valid tokens of the current document from its beginning-of-sequence token, where every balance resets to $b_g(0) := B_0$. At each position GPU $g$ receives
 \begin{equation}
   R_g(t) = \rho_0 + \left\lfloor \frac{(t+1)P + a_g}{Q} \right\rfloor - \left\lfloor \frac{tP + a_g}{Q} \right\rfloor,
   \qquad a_g = \varphi_s + \psi_g,\quad \psi_g = \lfloor gQ/G\rfloor \bmod Q .
   \label{eq:refill}
 \end{equation}
-The floor difference is one iff $(tP + a_g) \bmod Q \ge Q-P$. Because the floors telescope on any constant-phase segment, any $W$ consecutive positions receive
+The floor difference is one iff $(tP + a_g) \bmod Q \ge Q-P$. Because the floors telescope on any constant-phase segment, any $W$ consecutive positions within that segment receive
 \begin{equation}
   \textstyle\sum_{t=t_0+1}^{t_0+W} R_g(t) \;\le\; \rho_0 W + \lceil WP/Q \rceil \;\le\; rW + 1 .
   \label{eq:clocksum}
 \end{equation}
 The offsets $\psi_g$ stagger refills across GPUs, and the request-owned phase $\varphi_s \in \{0,\dots,Q-1\}$ (a request hash or sibling index mod $Q$) staggers refills across sequences while staying fixed across prefill, rebatching and trainer replay. Sibling completions prefill once at offset $0$, sharing one KV cache and credit state, and switch to their own offsets at decode. Padding and end-of-sequence tokens are invalid: they freeze $b_g$ and $t$ and route to no expert.
 
-Algorithm~\ref{alg:admit} specifies one token's update. After every GPU refills up to $\Bmax$, candidates are visited in rank order. Candidate $i$ is admitted, spending one credit on GPU $g_i$, if
+Algorithm~\ref{alg:admit} specifies one token's update. After refill, we visit candidates in rank order, allowing at most $m$ calls per GPU for this token. Candidate $i$ is admitted, spending one credit on GPU $g_i$, if
 \begin{equation}
   u_{g_i} \ge \theta_i
   \quad\text{and}\quad
@@ -57,7 +57,7 @@ Blocked candidates receive zero weight, and admitted weights are rescaled to pre
 \end{algorithm}
 
 \paragraph{Burst duration and window slack.}
-Training batches often pack short documents end to end into one fixed-length row, resetting credits at each document start. Larger $\Bmax$ sustains a burst of rate $x > r$ for roughly $\Bmax/(x-r)$ tokens while loosening the window bound by $(\Bmax+1)G/(\kbar W)$. Deep reservoirs use $\Bmax = 64$ starting half full with a linear two-rank threshold ladder (exact schedules in Appendix~\ref{app:repro}).
+Training batches often pack short documents end to end into one fixed-length row, resetting credits at each document start. Larger $\Bmax$ sustains a burst of rate $x > r$ for roughly $\Bmax/(x-r)$ tokens while loosening the window bound by $(\Bmax+1)G/(\kbar W)$. Deep reservoirs use $\Bmax = 64$ starting half full with a shared threshold for each pair of ranks (exact schedules in Appendix~\ref{app:repro}).
 
 \begin{proposition}[Window, invariance and decode bounds]
 \label{prop:window}
@@ -73,7 +73,7 @@ Fix a placement and let $A_{s,g}(t)$ be the number of calls of sequence $s$ admi
 (iii)~Each token places at most $m$ calls on a GPU, against fair share $S\kbar/G$.
 \end{proof}
 
-The window bound controls sustained overload: a single \XSeqLen-token document adds only \XSingleExcessDeepR{} to $c$ for deep reservoirs on 16 GPUs, and packed MATH-500 rows stay below their multi-document bound (Table~\ref{tab:app_sweep}A). It says little about a single decode step, where the entire reservoir may still be available. The per-token cap closes this gap: by part~(iii), $m=2$ caps every decode step at four times fair share.
+The window bound controls sustained overload: a single \XSeqLen-token document adds only \XSingleExcessDeepR{} to $c$ for deep reservoirs on 16 GPUs, and packed MATH-500 rows stay below their multi-document bound (Table~\ref{tab:app_sweep}A). It says little about a single decode step, where the entire reservoir may still be available. For top-8 on 16 GPUs, part~(iii) bounds each decode step at four times fair share when $m=2$.
 
 \paragraph{Parallel prefix-scan kernels.}
 For a fixed token, one GPU's balance update maps $\{0,\dots,\Bmax\}$ to itself, and these maps compose associatively, admitting a parallel prefix scan. Our SM90 CuTeDSL kernel tabulates each fixed-size chunk's map for every entry balance, chains the tables, and replays each chunk. On one H100, prefill admission for \XCuteBWord{} \XCuteT-token sequences takes \XCutePrefillUsR\,$\mu$s (\XCuteSpeedupWord{} times faster than sequential), and fused decode takes \XCuteDecodeUsR\,$\mu$s per layer and step, matching the sequential reference bit for bit on admission masks and integer state (Appendix~\ref{app:repro}).
