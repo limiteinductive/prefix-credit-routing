@@ -2,7 +2,7 @@
 """Generate every data figure, table and prose number of the paper.
 
 Every plotted or quoted number is read from `report/artifacts/*.json` or from
-`paper/data/*.json` (itself produced by `paper/tools/`); nothing is typed by hand
+`paper/data/*.json` (itself produced by `paper/tools/count_packed_docs.py`); nothing is typed by hand
 except the few documented constants below, each with its provenance.
 
 Outputs (all under `paper/figures/`):
@@ -14,8 +14,7 @@ Outputs (all under `paper/figures/`):
   table1_marin.tex     full Marin reproduction, paired timing, burst shootout
   table2_factorial.tex reservoir/admission/cap factorial and placement row
 
-Rendered labels use plain descriptive names only (no run identifiers).
-Run: nice -n 15 env OMP_NUM_THREADS=2 python3 paper/build_figures.py
+Run: python3 paper/build_figures.py
 """
 
 from __future__ import annotations

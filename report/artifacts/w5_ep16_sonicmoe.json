@@ -16,68 +16,52 @@
   },
   "gpus": [
     [
-      "NVIDIA H100 80GB HBM3",
-      "5ef83652-7911-42ab-e065-7309c5843c56"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "f080be38-14f1-691f-837d-d63ebda375ca"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "7cafa105-4214-3702-1e65-e254f8dc2fbe"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "970caa04-eacb-12dc-dc86-c5b80130a339"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "216e0835-4685-6839-911b-7e2edfd7db0f"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "3da3606d-8b37-c2a6-b345-10ec27d04532"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "f6a8b1ce-9957-82a0-9af9-8385518b3ec6"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "a57e50ef-071f-f228-85a0-0067db31e746"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "55d824a3-ddc5-96a2-c7ef-d0071a534b91"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "da452193-5a35-ac7f-3fb7-fdfb655a5c8f"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "57cf7258-2604-b1a5-4796-756871f061ef"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "a844851a-d6ad-28b3-65a0-d4aaebcb0afa"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "84bfc4ba-b29a-38e1-e5ff-14c1fdc6eb81"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "f99dd506-5287-01d5-1b68-7ac2d27d5c18"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "05873ed3-1ec3-9e00-f0a1-5a75ca1ba8e1"
+      "NVIDIA H100 80GB HBM3"
     ],
     [
-      "NVIDIA H100 80GB HBM3",
-      "4a54ae80-f695-607d-622c-7dafb9c9d920"
+      "NVIDIA H100 80GB HBM3"
     ]
   ],
   "topology": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tGPU4\tGPU5\tGPU6\tGPU7\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t0-47,96-143\t0\t\tN/A\nGPU1\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t0-47,96-143\t0\t\tN/A\nGPU2\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tNV18\tNV18\t0-47,96-143\t0\t\tN/A\nGPU3\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tNV18\tNV18\t0-47,96-143\t0\t\tN/A\nGPU4\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tNV18\tNV18\t48-95,144-191\t1\t\tN/A\nGPU5\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tNV18\tNV18\t48-95,144-191\t1\t\tN/A\nGPU6\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t X \tNV18\t48-95,144-191\t1\t\tN/A\nGPU7\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\tNV18\t X \t48-95,144-191\t1\t\tN/A\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n",
@@ -119,7 +103,7 @@
     "seed": 2026,
     "objective": "grpo",
     "workload": "trainer",
-    "out_json": "/tmp/w5_ep16_sonicmoe.json"
+    "out_json": "w5_ep16_sonicmoe.json"
   },
   "ep_size": 16,
   "nodes": 2,
